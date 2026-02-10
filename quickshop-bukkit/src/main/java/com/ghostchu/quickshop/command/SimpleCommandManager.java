@@ -47,6 +47,7 @@ import com.ghostchu.quickshop.command.subcommand.SubCommand_SuggestPrice;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_SuperCreate;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_TaxAccount;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_ToggleDisplay;
+import com.ghostchu.quickshop.command.subcommand.SubCommand_ToggleDisplayAll;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_TransferAll;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_TransferOwnership;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Unlimited;
@@ -54,6 +55,7 @@ import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentBuy;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentEmpty;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentFreeze;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentHistory;
+import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentInventory;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentPreview;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentRemove;
 import com.ghostchu.quickshop.command.subcommand.silent.SubCommand_SilentSell;
@@ -241,6 +243,13 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
                     .build());
     registerCmd(
             CommandContainer.builder()
+                    .prefix("silentinventory")
+                    .hidden(true)
+                    .permission("quickshop.inventory")
+                    .executor(new SubCommand_SilentInventory(plugin))
+                    .build());
+    registerCmd(
+            CommandContainer.builder()
                     .prefix("silentpreview")
                     .hidden(true)
                     .permission("quickshop.preview")
@@ -398,6 +407,11 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
                         .prefix("toggledisplay")
                         .permission("quickshop.toggledisplay")
                         .executor(new SubCommand_ToggleDisplay(plugin))
+                        .build());
+    registerCmd(CommandContainer.builder()
+                        .prefix("toggledisplayall")
+                        .permission("quickshop.toggledisplayall")
+                        .executor(new SubCommand_ToggleDisplayAll(plugin))
                         .build());
     registerCmd(CommandContainer.builder()
                         .prefix("purge")
@@ -636,7 +650,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
         }
 
         final List<String> generatedCompletions = container.getExecutor().onTabComplete_Internal(capture(sender), commandLabel, passThroughArgs);
-        if (generatedCompletions != null) {
+        if(generatedCompletions != null) {
           return StringUtil.copyPartialMatches(cmdArg[cmdArg.length - 1], generatedCompletions, new ArrayList<>());
         }
 
@@ -664,12 +678,13 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
     cmds.removeIf(commandContainer->commandContainer.getPrefix().equalsIgnoreCase(container.getPrefix()));
     cmds.removeIf(container::equals);
 
-    final String oldPrefix = container.getPrefix();
-    final String newPrefix = plugin.getCommandPrefix(oldPrefix);
-    if (newPrefix != null && !newPrefix.isEmpty()) {
+    final String newPrefix = plugin.getCommandPrefix(container.getPrefix());
+    if(newPrefix != null && !newPrefix.isEmpty()) {
 
       container.setPrefix(newPrefix);
-      container.setDescription((locale) -> plugin.text().of("command.description." + oldPrefix).forLocale());
+      if(container.getDescription() == null) {
+        container.setDescription((locale)->plugin.text().of("command.description." + newPrefix).forLocale());
+      }
     }
     cmds.add(container);
     cmds.sort(Comparator.comparing(CommandContainer::getPrefix));
@@ -712,6 +727,13 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
     return "Command Manager";
   }
 
+  @Override
+  public ReloadResult reloadModule() throws Exception {
+
+    init();
+    return Reloadable.super.reloadModule();
+  }
+
   @Getter
   private enum Action {
     EXECUTE("execute"),
@@ -732,12 +754,5 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   private enum PermissionType {
     REQUIRE,
     SELECTIVE
-  }
-
-  @Override
-  public ReloadResult reloadModule() throws Exception {
-
-    init();
-    return Reloadable.super.reloadModule();
   }
 }

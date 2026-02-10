@@ -27,7 +27,7 @@ public class UpdateWatcher implements Listener {
 
   public void init() {
 
-    cronTask = QuickShop.folia().getImpl().runTimerAsync(()->{
+    cronTask = QuickShop.folia().getScheduler().runTimerAsync(()->{
       if(!plugin.getNexusManager().isLatest()) {
         plugin.logger().info("A new version of QuickShop has been released! [{}]", plugin.getNexusManager().getLatestVersion());
         plugin.logger().info("Update here: https://modrinth.com/plugin/quickshop-hikari");
@@ -35,7 +35,6 @@ public class UpdateWatcher implements Listener {
           if(plugin.perm().hasPermission(player, "quickshop.alerts")) {
             MsgUtil.sendDirectMessage(player, ChatColor.GREEN + "---------------------------------------------------");
             MsgUtil.sendDirectMessage(player, ChatColor.GREEN + LegacyComponentSerializer.legacySection().serialize(pickRandomMessage(player)));
-//                        MsgUtil.sendDirectMessage(player, ChatColor.GREEN + "Type command " + ChatColor.YELLOW + "/quickshop update" + ChatColor.GREEN + " or click the link below to update QuickShop :)");
             MsgUtil.sendDirectMessage(player, Component.text("https://modrinth.com/plugin/quickshop-hikari").color(NamedTextColor.AQUA).clickEvent(ClickEvent.openUrl("https://modrinth.com/plugin/quickshop-hikari")));
             MsgUtil.sendDirectMessage(player, ChatColor.GREEN + "---------------------------------------------------");
           }

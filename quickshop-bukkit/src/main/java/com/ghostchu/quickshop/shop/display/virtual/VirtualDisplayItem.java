@@ -35,6 +35,7 @@ import com.ghostchu.simplereloadlib.Reloadable;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -78,7 +79,7 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
     if(getDisplayLocation() != null) {
 
       this.spawnPacket = packetFactory.createSpawnPacket(entityID, getDisplayLocation());
-      this.metaPacket = packetFactory.createMetaDataPacket(entityID, getOriginalItemStack().clone());
+      this.metaPacket = packetFactory.createMetaDataPacket(entityID, checkEnchants(getOriginalItemStack().clone()));
       this.velocityPacket = packetFactory.createVelocityPacket(entityID);
       this.destroyPacket = packetFactory.createDestroyPacket(entityID);
 
@@ -90,6 +91,19 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
     }
 
     load();
+  }
+
+  public ItemStack checkEnchants(final ItemStack itemStack) {
+
+    final ItemStack cloned = itemStack.asOne();
+    if(cloned.getEnchantments().isEmpty()) return cloned;
+
+    if(!manager.allowEnchants()) {
+
+      cloned.getEnchantments().clear();
+      return cloned;
+    }
+    return (manager.packetHandler() != null)? manager.packetHandler().filterEnchantments(cloned) : cloned;
   }
 
   @Override
@@ -240,8 +254,8 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public void sendSpawnPacket(@NotNull final Player player) {
 
     final PacketHandlerSendSpawnEvent<T> event = new PacketHandlerSendSpawnEvent<>(manager.packetHandler(),
-                                                                                       this.packetFactory,
-                                                                                       spawnPacket);
+                                                                                   this.packetFactory,
+                                                                                   spawnPacket);
     if(event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the spawn packet: " + shop.getShopId());
@@ -254,8 +268,8 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public void sendMetaPacket(@NotNull final Player player) {
 
     final PacketHandlerSendMetaEvent<T> event = new PacketHandlerSendMetaEvent<>(manager.packetHandler(),
-                                                                                    this.packetFactory,
-                                                                                    metaPacket);
+                                                                                 this.packetFactory,
+                                                                                 metaPacket);
     if(event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the meta packet: " + shop.getShopId());
@@ -268,8 +282,8 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public void sendDestroyPacket(@NotNull final Player player) {
 
     final PacketHandlerSendDestroyEvent<T> event = new PacketHandlerSendDestroyEvent<>(manager.packetHandler(),
-                                                                                     this.packetFactory,
-                                                                                     destroyPacket);
+                                                                                       this.packetFactory,
+                                                                                       destroyPacket);
     if(event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the destroy packet: " + shop.getShopId());
