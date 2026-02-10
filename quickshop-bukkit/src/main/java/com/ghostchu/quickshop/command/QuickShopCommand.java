@@ -13,7 +13,7 @@ public class QuickShopCommand extends BukkitCommand {
 
   public QuickShopCommand(@NotNull final String name, final CommandManager commandManager, @NotNull final List<String> aliases) {
 
-    super(name, "QuickShop command", "/quickshop", aliases);
+    super(name, "Comando LojaBau", "/lojabau", aliases);
     this.manager = commandManager;
   }
 
