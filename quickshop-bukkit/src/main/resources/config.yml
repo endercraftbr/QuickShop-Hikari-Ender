@@ -53,7 +53,7 @@ shop-tax:
   #player = apply tax to the player who is interacting with the shop.
   #shop = apply tax to the shop owner.
   #both = apply tax to both the player and the shop owner.
-  apply-to: player
+  apply-to: shop
 
   #the basic tax system configuration.
   basic:
