@@ -40,7 +40,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -101,9 +100,7 @@ public class MainPage extends QuickShopPage {
         // Use cache to avoid Folia cross-region block access issues
         final int stock = (shop.get().isBuying())? -1 : MarketUtils.getStockFromCache(shop.get());
         final String stockString = (shop.get().isUnlimited())? "Unlimited" : stock + "";
-        final String priceFormatted = eco.format(BigDecimal.valueOf(shop.get().getPrice()),
-                                                 shop.get().getLocation().getWorld().getName(),
-                                                 shop.get().getCurrency());
+        final String priceFormatted = shop.get().format(shop.get().bukkitLocation().getWorld().getName(), shop.get().getCurrency());
 
         // Shop item display slot from config (centered in row 2)
         final int shopItemSlot = (shopItemConfig != null)? shopItemConfig.getSlot() : 13;
@@ -113,7 +110,7 @@ public class MainPage extends QuickShopPage {
         final String infoStockMaterial = (infoStockConfig != null)? infoStockConfig.getMaterial() : "CHEST";
         final int infoStockSlot = (infoStockConfig != null)? infoStockConfig.getSlot() : 21;
         open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(infoStockMaterial, 1)
-                                                       .display(getConfigDisplay(id, infoStockConfig, "<yellow>Stock Information</yellow>"))
+                                                       .customName(getConfigDisplay(id, infoStockConfig, "<yellow>Stock Information</yellow>"))
                                                        .lore(getConfigLore(id, infoStockConfig, stockString)))
                                        .withSlot(infoStockSlot).build());
 
@@ -121,7 +118,7 @@ public class MainPage extends QuickShopPage {
         final String infoPriceMaterial = infoPriceConfig != null? infoPriceConfig.getMaterial() : "GOLD_INGOT";
         final int infoPriceSlot = infoPriceConfig != null? infoPriceConfig.getSlot() : 22;
         open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(infoPriceMaterial, 1)
-                                                       .display(getConfigDisplay(id, infoPriceConfig, "<gold>Price Information</gold>"))
+                                                       .customName(getConfigDisplay(id, infoPriceConfig, "<gold>Price Information</gold>"))
                                                        .lore(getConfigLore(id, infoPriceConfig, priceFormatted, amount)))
                                        .withSlot(infoPriceSlot).build());
 
@@ -131,11 +128,11 @@ public class MainPage extends QuickShopPage {
         SkullProfile sellerProfile = null;
         if(shop.get().getOwner().isRealPlayer()) {
           sellerProfile = new SkullProfile();
-          sellerProfile.setUuid(shop.get().getOwner().getUniqueId());
+          sellerProfile.uuid(shop.get().getOwner().getUniqueId());
         }
         final String ownerName = shop.get().getOwner().getDisplay();
         open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(infoSellerMaterial, 1)
-                                                       .display(getConfigDisplay(id, infoSellerConfig, "<aqua>Seller Information</aqua>"))
+                                                       .customName(getConfigDisplay(id, infoSellerConfig, "<aqua>Seller Information</aqua>"))
                                                        .lore(getConfigLore(id, infoSellerConfig, ownerName))
                                                        .profile(sellerProfile))
                                        .withSlot(infoSellerSlot).build());
@@ -146,7 +143,7 @@ public class MainPage extends QuickShopPage {
 
         final String enterPath = (shop.get().isSelling())? "trade.enter-buy" : "trade.enter-sell";
         open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(customAmountMaterial, 1)
-                                                       .display(getConfigDisplay(id, customAmountConfig, "<bold><blue>Custom Order</blue></bold>"))
+                                                       .customName(getConfigDisplay(id, customAmountConfig, "<bold><blue>Custom Order</blue></bold>"))
                                                        .lore(getConfigLore(id, customAmountConfig, amount, stockString)))
                                        .withActions(new GuiChatAction((message)->{
                                          if(!message.isEmpty()) {
@@ -167,11 +164,11 @@ public class MainPage extends QuickShopPage {
                                                return true;
                                              }
                                              if(shop.get().isBuying()) {
-                                               final Info info = new SimpleInfo(shop.get().getLocation(), ShopAction.PURCHASE_SELL, null, null, shop.get(), false);
-                                               Util.regionThread(shop.get().getLocation(), ()->QuickShop.getInstance().getShopManager().actionBuying(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
+                                               final Info info = new SimpleInfo(shop.get().bukkitLocation(), ShopAction.PURCHASE_SELL, null, null, shop.get(), false);
+                                               Util.regionThread(shop.get().bukkitLocation(), ()->QuickShop.getInstance().getShopManager().actionBuying(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
                                              } else {
-                                               final Info info = new SimpleInfo(shop.get().getLocation(), ShopAction.PURCHASE_BUY, null, null, shop.get(), false);
-                                               Util.regionThread(shop.get().getLocation(), ()->QuickShop.getInstance().getShopManager().actionSelling(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
+                                               final Info info = new SimpleInfo(shop.get().bukkitLocation(), ShopAction.PURCHASE_BUY, null, null, shop.get(), false);
+                                               Util.regionThread(shop.get().bukkitLocation(), ()->QuickShop.getInstance().getShopManager().actionSelling(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
                                              }
                                              return true;
                                            } catch(final NumberFormatException ignore) { }
@@ -196,24 +193,23 @@ public class MainPage extends QuickShopPage {
           final int quantity = configQuantities.get(i);
           final int slot = configSlots.get(i);
           final int adjustedAmount = (amount * quantity);
-          final String totalPrice = eco.format(BigDecimal.valueOf((quantity * shop.get().getPrice())),
-                                               shop.get().getLocation().getWorld().getName(),
-                                               shop.get().getCurrency());
+          final String totalPrice = shop.get().format(shop.get().bukkitLocation().getWorld().getName(),
+                                               shop.get().getCurrency(), quantity);
           final String displayText = (shop.get().isSelling())? "<green>Buy x" + adjustedAmount + "</green>" : "<gold>Sell x" + adjustedAmount + "</gold>";
 
           open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(quantityMaterial, Math.min(adjustedAmount, 64))
-                                                         .display(QuickShop.getInstance().platform().miniMessage().deserialize(displayText))
+                                                         .customName(QuickShop.getInstance().platform().miniMessage().deserialize(displayText))
                                                          .lore(getConfigLore(id, quantityConfig, totalPrice)))
                                          .withActions(new RunnableAction((click->{
                                            if(shop.get().isBuying()) {
 
-                                             final Info info = new SimpleInfo(shop.get().getLocation(), ShopAction.PURCHASE_SELL, null, null, shop.get(), false);
-                                             Util.regionThread(shop.get().getLocation(), ()->QuickShop.getInstance().getShopManager().actionBuying(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
+                                             final Info info = new SimpleInfo(shop.get().bukkitLocation(), ShopAction.PURCHASE_SELL, null, null, shop.get(), false);
+                                             Util.regionThread(shop.get().bukkitLocation(), ()->QuickShop.getInstance().getShopManager().actionBuying(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
                                              viewer.get().close(QuickShop.getInstance().createMenuPlayer(player));
                                            } else {
 
-                                             final Info info = new SimpleInfo(shop.get().getLocation(), ShopAction.PURCHASE_BUY, null, null, shop.get(), false);
-                                             Util.regionThread(shop.get().getLocation(), ()->QuickShop.getInstance().getShopManager().actionSelling(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
+                                             final Info info = new SimpleInfo(shop.get().bukkitLocation(), ShopAction.PURCHASE_BUY, null, null, shop.get(), false);
+                                             Util.regionThread(shop.get().bukkitLocation(), ()->QuickShop.getInstance().getShopManager().actionSelling(player, new BukkitInventoryWrapper(player.getInventory()), eco, info, shop.get(), quantity));
                                              viewer.get().close(QuickShop.getInstance().createMenuPlayer(player));
                                            }
                                          })))
@@ -225,7 +221,7 @@ public class MainPage extends QuickShopPage {
         final String closeMaterial = closeConfig != null? closeConfig.getMaterial() : "BARRIER";
         final int closeSlot = closeConfig != null? closeConfig.getSlot() : 49;
         open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(closeMaterial, 1)
-                                                       .display(getConfigDisplay(id, closeConfig, "<red>Close</red>")))
+                                                       .customName(getConfigDisplay(id, closeConfig, "<red>Close</red>")))
                                        .withActions(new RunnableAction((click->viewer.get().close(QuickShop.getInstance().createMenuPlayer(player)))))
                                        .withSlot(closeSlot).build());
       }

@@ -14,7 +14,6 @@ import com.ghostchu.quickshop.util.performance.BatchBukkitExecutor;
 import com.google.common.io.Files;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.block.BlockState;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -66,8 +65,8 @@ public class ShopMigrate extends AbstractMigrateComponent {
             getHikari().getShopManager().deleteShop(hikariShop);
           }
         }
-        final BlockState block = shopLoc.getBlock().getState();
-        if(!(block instanceof final InventoryHolder container)) {
+
+        if(!(shopLoc.getBlock().getState(false) instanceof InventoryHolder)) {
           getHikari().logger().warn("Shop Invalid: Shop block not a valid Container, failed to create InventoryHolder.");
           return;
         }
@@ -80,6 +79,7 @@ public class ShopMigrate extends AbstractMigrateComponent {
                 QUserImpl.createSync(getHikari().getPlayerFinder(), reremakeShop.getOwner()),
                 reremakeShop.isUnlimited(),
                 QuickShop.getInstance().getShopManager().shopTypeOrDefault(reremakeShop.getShopType().toID()),
+                QuickShop.getInstance().getShopManager().shopStateOrDefault("active"),
                 getReremakeShopExtra(reremakeShop),
                 reremakeShop.getCurrency(),
                 reremakeShop.isDisableDisplay(),

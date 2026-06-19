@@ -1,11 +1,13 @@
 package com.ghostchu.quickshop.util;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.management.ShopCreateEvent;
 import com.ghostchu.quickshop.api.inventory.CountableInventoryWrapper;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperIterator;
+import com.ghostchu.quickshop.api.localization.text.ProxiedLocale;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.ItemMatcher;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -17,16 +19,20 @@ import com.ghostchu.quickshop.obj.QUserImpl;
 import com.ghostchu.quickshop.shop.SimpleInfo;
 import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
 import com.ghostchu.quickshop.util.logger.Log;
+import dev.dejvokep.boostedyaml.route.Route;
 import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.DyeColor;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
 import org.bukkit.World;
@@ -42,16 +48,15 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
-import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.plugin.RegisteredListener;
+import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -81,7 +86,6 @@ import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class Util {
 
@@ -89,6 +93,8 @@ public class Util {
   private static final Set<Material> SHOPABLES = new HashSet<>();
   private static final List<BlockFace> VERTICAL_FACING = List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST);
   private static int BYPASSED_CUSTOM_STACKSIZE = -1;
+  //add limit for vanilla values
+  public static final int VANILLA_MAX_STACK_SIZE = 99;
   private static Yaml yaml = null;
   private static Boolean devMode = null;
   @Setter
@@ -142,10 +148,177 @@ public class Util {
     QuickShop.folia().getScheduler().runLaterAsync(runnable, 0);
   }
 
+  public static String locationToPDCString(final Location location) {
+
+    return location.getBlockX() + ";" + location.getBlockY() + ";" + location.getBlockZ();
+  }
+
+  public static Location locationFromPDCString(final World world, final @Nullable String locationString) {
+    if(locationString == null) {
+      return null;
+    }
+    final String[] split = locationString.split(";");
+    if(split.length < 3) {
+      return null;
+    }
+
+    return new Location(world, Integer.parseInt(split[0]), Integer.parseInt(split[1]), Integer.parseInt(split[2]));
+  }
+
   public static void playClickSound(@NotNull final Player player) {
 
     if(plugin.getConfig().getBoolean("effect.sound.onclick")) {
       player.playSound(player.getLocation(), Sound.BLOCK_DISPENSER_FAIL, 80.f, 1.0f);
+    }
+  }
+
+  public static void playSound(@NotNull final Player player, @NotNull final String config) {
+
+    final boolean globalEnabled = plugin.getConfig().getBoolean("effect.sound.enabled");
+    if(!globalEnabled) {
+      return;
+    }
+
+    final float globalVolume = plugin.getConfig().getFloat("effect.sound.volume");
+    final float globalPitch = plugin.getConfig().getFloat("effect.sound.pitch");
+
+    final Route route = Route.fromString(config);
+
+    if(!plugin.getConfig().contains(route)) {
+      return;
+    }
+
+    final Route parentEnabled = route.parent().add("enabled");
+    if(plugin.getConfig().contains(parentEnabled) && !plugin.getConfig().getBoolean(parentEnabled)) {
+      return;
+    }
+
+    final boolean enabled = plugin.getConfig().getBoolean(config + ".enabled", true);
+    if(!enabled) {
+      return;
+    }
+
+    final float volume = plugin.getConfig().getFloat(config + ".volume", globalVolume);
+    final float pitch = plugin.getConfig().getFloat(config + ".pitch", globalPitch);
+
+    //final Registry<Sound> registryAccess = RegistryAccess.registryAccess().getRegistry(RegistryKey.SOUND_EVENT);
+
+    player.playSound(player.getLocation(), Sound.valueOf(plugin.getConfig().getString(config + ".sound")), volume, pitch);
+  }
+
+  public static void playParticle(@NotNull final Player player, @NotNull final String config) {
+
+    if(!plugin.getConfig().getBoolean("effect.particle.enabled")) {
+      return;
+    }
+
+    final Route route = Route.fromString(config);
+    if(!plugin.getConfig().contains(route)) {
+      return;
+    }
+
+    final Route parentEnabled = route.parent().add("enabled");
+    if(plugin.getConfig().contains(parentEnabled) && !plugin.getConfig().getBoolean(parentEnabled)) {
+
+      return;
+    }
+
+    if(!plugin.getConfig().getBoolean(config + ".enabled", true)) {
+
+      return;
+    }
+
+    final String particleName = plugin.getConfig().getString(config + ".particle", "");
+    if(particleName == null || particleName.isEmpty()) {
+
+      return;
+    }
+
+    final Particle particle;
+    try {
+
+      particle = Particle.valueOf(particleName.toUpperCase());
+    } catch (final Exception e) {
+
+      plugin.logger().warn("Invalid particle: " + particleName);
+      return;
+    }
+
+    final int count = plugin.getConfig().getInt(config + ".count", 1);
+    final double extra = plugin.getConfig().getDouble(config + ".extra", 0.0);
+
+    final double offsetX = plugin.getConfig().getDouble(config + ".offset.x", 0.0);
+    final double offsetY = plugin.getConfig().getDouble(config + ".offset.y", 0.0);
+    final double offsetZ = plugin.getConfig().getDouble(config + ".offset.z", 0.0);
+
+    final boolean selfOnly = plugin.getConfig().getBoolean("effect.particle.self-only", true);
+    final int receiverDistance = plugin.getConfig().getInt("effect.particle.receiver-distance", 24);
+    final boolean byDistance = plugin.getConfig().getBoolean("effect.particle.receiver-by-distance", true);
+
+    final Location loc = player.getLocation().add(0, 1, 0);
+
+    final ParticleBuilder builder = new ParticleBuilder(particle)
+            .location(loc)
+            .count(count)
+            .extra(extra)
+            .offset(offsetX, offsetY, offsetZ);
+
+    if(plugin.getConfig().contains(config + ".dust.color")) {
+
+      final Color color = parseColor(plugin.getConfig().getString(config + ".dust.color"));
+      final float scale = (float) plugin.getConfig().getFloat(config + ".dust.scale", 1.0f);
+
+      builder.color(color, scale);
+    }
+
+    if(plugin.getConfig().contains(config + ".dust-transition.from")) {
+
+      final Color from = parseColor(plugin.getConfig().getString(config + ".dust-transition.from"));
+      final Color to = parseColor(plugin.getConfig().getString(config + ".dust-transition.to"));
+      final float scale = (float) plugin.getConfig().getFloat(config + ".dust-transition.scale", 1.0f);
+
+      builder.colorTransition(from, to, scale);
+    }
+
+    if(plugin.getConfig().contains(config + ".block.material")) {
+
+      final Material mat = Material.matchMaterial(plugin.getConfig().getString(config + ".block.material"));
+      if(mat != null) {
+
+        builder.data(mat.createBlockData());
+      }
+    }
+
+    if(plugin.getConfig().contains(config + ".item.material")) {
+
+      final Material mat = Material.matchMaterial(plugin.getConfig().getString(config + ".item.material"));
+      if(mat != null) {
+
+        builder.data(new ItemStack(mat));
+      }
+    }
+
+    if(selfOnly) {
+
+      builder.receivers(player);
+    } else {
+
+      builder.receivers(receiverDistance, byDistance);
+    }
+
+    builder.spawn();
+  }
+
+  private static Color parseColor(String hex) {
+    if(hex == null) return Color.WHITE;
+
+    hex = hex.replace("#", "");
+
+    try {
+      final int rgb = Integer.parseInt(hex, 16);
+      return Color.fromRGB(rgb);
+    } catch (final Exception e) {
+      return Color.WHITE;
     }
   }
 
@@ -410,12 +583,13 @@ public class Util {
     if(inv == null) {
       return 0;
     }
+
     if(inv instanceof final CountableInventoryWrapper ciw) {
       return ciw.countSpace(shop::matches);
     } else {
       final ItemStack item = shop.getItem();
       int space = 0;
-      final int itemMaxStackSize = getItemMaxStackSize(item.getType());
+      final int itemMaxStackSize = item.getMaxStackSize();
       for(final ItemStack iStack : inv) {
         if(iStack == null || iStack.getType() == Material.AIR) {
           space += itemMaxStackSize;
@@ -439,6 +613,16 @@ public class Util {
     return CUSTOM_STACKSIZE.getOrDefault(material, BYPASSED_CUSTOM_STACKSIZE == -1? material.getMaxStackSize() : BYPASSED_CUSTOM_STACKSIZE);
   }
 
+  public static int[] getItemMaxStackSizes(@NotNull final ItemStack[] item) {
+
+    final int[] stackSizes = new int[item.length];
+    for(int i = 0; i < item.length; i++) {
+
+      stackSizes[i] = getItemMaxStackSize(item[i].getType());
+    }
+    return stackSizes;
+  }
+
   /**
    * Returns the number of items that can be given to the inventory safely.
    *
@@ -458,7 +642,7 @@ public class Util {
       return ciw.countSpace(input->matcher.matches(item, input));
     } else {
       int space = 0;
-      final int itemMaxStackSize = getItemMaxStackSize(item.getType());
+      final int itemMaxStackSize = item.getMaxStackSize();
       for(final ItemStack iStack : inv) {
         if(iStack == null || iStack.getType() == Material.AIR) {
           space += itemMaxStackSize;
@@ -501,7 +685,7 @@ public class Util {
 
         if(exponent > 0) {
 
-          final int digits = QuickShop.getInstance().getConfig().getInt("maximum-digits-in-price", -1);
+          final int digits = QuickShop.getInstance().getConfig().getInt("shop.maximum-digits-in-price", -1);
           final BigDecimal value = baseValue.multiply(BigDecimal.TEN.pow(exponent));
           if(digits == -1) {
             return value;
@@ -682,8 +866,53 @@ public class Util {
     }
   }
 
+  public static Component getTextDisplay(@NotNull final Shop shop, @NotNull final ItemStack itemStack) {
+    if(!plugin.getConfig().getBoolean("shop.text-display.enabled", false)) {
+      return Component.empty();
+    }
+
+    Component display = Component.empty();
+    final List<String> lines = plugin.getConfig().getStringList("shop.text-display.lines");
+    final ProxiedLocale locale = plugin.text().findRelativeLanguages(plugin.text().getDefLocale());
+    for(int i = 0; i < lines.size(); i++) {
+
+      Component line = MiniMessage.miniMessage().deserialize(lines.get(i));
+
+      line = replaceComponent(line, "<item_name>", Util.getItemStackName(itemStack));
+      line = replaceComponent(line, "<price>", Component.text(plugin.getShopManager().format(shop.getPrice(), shop)));
+      line = replaceComponent(line, "<amount>", Component.text(itemStack.getAmount()));
+      line = replaceComponent(line, "<price_amount>", plugin.getShopManager().shopLayoutProvider().renderPrice(shop, locale));
+      line = replaceComponent(line, "<owner>", shop.ownerName());
+      line = replaceComponent(line, "<type>", plugin.text().of(shop.shopType().translationKey()).forLocale());
+      line = replaceComponent(line, "<status>", Util.getItemStackName(itemStack));
+      line = replaceComponent(line, "<level>", plugin.getShopManager().shopLayoutProvider().renderLevels(shop, locale));
+
+      display = display.append(line);
+
+      if(i < lines.size() - 1) {
+        display = display.append(Component.newline());
+      }
+    }
+    return display;
+  }
+
+  public static Component replaceComponent(@NotNull final Component component,
+                                           @NotNull final String placeholder,
+                                           @NotNull final Component replacement) {
+
+    return component.replaceText(builder -> builder
+            .matchLiteral(placeholder)
+            .replacement(replacement));
+  }
+
   @NotNull
   public static Component getItemStackName(@NotNull final ItemStack itemStack) {
+
+    return getItemStackName(itemStack, plugin.text().getDefLocale());
+  }
+
+  @NotNull
+  public static Component getItemStackName(@NotNull final ItemStack itemStack, final String locale) {
 
     Component result = getItemCustomName(itemStack);
     if(isEmptyComponent(result)) {
@@ -700,11 +929,22 @@ public class Util {
   @Nullable
   public static Component getItemCustomName(@NotNull final ItemStack itemStack) {
 
+    return getItemCustomName(itemStack, plugin.text().getDefLocale());
+  }
+
+  @Nullable
+  public static Component getItemCustomName(@NotNull final ItemStack itemStack, final String locale) {
+
     if(useEnchantmentForEnchantedBook() && itemStack.getType() == Material.ENCHANTED_BOOK) {
       final ItemMeta meta = itemStack.getItemMeta();
       if(meta instanceof final EnchantmentStorageMeta enchantmentStorageMeta && enchantmentStorageMeta.hasStoredEnchants()) {
         return getFirstEnchantmentName(enchantmentStorageMeta);
       }
+    }
+
+    if(usePotionForPotionItem() && itemStack.getItemMeta() instanceof PotionMeta) {
+
+      return getFirstPotionEffectName(itemStack, locale);
     }
 
 
@@ -817,15 +1057,26 @@ public class Util {
       name = MsgUtil.setHandleFailedHover(null, Component.text(enchantment.getKey().getKey()));
       plugin.logger().warn("Failed to handle translation for Enchantment {}", enchantment.getKey(), throwable);
     }
-    if(level > 1) {
-      name.append(Component.text(" " + RomanNumber.toRoman(level)));
-    }
+    name = name.append(Component.text(" " + RomanNumber.toRoman(level)));
     return name;
   }
 
   public static boolean useEnchantmentForEnchantedBook() {
 
     return plugin.getConfig().getBoolean("shop.use-enchantment-for-enchanted-book");
+  }
+
+  @Nullable
+  public static Entry<Enchantment, Integer> getFirstEnchantment(@NotNull final ItemStack itemStack) {
+
+    final ItemMeta meta = itemStack.getItemMeta();
+    if(meta instanceof final EnchantmentStorageMeta enchantmentStorageMeta && enchantmentStorageMeta.hasStoredEnchants()) {
+
+      return enchantmentStorageMeta.getStoredEnchants().entrySet().stream().findFirst().orElse(null);
+    } else {
+
+      return meta.getEnchants().entrySet().stream().findFirst().orElse(null);
+    }
   }
 
   @NotNull
@@ -836,6 +1087,72 @@ public class Util {
     }
     final Entry<Enchantment, Integer> entry = meta.getStoredEnchants().entrySet().iterator().next();
     return enchantmentDataToComponent(entry.getKey(), entry.getValue());
+  }
+
+  public static boolean usePotionForPotionItem() {
+
+    return plugin.getConfig().getBoolean("shop.use-effect-for-potion-item");
+  }
+
+  @Nullable
+  public static Component getFirstPotionEffectName(@NotNull final ItemStack item) {
+
+    return getFirstPotionEffectName(item, plugin.text().getDefLocale());
+  }
+
+  @Nullable
+  public static Component getFirstPotionEffectName(@NotNull final ItemStack item, final String locale) {
+
+    Component name = null;
+    final PotionEffect effect = getFirstPotionEffect(item);
+    if(effect != null) {
+
+      name = plugin.platform().getTranslation(effect.getType());
+
+      name = name.append(Component.text(" " + RomanNumber.toRoman(effect.getAmplifier() + 1)));
+
+      name = name.append(Component.text(" " + formatDuration(effect)));
+
+      if(item.getType() == Material.SPLASH_POTION) {
+
+        name = name.append(Component.text(" ")).append(plugin.text().of("signs.splash-potion").forLocale(locale));
+      } else if(item.getType() == Material.LINGERING_POTION) {
+
+        name = name.append(Component.text(" ")).append(plugin.text().of("signs.linger-potion").forLocale(locale));
+      }
+    }
+    return name;
+  }
+
+  @Nullable
+  public static PotionEffect getFirstPotionEffect(@NotNull final ItemStack item) {
+
+    final ItemMeta meta = item.getItemMeta();
+    if(meta instanceof final PotionMeta potion && potion.getBasePotionType() != null && !potion.getBasePotionType().getPotionEffects().isEmpty()) {
+      return potion.getBasePotionType().getPotionEffects().getFirst();
+    }
+    return null;
+  }
+
+  public static Component getPotionLevel(final PotionEffect effect) {
+    return Component.text(RomanNumber.toRoman(effect.getAmplifier() + 1));
+  }
+
+  public static String getPotionDuration(final PotionEffect effect) {
+    return formatDuration(effect);
+  }
+
+  public static String formatDuration(final PotionEffect effect) {
+    if(effect.isInfinite()) {
+
+      return "∞";
+    }
+
+    final int totalSeconds = effect.getDuration() / 20;
+    final int minutes = totalSeconds / 60;
+    final int seconds = totalSeconds % 60;
+
+    return minutes + ":" + String.format("%02d", seconds);
   }
 
   public static int getItemTotalAmountsInMap(@NotNull final Map<Integer, ItemStack> map) {
@@ -895,9 +1212,15 @@ public class Util {
    * @return the player names
    */
   @NotNull
-  public static List<String> getPlayerList() {
+  public static List<String> getPlayerList(final CommandSender sender) {
 
-    final List<String> tabList = Bukkit.getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList());
+    final List<String> tabList = new ArrayList<>();
+    if(sender instanceof final Player player) {
+      tabList.addAll(Bukkit.getOnlinePlayers().stream().filter(player::canSee).map(Player::getName).toList());
+    } else {
+      tabList.addAll(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
+    }
+
     if(plugin.getConfig().getBoolean("include-offlineplayer-list")) {
       tabList.addAll(Arrays.stream(Bukkit.getOfflinePlayers()).map(OfflinePlayer::getName).filter(Objects::nonNull).toList());
     }
@@ -1092,7 +1415,16 @@ public class Util {
       }
 
       if("*".equalsIgnoreCase(data[0])) {
-        BYPASSED_CUSTOM_STACKSIZE = Integer.parseInt(data[1]);
+        try {
+
+          BYPASSED_CUSTOM_STACKSIZE = Integer.parseInt(data[1]);
+          if(BYPASSED_CUSTOM_STACKSIZE > VANILLA_MAX_STACK_SIZE) {
+
+            BYPASSED_CUSTOM_STACKSIZE = VANILLA_MAX_STACK_SIZE;
+            plugin.logger().warn("custom-item-stacksize for entry * was higher than the vanilla limit, resetting to maximum vanilla limit.", material);
+          }
+        } catch(final NumberFormatException ignore) {
+        }
       }
 
       final Material mat = Material.matchMaterial(data[0]);
@@ -1101,7 +1433,20 @@ public class Util {
         continue;
       }
 
-      CUSTOM_STACKSIZE.put(mat, Integer.parseInt(data[1]));
+      try {
+
+        final int stackSize = Integer.parseInt(data[1]);
+        final boolean invalid = stackSize > VANILLA_MAX_STACK_SIZE;
+
+        CUSTOM_STACKSIZE.put(mat, ((invalid)? VANILLA_MAX_STACK_SIZE : stackSize));
+
+        if(invalid) {
+
+          plugin.logger().warn("custom-item-stacksize for material {} was higher than the vanilla limit, resetting to maximum vanilla limit.", material);
+        }
+      } catch(final NumberFormatException ignore) {
+
+      }
     }
     try {
 
@@ -1402,24 +1747,9 @@ public class Util {
     return cfg.saveToString();
   }
 
-  /**
-   * Unregister all listeners registered instances that belong to specified class
-   *
-   * @param plugin Plugin instance
-   * @param clazz  Class to unregister
-   */
-  public static void unregisterListenerClazz(@NotNull final Plugin plugin, @NotNull final Class<? extends Listener> clazz) {
-
-    for(final RegisteredListener registeredListener : HandlerList.getRegisteredListeners(plugin)) {
-      if(registeredListener.getListener().getClass().equals(clazz)) {
-        HandlerList.unregisterAll(registeredListener.getListener());
-      }
-    }
-  }
-
   public static boolean checkIfBungee() {
 
-    if(PackageUtil.parsePackageProperly("forceBungeeCord").asBoolean(false)) {
+    if(plugin.getConfig().getBoolean("proxy.force-bungeecord", false)) {
       return true;
     }
 

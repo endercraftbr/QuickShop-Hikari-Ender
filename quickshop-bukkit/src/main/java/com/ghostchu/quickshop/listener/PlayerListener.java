@@ -87,7 +87,7 @@ public class PlayerListener extends AbstractQSListener {
   @EventHandler(priority = EventPriority.LOW)
   public void onClick(final PlayerInteractEvent event) {
     // Deprecated: Can use useInteractedBlock() == Result.DENY instead
-    if(event.isCancelled() && PackageUtil.parsePackageProperly("ignoreCancelledInteractEvent").asBoolean(true)) {
+    if(event.isCancelled() && plugin.getConfig().getBoolean("shop.ignore-cancelled-interact-event", true)) {
       return;
     }
     if(event.getHand() != EquipmentSlot.HAND) {
@@ -170,7 +170,7 @@ public class PlayerListener extends AbstractQSListener {
       }
     }
 
-    if(shop == null && b.getState() instanceof Container) {
+    if(shop == null && b.getState(false) instanceof Container) {
 
       return new AbstractMap.SimpleImmutableEntry<>(shop, InteractionClick.CONTAINER);
     }
@@ -202,7 +202,7 @@ public class PlayerListener extends AbstractQSListener {
     if(!Util.isWallSign(block.getType())) {
       return;
     }
-    final BlockState state = e.getBlock().getState();
+    final BlockState state = e.getBlock().getState(false);
     if(state instanceof final Sign sign) {
       if(sign.getPersistentDataContainer().has(Shop.SHOP_NAMESPACED_KEY, ShopSignPersistentDataType.INSTANCE)) {
         e.setCancelled(true);
@@ -257,8 +257,13 @@ public class PlayerListener extends AbstractQSListener {
     plugin.getPlayerFinder().cache(e.getPlayer().getUniqueId(), e.getPlayer().getName());
     // Notify the player any messages they were sent
     if(plugin.getConfig().getBoolean("shop.auto-fetch-shop-messages")) {
-      final long delay = PackageUtil.parsePackageProperly("flushTransactionDelay").asLong(60);
+      final long delay = plugin.getConfig().getLong("shop.join-flush-delay", 60L);
       QuickShop.folia().getScheduler().runLaterAsync(()->MsgUtil.flush(e.getPlayer()), delay);
+    }
+
+    if(plugin.displayEntityItemManager() != null) {
+
+      plugin.displayEntityItemManager().addPlayer(e.getPlayer());
     }
   }
 
