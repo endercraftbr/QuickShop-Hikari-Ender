@@ -7,6 +7,7 @@ import com.ghostchu.quickshop.command.subcommand.SubCommand_About;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Amount;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Avoid;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Benefit;
+import com.ghostchu.quickshop.command.subcommand.SubCommand_BenefitAll;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Browse;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Buy;
 import com.ghostchu.quickshop.command.subcommand.SubCommand_Clean;
@@ -75,8 +76,6 @@ import com.ghostchu.quickshop.util.performance.PerfMonitor;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.Reloadable;
 import com.google.common.collect.ImmutableList;
-import lombok.Data;
-import lombok.Getter;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -94,10 +93,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 
-@Data
 @SuppressWarnings("unchecked")
 public class SimpleCommandManager implements CommandManager, TabCompleter, CommandExecutor, SubPasteItem, Reloadable {
 
@@ -108,6 +107,40 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
 
   private boolean playSoundOnTabComplete;
   private boolean playSoundOnCommand;
+
+  public static final String[] MODERATOR_NODES = {
+          "quickshop.moderator",
+          "quickshop.tag.clear",
+          "quickshop.tag.clearall",
+          "quickshop.setowner",
+          "quickshop.setuppermission",
+          "quickshop.other.destroy",
+          "quickshop.other.open",
+          "quickshop.other.price",
+          "quickshop.bypass.*",
+          "quickshop.alerts",
+          "quickshop.create.admin",
+          "quickshop.history.*",
+          "quickshop.transferownership.other",
+          "quickshop.other.changeitem",
+          "quickshop.other.changeamount",
+          "quickshop.other.staff",
+          "quickshop.other.currency",
+          "quickshop.other.taxaccount",
+          "quickshop.other.toggledisplay",
+          "quickshop.purge",
+          "quickshop.other.setowner",
+          "quickshop.taxaccount",
+          "quickshop.toggledisplayall.admin",
+          "quickshop.other.shopnaming",
+          "quickshop.bypass.namefee",
+          "quickshop.other.search",
+          "quickshop.other.preview",
+          "quickshop.other.use",
+          "quickshop.other.benefit",
+          "quickshop.other.sign",
+          "quickshop.other.history"
+  };
 
   public SimpleCommandManager(final QuickShop plugin) {
 
@@ -162,6 +195,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
                     .permission("quickshop.setowner")
                     .executor(new SubCommand_SetOwner(plugin))
                     .build());
+
     registerCmd(
             CommandContainer.builder()
                     .prefix("amount")
@@ -204,7 +238,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
             CommandContainer.builder()
                     .prefix("silentfreeze")
                     .hidden(true)
-                    .permission("quickshop.togglesilentfreeze")
+                    .permission("quickshop.togglefreeze")
                     .executor(new SubCommand_SilentFreeze(plugin))
                     .build());
     registerCmd(
@@ -445,6 +479,11 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
                         .executor(new SubCommand_Benefit(plugin))
                         .build());
     registerCmd(CommandContainer.builder()
+                        .prefix("benefitall")
+                        .permission("quickshop.benefitall")
+                        .executor(new SubCommand_BenefitAll(plugin))
+                        .build());
+    registerCmd(CommandContainer.builder()
                         .prefix("browse")
                         .permission("quickshop.browse")
                         .executor(new SubCommand_Browse(plugin))
@@ -566,7 +605,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
         return true;
       }
     }
-    if(sender instanceof final Player player && playSoundOnCommand) {
+    if(sender instanceof Player player && playSoundOnCommand) {
       player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 80.0F, 1.0F);
     }
     if(cmdArg.length == 0) {
@@ -599,7 +638,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
           return true;
         }
         Log.debug("Execute container: " + container.getPrefix() + " - " + cmdArg[0]);
-        try(final PerfMonitor ignored = new PerfMonitor("Execute command " + container.getPrefix() + " " + CommonUtil.array2String(passThroughArgs), Duration.of(2, ChronoUnit.SECONDS))) {
+        try(PerfMonitor ignored = new PerfMonitor("Execute command " + container.getPrefix() + " " + CommonUtil.array2String(passThroughArgs), Duration.of(2, ChronoUnit.SECONDS))) {
           container.getExecutor().onCommand_Internal(capture(sender), commandLabel, passThroughArgs);
         }
         return true;
@@ -669,16 +708,13 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   }
 
   @Override
-  public @Nullable List<String> onTabComplete(
-          @NotNull final CommandSender sender,
-          @NotNull final Command command,
-          @NotNull final String commandLabel,
-          @NotNull final String[] cmdArg) {
+  @Nullable
+  public List<String> onTabComplete(@NotNull final CommandSender sender, @NotNull final Command command, @NotNull final String commandLabel, @NotNull final String[] cmdArg) {
     // No args, it shouldn't happened
     if(plugin.getBootError() != null) {
       return Collections.emptyList();
     }
-    if(sender instanceof final Player player && playSoundOnTabComplete) {
+    if(sender instanceof Player player && playSoundOnTabComplete) {
       player.playSound(player.getLocation(), Sound.BLOCK_DISPENSER_FAIL, 80.0F, 1.0F);
     }
     if(cmdArg.length <= 1) {
@@ -780,7 +816,7 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
     if(newPrefix != null && !newPrefix.isEmpty()) {
       container.setPrefix(newPrefix);
       if(container.getDescription() == null) {
-        container.setDescription((locale)->plugin.text().of("command.description." + originalPrefix).forLocale());
+        container.setDescription((locale)->plugin.text().of("command.description." + originalPrefix).forLocale(locale));
       }
       if(!newPrefix.equalsIgnoreCase(originalPrefix)) {
         registerCmdDirect(buildHiddenAlias(container, originalPrefix));
@@ -809,7 +845,8 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   }
 
   @Override
-  public @NotNull String genBody() {
+  @NotNull
+  public String genBody() {
 
     final HTMLTable table = new HTMLTable(2);
     table.setTableTitle("Prefix", "Permissions", "Selective Permissions", "Executor Type", "Binding");
@@ -820,7 +857,8 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   }
 
   @Override
-  public @NotNull String getTitle() {
+  @NotNull
+  public String getTitle() {
 
     return "Command Manager";
   }
@@ -832,7 +870,6 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
     return Reloadable.super.reloadModule();
   }
 
-  @Getter
   private enum Action {
     EXECUTE("execute"),
     TAB_COMPLETE("tab-complete");
@@ -850,7 +887,66 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   }
 
   private enum PermissionType {
-    REQUIRE,
-    SELECTIVE
+    REQUIRE, SELECTIVE;
+  }
+
+  public List<CommandContainer> getCmds() {
+
+    return this.cmds;
+  }
+
+  public QuickShop getPlugin() {
+
+    return this.plugin;
+  }
+
+  public CommandContainer getRootContainer() {
+
+    return this.rootContainer;
+  }
+
+  public boolean isPlaySoundOnTabComplete() {
+
+    return this.playSoundOnTabComplete;
+  }
+
+  public boolean isPlaySoundOnCommand() {
+
+    return this.playSoundOnCommand;
+  }
+
+  public void setPlaySoundOnTabComplete(final boolean playSoundOnTabComplete) {
+
+    this.playSoundOnTabComplete = playSoundOnTabComplete;
+  }
+
+  public void setPlaySoundOnCommand(final boolean playSoundOnCommand) {
+
+    this.playSoundOnCommand = playSoundOnCommand;
+  }
+
+  @Override
+  public boolean equals(final Object o) {
+
+    if(o == this) return true;
+    if(!(o instanceof SimpleCommandManager)) return false;
+    final SimpleCommandManager other = (SimpleCommandManager)o;
+    return this.isPlaySoundOnTabComplete() == other.isPlaySoundOnTabComplete()
+           && this.isPlaySoundOnCommand() == other.isPlaySoundOnCommand()
+           && Objects.equals(this.getCmds(), other.getCmds())
+           && Objects.equals(this.getPlugin(), other.getPlugin())
+           && Objects.equals(this.getRootContainer(), other.getRootContainer());
+  }
+
+  @Override
+  public int hashCode() {
+
+    return Objects.hash(this.isPlaySoundOnTabComplete(), this.isPlaySoundOnCommand(), this.getCmds(), this.getPlugin(), this.getRootContainer());
+  }
+
+  @Override
+  public String toString() {
+
+    return "SimpleCommandManager(cmds=" + this.getCmds() + ", plugin=" + this.getPlugin() + ", rootContainer=" + this.getRootContainer() + ", playSoundOnTabComplete=" + this.isPlaySoundOnTabComplete() + ", playSoundOnCommand=" + this.isPlaySoundOnCommand() + ")";
   }
 }

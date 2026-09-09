@@ -18,6 +18,7 @@ package com.ghostchu.quickshop.menu.keeper;
  */
 
 import com.ghostchu.quickshop.QuickShop;
+import com.ghostchu.quickshop.api.event.display.ItemPreviewComponentPrePopulateEvent;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermission;
@@ -31,7 +32,6 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.logging.container.ShopRemoveLog;
 import net.tnemc.item.AbstractItemStack;
-import net.tnemc.item.bukkit.BukkitItemStack;
 import net.tnemc.item.providers.SkullProfile;
 import net.tnemc.menu.core.builder.IconBuilder;
 import net.tnemc.menu.core.callbacks.page.PageOpenCallback;
@@ -85,6 +85,7 @@ public class MainPage extends QuickShopPage {
 
       final Optional<Shop> shop = getShop(viewer.get());
       final Player player = Bukkit.getPlayer(id);
+
       if(shop.isPresent() && player != null) {
 
         // Clear existing icons to ensure fresh data on reopen
@@ -117,12 +118,14 @@ public class MainPage extends QuickShopPage {
         // Shop item preview - top center (slot 4)
         final ItemStack shopItem = shop.get().getItem();
         final int shopItemSlot = shopItemConfig != null? shopItemConfig.getSlot() : 4;
-        open.getPage().addIcon(new IconBuilder(new BukkitItemStack().of(shopItem)).withSlot(shopItemSlot).build());
+
+        final ItemPreviewComponentPrePopulateEvent previewComponentPrePopulateEvent = new ItemPreviewComponentPrePopulateEvent(shopItem, player);
+        previewComponentPrePopulateEvent.callEvent();
+        final AbstractItemStack<ItemStack> shopItemStack = QuickShop.getInstance().stack(previewComponentPrePopulateEvent.getItemStack());
+        open.getPage().addIcon(new IconBuilder(shopItemStack).withSlot(shopItemSlot).build());
 
         // Always read price directly from shop to get the latest value
         final double currentPrice = shop.get().getPrice();
-
-
 
         final GuiConfig.IconConfig activeConfig = (displayToggleConfig != null)? displayToggleConfig.getSubIcon("active") : null;
         final GuiConfig.IconConfig inactiveConfig = (displayToggleConfig != null)? displayToggleConfig.getSubIcon("inactive") : null;
@@ -198,7 +201,7 @@ public class MainPage extends QuickShopPage {
         final int freezeToggleSlot = (freezeToggleConfig != null)? freezeToggleConfig.getSlot() : 20;
 
         if(shop.get().playerAuthorize(id, BuiltInShopPermission.SET_SHOP_STATE)
-           && QuickShop.getInstance().perm().hasPermission(player, "quickshop.freeze")
+           && QuickShop.getInstance().perm().hasPermission(player, "quickshop.togglefreeze")
            || QuickShop.getInstance().perm().hasPermission(player, "quickshop.other.freeze")) {
 
           final String freezeText = QuickShop.getInstance().text().of("shop-state.freeze").plain();
@@ -263,11 +266,20 @@ public class MainPage extends QuickShopPage {
 
           final StateIcon changeIcon = new StateIcon(buyingStack, null, "SHOP_TYPE", modeState, (currentState)->{
             if(currentState.toUpperCase(Locale.ROOT).equals("SELLING")) {
+              if(!ShopUtil.canChangeShopType(QuickShop.getInstance(), player, shop.get(), BUYING_TYPE)) {
+                return currentState;
+              }
               Util.regionThread(shop.get().bukkitLocation(), ()->shop.get().shopType(BUYING_TYPE));
               return "BUYING";
             } else if(currentState.toUpperCase(Locale.ROOT).equals("BUYING")) {
+              if(!ShopUtil.canChangeShopType(QuickShop.getInstance(), player, shop.get(), SELLING_TYPE)) {
+                return currentState;
+              }
               Util.regionThread(shop.get().bukkitLocation(), ()->shop.get().shopType(SELLING_TYPE));
               return "SELLING";
+            }
+            if(!ShopUtil.canChangeShopType(QuickShop.getInstance(), player, shop.get(), SELLING_TYPE)) {
+              return currentState;
             }
             Util.regionThread(shop.get().bukkitLocation(), ()->shop.get().shopType(SELLING_TYPE));
             return "SELLING";
@@ -311,30 +323,34 @@ public class MainPage extends QuickShopPage {
         }
 
         // Staff Icon from config
-        final String staffMaterial = staffConfig != null? staffConfig.getMaterial() : "PLAYER_HEAD";
-        final int staffSlot = staffConfig != null? staffConfig.getSlot() : 23;
+        final boolean disableStaff = staffConfig.section().getBoolean("disable", false);
 
-        SkullProfile profile = null;
-        if(shop.get().getOwner().isRealPlayer()) {
-          profile = new SkullProfile();
-          profile.uuid(shop.get().getOwner().getUniqueId());
-        }
+        if(!disableStaff) {
+          final String staffMaterial = staffConfig != null? staffConfig.getMaterial() : "PLAYER_HEAD";
+          final int staffSlot = staffConfig != null? staffConfig.getSlot() : 23;
 
-        if((!shop.get().playerAuthorize(id, BuiltInShopPermission.MANAGEMENT_PERMISSION)
-            && !QuickShop.getInstance().perm().hasPermission(player, "quickshop.other.staff"))) {
+          SkullProfile profile = null;
+          if(shop.get().getOwner().isRealPlayer()) {
+            profile = new SkullProfile();
+            profile.uuid(shop.get().getOwner().getUniqueId());
+          }
 
-          open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(staffMaterial, 1)
-                                                         .customName(getConfigDisplay(id, staffConfig, "<gray>Shop Staff (No Permission)</gray>"))
-                                                         .profile(profile))
-                                         .withSlot(staffSlot).build());
-        } else {
+          if((!shop.get().playerAuthorize(id, BuiltInShopPermission.MANAGEMENT_PERMISSION)
+              && !QuickShop.getInstance().perm().hasPermission(player, "quickshop.other.staff"))) {
 
-          open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(staffMaterial, 1)
-                                                         .customName(getConfigDisplay(id, staffConfig, "<bold><aqua>Shop Staff</aqua></bold>"))
-                                                         .lore(getConfigLore(id, staffConfig))
-                                                         .profile(profile))
-                                         .withSlot(staffSlot)
-                                         .withActions(new SwitchMenuAction("qs:staff")).build());
+            open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(staffMaterial, 1)
+                                                           .customName(getConfigDisplay(id, staffConfig, "<gray>Shop Staff (No Permission)</gray>"))
+                                                           .profile(profile))
+                                           .withSlot(staffSlot).build());
+          } else {
+
+            open.getPage().addIcon(new IconBuilder(QuickShop.getInstance().stack().of(staffMaterial, 1)
+                                                           .customName(getConfigDisplay(id, staffConfig, "<bold><aqua>Shop Staff</aqua></bold>"))
+                                                           .lore(getConfigLore(id, staffConfig))
+                                                           .profile(profile))
+                                           .withSlot(staffSlot)
+                                           .withActions(new SwitchMenuAction("qs:staff")).build());
+          }
         }
 
         // History Icon from config (NEW - quick access to history)

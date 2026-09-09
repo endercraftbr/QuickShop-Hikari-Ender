@@ -57,7 +57,7 @@ public abstract class AbstractDisplayItem implements Reloadable {
   protected AbstractDisplayItem(final Shop shop) {
 
     this.shop = shop;
-    this.originalItemStack = shop.getItem().clone();
+    this.originalItemStack = shop.getItem();
     PLUGIN.getReloadManager().register(this);
     init();
   }
@@ -153,7 +153,7 @@ public abstract class AbstractDisplayItem implements Reloadable {
   public static ShopProtectionFlag createShopProtectionFlag(
           @NotNull final ItemStack itemStack, @NotNull final Shop shop) {
 
-    return new ShopProtectionFlag(shop.bukkitLocation().toString(), Util.serialize(itemStack));
+    return new ShopProtectionFlag(shop.bukkitLocation().toString(), shop.itemSerializeString());
   }
 
   public static boolean isVirtualDisplayDoesntWork() {

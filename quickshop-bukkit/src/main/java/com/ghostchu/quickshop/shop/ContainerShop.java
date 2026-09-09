@@ -41,8 +41,11 @@ import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.common.util.JsonUtil;
 import com.ghostchu.quickshop.database.bean.SimpleDataRecord;
 import com.ghostchu.quickshop.obj.QUserImpl;
+import com.ghostchu.quickshop.shop.cache.SimpleShopInventoryCountCache;
 import com.ghostchu.quickshop.shop.datatype.ShopSignPersistentDataType;
 import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
+import com.ghostchu.quickshop.shop.display.display.DisplayEntityItemManager;
+import com.ghostchu.quickshop.shop.display.virtual.VirtualDisplayItemManager;
 import com.ghostchu.quickshop.util.MsgUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
@@ -50,7 +53,7 @@ import com.ghostchu.quickshop.util.logging.container.ShopRemoveLog;
 import com.ghostchu.quickshop.util.performance.PerfMonitor;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.Reloadable;
-import lombok.EqualsAndHashCode;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
@@ -61,6 +64,8 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Sign;
+import org.bukkit.block.TileState;
+import org.bukkit.block.sign.Side;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
@@ -68,7 +73,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -88,32 +95,32 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static com.ghostchu.quickshop.shop.SimpleShopManager.CHEST_SHOP_OWNER;
 import static com.ghostchu.quickshop.util.Util.waitForFuture;
 import static java.math.BigDecimal.ZERO;
 
 /**
  * ChestShop core
  */
-@EqualsAndHashCode
 public class ContainerShop implements Shop<Double, Location>, Reloadable {
 
   // We use deprecated method to create a fake quickshop-reremake namespace to trick bukkit to access legacy data.
   private static final NamespacedKey LEGACY_SHOP_NAMESPACED_KEY = new NamespacedKey("quickshop", "shopsign");
   private static final String LEGACY_SHOP_SIGN_RECOGNIZE_PATTERN = "§d§o ";
+
+  private final Map<Key, String> extraMap = new ConcurrentHashMap<>();
+
   @NotNull
   private final Location location;
-  @EqualsAndHashCode.Exclude
   private final QuickShop plugin;
-  @EqualsAndHashCode.Exclude
   private final UUID runtimeRandomUniqueId = UUID.randomUUID();
   @NotNull
   private final Map<UUID, String> playerGroup;
-  @EqualsAndHashCode.Exclude
   private final boolean isDeleted = false;
-  private YamlConfiguration extra;
   private long shopId;
   private QUser owner;
   private double price;
@@ -122,20 +129,12 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   private boolean unlimited;
   @NotNull
   private ItemStack item;
-  @NotNull
-  private ItemStack originalItem;
+  private String itemSerialize;
   @Nullable
-  @EqualsAndHashCode.Exclude
   private AbstractDisplayItem displayItem = null;
-  @EqualsAndHashCode.Exclude
   private volatile boolean isLoaded = false;
-  @EqualsAndHashCode.Exclude
   private volatile boolean createBackup = false;
-  @EqualsAndHashCode.Exclude
-  private InventoryPreview inventoryPreview = null;
-  @EqualsAndHashCode.Exclude
   private boolean dirty;
-  @EqualsAndHashCode.Exclude
   private boolean updating = false;
   @Nullable
   private String currency;
@@ -150,6 +149,9 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
 
   @NotNull
   private BenefitProvider benefit;
+
+  @NotNull
+  private final SimpleShopInventoryCountCache inventoryCountCache;
 
   //updating objects
   private final AtomicBoolean updatingAtomic = new AtomicBoolean(false);
@@ -179,7 +181,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
           final boolean unlimited,
           @NotNull final IShopType type,
           @NotNull final ShopState state,
-          @Nullable final YamlConfiguration extra,
+          @Nullable final Map<Key, String> extra,
           @Nullable final String currency,
           final boolean disableDisplay,
           @Nullable final QUser taxAccount,
@@ -187,7 +189,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
           @NotNull final String symbolLink,
           @Nullable final String shopName,
           @NotNull final Map<UUID, String> playerGroup,
-          @NotNull final BenefitProvider shopBenefit) {
+          @NotNull final BenefitProvider shopBenefit,
+          @NotNull final SimpleShopInventoryCountCache inventoryCountCache) {
 
     this.shopId = shopId;
     this.shopName = shopName;
@@ -204,7 +207,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     }
 
     this.item = item.clone();
-    this.originalItem = item.clone();
+    updateSerializeItem();
+
     this.plugin = plugin;
     this.playerGroup = new HashMap<>(playerGroup);
     if(!plugin.isAllowStack()) {
@@ -223,7 +227,12 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     this.shopType = type;
     this.shopState = state;
     this.unlimited = unlimited;
-    this.extra = extra;
+
+    if (extra != null) {
+
+      this.extraMap.putAll(extra);
+    }
+
     this.currency = currency;
     this.disableDisplay = disableDisplay;
     this.taxAccount = taxAccount;
@@ -236,6 +245,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     }
     this.symbolLink = symbolLink;
     this.inventoryWrapperProvider = inventoryWrapperProvider;
+    this.inventoryCountCache = inventoryCountCache;
     updateShopData();
     // ContainerShop constructor is not allowed to write any persistent data to disk
     // ContainerShop constructor may run on both ServerThread and AsyncThread
@@ -243,18 +253,13 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
 
   private void updateShopData() {
 
-    if(this.extra == null) {
-      return;
-    }
+    if (this.extraMap.containsKey("currency")) {
 
-    final ConfigurationSection section = getExtra(plugin.getJavaPlugin());
-    if(section.getString("currency") != null) {
-      this.currency = section.getString("currency");
-      section.set("currency", null);
+      this.currency = this.extraMap.get("currency");
+      this.extraMap.remove("currency");
       Log.debug("Shop " + this + " currency data upgrade successful.");
       setDirty();
     }
-
   }
 
   /**
@@ -318,7 +323,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     if(this.displayItem == null) {
       try {
         final DisplayProvider provider = ServiceInjector.getInjectedService(DisplayProvider.class, null);
-        if(provider == null && AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM && plugin.getVirtualDisplayItemManager() == null) {
+        if(provider == null && AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM && plugin.getDisplayManager() == null) {
           plugin.logger().warn("Invalid display provider! " +
                                "No compatible display backend found. " +
                                "This may occur if ProtocolLib or PacketEvents is missing, outdated, or incompatible with your Minecraft version, " +
@@ -330,14 +335,10 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
         if(provider != null) {
           this.displayItem = provider.provide(this);
         } else {
-
-          if(AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM) {
-
-            if(plugin.getVirtualDisplayItemManager() != null) {
-              this.displayItem = plugin.getVirtualDisplayItemManager().createVirtualDisplayItem(this);
-            }
-          } else if(AbstractDisplayItem.getNowUsing() == DisplayType.DISPLAY_ENTITY && plugin.displayEntityItemManager() != null) {
-            this.displayItem = plugin.displayEntityItemManager().create(this);
+          if(AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM && plugin.getDisplayManager() instanceof final VirtualDisplayItemManager virtualManager) {
+            this.displayItem = virtualManager.create(this);
+          } else if(AbstractDisplayItem.getNowUsing() == DisplayType.DISPLAY_ENTITY && plugin.getDisplayManager() instanceof final DisplayEntityItemManager displayManager) {
+            this.displayItem = displayManager.create(this);
           }
         }
 
@@ -354,6 +355,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
         return;
       }
     }
+
     if(this.displayItem != null) {
       if(!this.displayItem.isSpawned()) {
         /* Not spawned yet. */
@@ -389,7 +391,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return The currency name
    */
   @Override
-  public @Nullable String getCurrency() {
+  @Nullable
+  public String getCurrency() {
 
     final ShopCurrencyEvent event = ShopCurrencyEvent.RETRIEVE(this, this.currency);
     event.callEvent();
@@ -430,24 +433,35 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    *
    * @return The data table
    */
+  @Deprecated(forRemoval = true)
+  @ApiStatus.ScheduledForRemoval(inVersion = "6.4.0.0")
   @Override
-  public @NotNull ConfigurationSection getExtra(@NotNull final Plugin plugin) {
+  @NotNull
+  public ConfigurationSection getExtra(@NotNull final Plugin plugin) {
 
-    if(this.extra == null) {
-      return new YamlConfiguration();
+    final YamlConfiguration yaml = new YamlConfiguration();
+
+    if (this.extraMap.isEmpty()) {
+      return yaml;
     }
-    final ConfigurationSection section = extra.getConfigurationSection(plugin.getName());
-    if(section == null) {
-      return new YamlConfiguration();
-    }
-    return section;
+
+    final String prefix = plugin.getName().toLowerCase(Locale.ROOT) + ":";
+
+    this.extraMap.forEach((key, value) -> {
+      if (key.asString().startsWith(prefix)) {
+        yaml.set(key.asString().substring(prefix.length()), value);
+      }
+    });
+
+    return yaml;
   }
 
   /**
    * @return The chest this shop is based on.
    */
   @Override
-  public @Nullable InventoryWrapper getInventory() {
+  @Nullable
+  public InventoryWrapper getInventory() {
 
     Util.ensureThread(false);
     final int chunkX = location.getBlockX() >> 4;
@@ -480,7 +494,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   @Override
-  public @NotNull String getInventoryWrapperProvider() {
+  @NotNull
+  public String getInventoryWrapperProvider() {
 
     return inventoryWrapperProvider;
   }
@@ -489,7 +504,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return Returns a dummy itemstack of the item this shop is selling.
    */
   @Override
-  public @NotNull ItemStack getItem() {
+  @NotNull
+  public ItemStack getItem() {
 
     final ShopItemEvent event = new ShopItemEvent(Phase.RETRIEVE, this, this.item.clone());
 
@@ -502,7 +518,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     Util.ensureThread(false);
 
     //Create our shop event with Pre Phase and call
-    ShopItemEvent event = new ShopItemEvent(Phase.PRE, this, this.item, item);
+    ShopItemEvent event = new ShopItemEvent(Phase.PRE, this, this.item.clone(), item);
     event.callEvent();
 
     //Call our Main Phase
@@ -515,7 +531,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
 
 
     this.item = event.updated();
-    this.originalItem = item;
+    updateSerializeItem();
 
     //call our Post Phase
     event.clone(Phase.POST).callEvent();
@@ -526,20 +542,50 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     }
     this.displayItem = null;
     checkDisplay();
-    if(this.inventoryPreview != null) {
-
-      this.inventoryPreview.close();
-      this.inventoryPreview = null;
-    }
     setSignText();
     setDirty();
+  }
+
+  /**
+   * Serializes the shop item into a string representation.
+   *
+   * @return A string representing the serialized shop item.
+   *
+   * @since 6.3.0.0
+   */
+  @Override
+  public String itemSerializeString() {
+
+    return itemSerialize;
+  }
+
+  /**
+   * Updates the serialized representation of the shop item. This method recalculates and refreshes
+   * the serialized string associated with the shop's item, ensuring it reflects the most up-to-date
+   * state of the shop item. This is typically used to sync internal representations with the
+   * current state of the shop item.
+   */
+  @Override
+  public void updateSerializeItem() {
+
+    final YamlConfiguration cfg = new YamlConfiguration();
+    cfg.set("item", item);
+    this.itemSerialize = cfg.saveToString();
+  }
+
+  @Override
+  @NotNull
+  public Block getShopBlock() {
+
+    return this.location.getBlock();
   }
 
   /**
    * @return The location of the shops chest
    */
   @Override
-  public @NotNull Location getLocation() {
+  @NotNull
+  public Location getLocation() {
 
     return this.location;
   }
@@ -559,7 +605,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return The name of the player who owns the shop.
    */
   @Override
-  public @NotNull QUser getOwner() {
+  @NotNull
+  public QUser getOwner() {
 
     return this.owner;
   }
@@ -577,6 +624,16 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
       return;
     }
     this.owner = owner;
+
+    //Setup PDC with new owner
+    if (owner.getUniqueId() != null) {
+      final Block block = this.location.getBlock();
+      if(block.getState(false) instanceof final TileState tileState) {
+        tileState.getPersistentDataContainer().set(CHEST_SHOP_OWNER, PersistentDataType.STRING, owner.getUniqueId().toString());
+        tileState.update(true);
+      }
+    }
+
     setDirty();
     setSignText(plugin.getTextManager().findRelativeLanguages(owner, false));
   }
@@ -587,7 +644,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return registered audiences
    */
   @Override
-  public @NotNull Map<UUID, String> getPermissionAudiences() {
+  @NotNull
+  public Map<UUID, String> getPermissionAudiences() {
 
     final Map<UUID, String> clonedPlayerGroup = new HashMap<>(playerGroup);
     final Optional<UUID> uuid = getOwner().getUniqueIdOptional();
@@ -598,6 +656,17 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   /**
+   * Resets all permissions associated with the shop to their default state. This operation
+   * removes any customizations or modifications made to the permission settings and restores them
+   * to their original configuration.
+   */
+  @Override
+  public void resetPermissions() {
+
+    playerGroup.clear();
+  }
+
+  /**
    * Gets the player's group in this shop
    *
    * @param player the player
@@ -605,7 +674,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return the group
    */
   @Override
-  public @NotNull String getPlayerGroup(@NotNull final UUID player) {
+  @NotNull
+  public String getPlayerGroup(@NotNull final UUID player) {
 
     if(player.equals(getOwner().getUniqueId())) {
       return BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode();
@@ -665,6 +735,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    */
   @Override
   public void price(final Double price) {
+
     this.price = price;
   }
 
@@ -678,7 +749,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return a formatted string combining the world and currency information; never null
    */
   @Override
-  public @NotNull String format(final @NotNull String world, final @Nullable String currency) {
+  @NotNull
+  public String format(@NotNull final String world, @Nullable final String currency) {
 
     return plugin.getEconomyManager().provider().format(BigDecimal.valueOf(price()), world, currency);
   }
@@ -695,7 +767,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return a formatted string combining the world, currency, and quantity information; never null
    */
   @Override
-  public @NotNull String format(final @NotNull String world, final @Nullable String currency, final int quantity) {
+  @NotNull
+  public String format(@NotNull final String world, @Nullable final String currency, final int quantity) {
 
     return plugin.getEconomyManager().provider().format(BigDecimal.valueOf(price() * quantity), world, currency);
   }
@@ -720,6 +793,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    */
   @Override
   public int getMaxAffordable() {
+
     if(this.isUnlimited() || this.isFreeShop()) {
       return Integer.MAX_VALUE;
     }
@@ -761,6 +835,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    */
   @Override
   public boolean canAfford(final int itemAmount) {
+
     if(itemAmount <= 0) {
       return false;
     }
@@ -800,20 +875,21 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
       return -1;
     }
 
-    if(Bukkit.isPrimaryThread()) {
+    if(plugin.getJavaPlugin().getServer().isOwnedByCurrentRegion(location) ) {
 
-      if(this.getInventory() == null) {
+      final InventoryWrapper inv = this.getInventory();
+      if(inv == null) {
         Log.debug("Failed to calc RemainingSpace for shop " + this + ": Inventory null.");
         return 0;
       }
 
-      final int space = Util.countSpace(this.getInventory(), this);
+      final int space = Util.countSpace(inv, this);
       new ShopInventoryCalculateEvent(this, space, -1).callEvent();
       Log.debug("Space count is: " + space);
       return space;
     } else {
 
-      return plugin.getShopManager().queryShopInventoryCacheInDatabase(this).join().getSpace();
+      return Math.max(inventoryCountCache.getSpace(), 0);
     }
   }
 
@@ -832,6 +908,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   public CompletableFuture<Integer> getRemainingStockAsync() {
+
     if(this.unlimited) {
       return CompletableFuture.completedFuture(-1);
     }
@@ -871,13 +948,14 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   /**
-   * Retrieves the runtime-generated random unique identifier for the current instance. DO NOT USE FOR
-   * DATA STORAGE.
+   * Retrieves the runtime-generated random unique identifier for the current instance. DO NOT USE
+   * FOR DATA STORAGE.
    *
    * @return a non-null {@link UUID} representing a unique identifier that was generated at runtime.
    */
   @Override
-  public @NotNull UUID getRuntimeRandomUniqueId() {
+  @NotNull
+  public UUID getRuntimeRandomUniqueId() {
 
     return this.runtimeRandomUniqueId;
   }
@@ -899,12 +977,82 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   /**
+   * Retrieves additional data associated with the shop in the form of key-value pairs.
+   *
+   * @return A non-null map containing extra shop data. The map keys and values represent custom
+   * data associated with the shop, where both keys and values are strings.
+   */
+  @Override
+  @NotNull
+  public Map<Key, String> getExtra() {
+
+    return Collections.unmodifiableMap(this.extraMap);
+  }
+
+  @Override
+  public String getExtra(@NotNull final NamespacedKey key) {
+
+    return this.extraMap.get(key);
+  }
+
+  @Override
+  public String getExtra(@NotNull final NamespacedKey key, @Nullable final String defaultValue) {
+
+    return this.extraMap.getOrDefault(key, defaultValue);
+  }
+
+  @Override
+  public void setExtra(@NotNull final Plugin plugin, @Nullable final Map<String, String> data) {
+    if (data == null) {
+      return;
+    }
+
+    data.forEach((k, v) -> {
+
+      this.extraMap.put(new NamespacedKey(plugin, k), v);
+    });
+    setDirty();
+  }
+
+  @Override
+  public void setExtra(@NotNull final NamespacedKey key, @NotNull final String data) {
+
+    this.extraMap.put(key, data);
+    setDirty();
+  }
+
+  @Override
+  public void removeExtra(@NotNull final NamespacedKey key) {
+
+    this.extraMap.remove(key);
+    setDirty();
+  }
+
+  @Override
+  public void removeExtraPartial(@NotNull final NamespacedKey key) {
+
+    this.extraMap.keySet().removeIf(mapKey -> mapKey.asString().contains(key.asString()));
+    setDirty();
+  }
+
+
+  @Override
+  public void removeAll(@NotNull final Plugin plugin) {
+
+    final String prefix = plugin.getName().toLowerCase(Locale.ROOT) + ":";
+
+    this.extraMap.keySet().removeIf(key -> key.asString().startsWith(prefix));
+    setDirty();
+  }
+
+  /**
    * Gets this shop name that set by player
    *
    * @return Shop name, or null if not set
    */
   @Override
-  public @Nullable String getShopName() {
+  @Nullable
+  public String getShopName() {
 
     return this.shopName;
   }
@@ -983,7 +1131,13 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     event = event.clone(Phase.POST);
     event.callEvent();
 
-    this.setSignText();
+    if(this.displayItem != null) {
+
+      this.displayItem.remove(false);
+    }
+    this.displayItem = null;
+    checkDisplay();
+    setSignText();
     setDirty();
   }
 
@@ -1044,7 +1198,13 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     event = event.clone(Phase.POST);
     event.callEvent();
 
-    this.setSignText();
+    if(this.displayItem != null) {
+
+      this.displayItem.remove(false);
+    }
+    this.displayItem = null;
+    checkDisplay();
+    setSignText();
     setDirty();
   }
 
@@ -1081,7 +1241,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * text for each line of the shop's sign.
    */
   @Override
-  public CompletableFuture<List<Component>> getSignTextAsync(final @NotNull ProxiedLocale locale) {
+  public CompletableFuture<List<Component>> getSignTextAsync(@NotNull final ProxiedLocale locale) {
 
     final Location loc = this.location.clone();
     final CompletableFuture<List<Component>> result = new CompletableFuture<>();
@@ -1127,7 +1287,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
    * @return a list of signs that are attached to this shop (QuickShop and blank signs only)
    */
   @Override
-  public @NotNull List<Sign> getSigns() {
+  @NotNull
+  public List<Sign> getSigns() {
 
     Util.ensureThread(false);
     final List<Sign> signs = new ArrayList<>(4);
@@ -1366,7 +1527,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   @Override
   public boolean isFreeShop() {
 
-    return this.price == 0.0d;
+    return this.price == 0.0;
   }
 
   @Override
@@ -1560,9 +1721,6 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
       Log.debug("Dupe unload request, canceled.");
       return;
     }
-    if(inventoryPreview != null) {
-      inventoryPreview.close();
-    }
     if(this.displayItem != null) {
       this.displayItem.remove(dontTouchWorld);
     }
@@ -1574,15 +1732,13 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   @Override
   public void openPreview(@NotNull final Player player) {
 
-    if(inventoryPreview == null) {
-      inventoryPreview = new InventoryPreview(plugin, getItem().clone(), player.getLocale());
-    }
-    inventoryPreview.show(player);
+    InventoryPreview.show(player, getItem());
 
   }
 
   @Override
-  public @NotNull Component ownerName(final boolean forceUsername, @NotNull final ProxiedLocale locale) {
+  @NotNull
+  public Component ownerName(final boolean forceUsername, @NotNull final ProxiedLocale locale) {
 
     Component name;
     if(!forceUsername && isUnlimited()) {
@@ -1614,13 +1770,15 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   @Override
-  public @NotNull Component ownerName(@NotNull final ProxiedLocale locale) {
+  @NotNull
+  public Component ownerName(@NotNull final ProxiedLocale locale) {
 
     return ownerName(false, locale);
   }
 
   @Override
-  public @NotNull Component ownerName() {
+  @NotNull
+  public Component ownerName() {
 
     return ownerName(false, MsgUtil.getDefaultGameLanguageLocale());
   }
@@ -1730,19 +1888,13 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   }
 
   @Override
-  public @NotNull String saveExtraToYaml() {
-
-    return extra == null? "" : extra.saveToString();
-  }
-
-  @Override
   public ShopInfoStorage saveToInfoStorage() {
 
     return new ShopInfoStorage(this.bukkitLocation().getWorld().getName(),
                                new BlockPos(this.bukkitLocation()), this.owner, this.price,
-                               QuickShop.getInstance().platform().encodeStack(this.originalItem), isUnlimited()? 1 : 0
-            , shopType().id(),
-                               saveExtraToYaml(), this.currency, this.disableDisplay,
+                               QuickShop.getInstance().platform().encodeStack(this.item),
+                               (isUnlimited())? 1 : 0, shopType().id(),
+                               serializeExtra(), this.currency, this.disableDisplay,
                                this.taxAccount, inventoryWrapperProvider,
                                saveToSymbolLink(), this.playerGroup);
   }
@@ -1774,43 +1926,6 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   public void setDirty() {
 
     this.dirty = true;
-  }
-
-  /**
-   * Save the extra data to the shop.
-   *
-   * @param plugin Plugin instace
-   * @param data   The data table
-   */
-  @Override
-  public void setExtra(@NotNull final Plugin plugin, @Nullable final ConfigurationSection data) {
-
-    if(data == null && this.extra == null) {
-      return;
-    }
-
-    if(this.extra == null) {
-      this.extra = new YamlConfiguration();
-    }
-    extra.set(plugin.getName(), data);
-    // compress extra to null if possible
-    boolean anyValid = false;
-    for(final String key : extra.getKeys(false)) {
-      if(!extra.isConfigurationSection(key)) {
-        anyValid = true;
-        break;
-      }
-      final ConfigurationSection section = extra.getConfigurationSection(key);
-      if(section == null) continue;
-      if(!section.getKeys(false).isEmpty()) {
-        anyValid = true;
-        break;
-      }
-    }
-    if(!anyValid) {
-      this.extra = null;
-    }
-    setDirty();
   }
 
   @Override
@@ -1912,20 +2027,20 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     event.callEvent();
 
     for(final Sign sign : signs) {
+      final boolean isGlowing = plugin.getConfig().getBoolean("shop.sign-glowing", false);
+      final boolean isWaxed = plugin.getConfig().getBoolean("shop.sign-wax", false);
+      plugin.platform().setLines(sign, event.updated());
+
+      sign.getSide(Side.FRONT).setGlowingText(isGlowing);
 
       final DyeColor dyeColor = Util.getDyeColor();
       if(dyeColor != null) {
-        sign.setColor(dyeColor);
+        sign.getSide(Side.FRONT).setColor(dyeColor);
       }
-      final boolean isGlowing = plugin.getConfig().getBoolean("shop.sign-glowing", false);
-      final boolean isWaxed = plugin.getConfig().getBoolean("shop.sign-wax", false);
-
-      sign.setGlowingText(isGlowing);
       sign.setWaxed(isWaxed);
-      sign.update(true);
-      plugin.platform().setLines(sign, event.updated());
 
       new ShopSignUpdateEvent(this, sign).callEvent();
+      sign.update(true);
     }
     if(plugin.getSignHooker() != null) {
       Log.debug("Start sign broadcast...");
@@ -2010,13 +2125,15 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
 
   @Override
   public void updateSync() throws RuntimeException {
+
     final CompletableFuture<Void> future = update();
 
     waitForFuture(future, 15, TimeUnit.SECONDS, "updateShop(" + shopId + ")");
   }
 
   @Override
-  public @NotNull BenefitProvider getShopBenefit() {
+  @NotNull
+  public BenefitProvider getShopBenefit() {
 
     final ShopBenefitEvent event = ShopBenefitEvent.RETRIEVE(this, this.benefit);
     event.callEvent();
@@ -2031,7 +2148,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     setDirty();
   }
 
-  public @NotNull SimpleDataRecord createDataRecord() {
+  @NotNull
+  public SimpleDataRecord createDataRecord() {
 
     return new SimpleDataRecord(
             getOwner(),
@@ -2046,7 +2164,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
             isDisableDisplay(),
             getTaxAccount(),
             JsonUtil.getGson().toJson(getPermissionAudiences()),
-            saveExtraToYaml(),
+            serializeExtra(),
             getInventoryWrapperProvider(),
             saveToSymbolLink(),
             new Date(),
@@ -2068,7 +2186,8 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   /**
    * @return The enchantments the shop has on its items.
    */
-  public @NotNull Map<Enchantment, Integer> getEnchants() {
+  @NotNull
+  public Map<Enchantment, Integer> getEnchants() {
 
     if(this.item.hasItemMeta() && this.item.getItemMeta().hasEnchants()) {
       return Objects.requireNonNull(this.item.getItemMeta()).getEnchants();
@@ -2076,15 +2195,24 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     return Collections.emptyMap();
   }
 
+  @ApiStatus.Internal
+  @NotNull
+  public SimpleShopInventoryCountCache getInventoryCountCache() {
+
+    return inventoryCountCache;
+  }
+
   /**
    * @return The ItemStack type of this shop
    */
-  public @NotNull Material getMaterial() {
+  @NotNull
+  public Material getMaterial() {
 
     return this.item.getType();
   }
 
-  private @NotNull InventoryWrapper locateInventory(@Nullable final String symbolLink) {
+  @NotNull
+  private InventoryWrapper locateInventory(@Nullable final String symbolLink) {
 
     if(symbolLink == null || symbolLink.isEmpty()) {
       throw new IllegalStateException("Symbol link is empty, that's not right bro.");
@@ -2107,7 +2235,7 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
     if(!plugin.isAllowStack()) {
       this.item.setAmount(1);
     } else {
-      this.item.setAmount(this.originalItem.getAmount());
+      this.item.setAmount(this.item.getAmount());
     }
     return Reloadable.super.reloadModule();
   }
@@ -2120,33 +2248,40 @@ public class ContainerShop implements Shop<Double, Location>, Reloadable {
   @Override
   public String toString() {
 
-    return "ContainerShop{" +
-           "location=" + location +
-           ", plugin=" + plugin +
-           ", runtimeRandomUniqueId=" + runtimeRandomUniqueId +
-           ", playerGroup=" + playerGroup +
-           ", isDeleted=" + isDeleted +
-           ", extra=" + extra +
-           ", shopId=" + shopId +
-           ", owner=" + owner +
-           ", price=" + price +
-           ", shopType=" + shopType +
-           ", unlimited=" + unlimited +
-           ", item=" + item +
-           ", originalItem=" + originalItem +
-           ", displayItem=" + displayItem +
-           ", isLoaded=" + isLoaded +
-           ", createBackup=" + createBackup +
-           ", inventoryPreview=" + inventoryPreview +
-           ", dirty=" + dirty +
-           ", updating=" + updating +
-           ", currency='" + currency + '\'' +
-           ", disableDisplay=" + disableDisplay +
-           ", taxAccount=" + taxAccount +
-           ", inventoryWrapperProvider='" + inventoryWrapperProvider + '\'' +
-           ", symbolLink='" + symbolLink + '\'' +
-           ", shopName='" + shopName + '\'' +
-           ", benefit=" + benefit +
-           '}';
+    return "ContainerShop{" + "location=" + location + ", plugin=" + plugin + ", runtimeRandomUniqueId=" + runtimeRandomUniqueId + ", playerGroup=" + playerGroup + ", isDeleted=" + isDeleted + ", extra=" + serializeExtra() + ", shopId=" + shopId + ", owner=" + owner + ", price=" + price + ", shopType=" + shopType + ", unlimited=" + unlimited + ", item=" + item + ", displayItem=" + displayItem + ", isLoaded=" + isLoaded + ", createBackup=" + createBackup + ", dirty=" + dirty + ", updating=" + updating + ", currency='" + currency + '\'' + ", disableDisplay=" + disableDisplay + ", taxAccount=" + taxAccount + ", inventoryWrapperProvider='" + inventoryWrapperProvider + '\'' + ", symbolLink='" + symbolLink + '\'' + ", shopName='" + shopName + '\'' + ", benefit=" + benefit + '}';
+  }
+
+  @Override
+  public boolean equals(final Object o) {
+
+    if(o == this) return true;
+    if(!(o instanceof ContainerShop)) return false;
+    final ContainerShop other = (ContainerShop)o;
+    return this.getShopId() == other.getShopId()
+           && Double.compare(this.getPrice(), other.getPrice()) == 0
+           && this.isUnlimited() == other.isUnlimited()
+           && this.isDisableDisplay() == other.isDisableDisplay()
+           && Objects.equals(this.extraMap, other.extraMap)
+           && Objects.equals(this.getLocation(), other.getLocation())
+           && Objects.equals(this.playerGroup, other.playerGroup)
+           && Objects.equals(this.getOwner(), other.getOwner())
+           && Objects.equals(this.shopType, other.shopType)
+           && Objects.equals(this.shopState, other.shopState)
+           && Objects.equals(this.getItem(), other.getItem())
+           && Objects.equals(this.itemSerialize, other.itemSerialize)
+           && Objects.equals(this.getCurrency(), other.getCurrency())
+           && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
+           && Objects.equals(this.getInventoryWrapperProvider(), other.getInventoryWrapperProvider())
+           && Objects.equals(this.symbolLink, other.symbolLink)
+           && Objects.equals(this.getShopName(), other.getShopName())
+           && Objects.equals(this.benefit, other.benefit)
+           && Objects.equals(this.updatingAtomic, other.updatingAtomic)
+           && Objects.equals(this.inFlightUpdate, other.inFlightUpdate);
+  }
+
+  @Override
+  public int hashCode() {
+
+    return Objects.hash(this.getShopId(), this.getPrice(), this.isUnlimited(), this.isDisableDisplay(), this.extraMap, this.getLocation(), this.playerGroup, this.getOwner(), this.shopType, this.shopState, this.getItem(), this.itemSerialize, this.getCurrency(), this.getTaxAccount(), this.getInventoryWrapperProvider(), this.symbolLink, this.getShopName(), this.benefit, this.updatingAtomic, this.inFlightUpdate);
   }
 }

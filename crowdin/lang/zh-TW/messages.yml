@@ -1,8 +1,8 @@
-break-shop-use-supertool: <yellow>你可以透過超級工具來破壞商店
-fee-charged-for-price-change: <green>你花費了 <red>{0}</red> 變更商店定價。
+break-shop-use-supertool: <yellow>你可以透過超級工具來破壞商店。
+fee-charged-for-price-change: <green>你花費了 <red>{0}</red> 以變更商店定價。
 not-allowed-to-create: <red>你無法在此建立商店。
-disabled-in-this-world: <red>已停用此世界的 QuickShop
-how-much-to-trade-for: <green>請在聊天室中輸入你想買賣 <yellow>{1} 個 {0} <green>的價格。
+disabled-in-this-world: <red>該世界已停用 QuickShop
+how-much-to-trade-for: <green>請在聊天室中輸入你想買賣 <yellow>{1} 個 {0}</yellow>的價格。
 client-language-changed: <green>QuickShop 偵測到你的用戶端語言已切換，我們現在為你切換為 {0}。
 shops-backingup: 正在把商店資料備份到資料庫……
 _comment: Hi translator! If you're editing this on GitHub or through the source code should you go to https://crowdin.com/project/qs-hikari instead.
@@ -18,24 +18,24 @@ tabcomplete:
   amount: '[數量]'
   item: '[物品]'
   price: '[價格]'
-  name: '[name]'
+  name: '[名稱]'
   range: '[範圍]'
   list: 'list'
-  page: '[page #]'
-  shop-id: '[shop id]'
+  page: '[頁數 #]'
+  shop-id: '[商店 id]'
   currency: '[貨幣名稱]'
   percentage: '[percentage%]'
   add: 'add'
-  remove: 'remove'
-  clear: 'clear'
-  clearall: 'clearall'
-  shops: 'shops'
+  remove: '移除'
+  clear: '清除'
+  clearall: '清除全部'
+  shops: '商店'
   tagged: 'tagged'
-  purge: 'purge'
-  tag: '[tag]'
+  purge: '清除'
+  tag: '[標籤]'
 taxaccount-unset: <green>此商店的稅金帳戶現在按照伺服器全域設定。
 blacklisted-item: <red>由於這是黑名單的物品，所以你不能賣
-command-type-mismatch: <red>此指令只能由 <aqua>{0} <red>執行。
+command-type-mismatch: <red>此指令只能由 <aqua>{0}</aqua>執行。
 server-crash-warning: '<red>警告：使用 /quickshop reload 重新載入命令替換 / 刪除 QuickShop Jar 檔可能會在伺服器運行時崩潰。'
 you-cant-afford-to-change-price: <red>你需要花費 {0} 來變更商品價格。
 safe-mode: <red>QuickShop 現在處於安全模式，你無法打開此商店容器，請聯絡伺服器管理員以修復錯誤！
@@ -94,7 +94,7 @@ you-cant-afford-a-new-shop: <red>需要花費 <green>{0}<red> 才能建立商店
 success-created-shop: <green>已成功地建立商店。
 shop-creation-cancelled: <red>已取消建立商店。
 shop-owner-self-trade: <yellow>你正在跟自己開的商店進行交易。<gray>所以你的餘額不會改變。
-shop-owner-self-trade-denied: <red>You cannot trade with your own shop.
+shop-owner-self-trade-denied: <red>你不能和自己的商店進行交易。
 purchase-out-of-space: <red>此商店空間不足！請聯絡商店擁有者或商店員工清空商店。
 reloading-status:
   success: <green>插件成功地重新載入且沒有發生任何錯誤。
@@ -123,17 +123,17 @@ tags:
     list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
     invalid: "<red>Invalid tag. Only letters, dash (-), and underscore (_) are allowed. Max length: <yellow>{0}</yellow>"
   avoid:
-    added: "<green>Added this shop to your avoid list."
-    removed: "<green>Removed this shop from your avoid list."
-    unable: "<red>Unable to toggle avoid on this shop."
-    none: "<red>You have no avoided shops."
-    label: "<yellow>Avoid"
+    added: "<green>已將此商店加入屏蔽清單。"
+    removed: "<green>已將此商店從你的屏蔽清單中移除。"
+    unable: "<red>無法將此商店加入屏蔽清單。"
+    none: "<red>你還未屏蔽任何商店。"
+    label: "<yellow>屏蔽"
   favorite:
-    added: "<green>Added this shop to your favorite list."
-    removed: "<green>Removed this shop from your favorite list."
-    unable: "<red>Unable to toggle favorite on this shop."
-    none: "<red>You have no favorite shops."
-    label: "<yellow>Favorite"
+    added: "<green>已將此商店加入收藏清單。"
+    removed: "<green>已將此商店從你的收藏清單中移除。"
+    unable: "<red>無法將此商店加入收藏清單。"
+    none: "<red>你還未收藏任何商店。"
+    label: "<yellow>收藏"
   watch:
     added: "<green>You are now watching this shop."
     removed: "<green>You are no longer watching this shop."
@@ -262,8 +262,8 @@ shop-state:
   freeze: Freeze
   unfreeze: Unfreeze
 shop-display:
-  enabled: Enabled
-  disabled: Disabled
+  enabled: 已啟用
+  disabled: 已停用
 language:
   qa-issues: '<yellow>品質認證問題：<aqua>{0}%'
   code: '<yellow>代碼：<gold>{0}'
@@ -374,6 +374,9 @@ support-disable-reason:
 supertool-is-disabled: <red>超級工具已被停用，現在不能使用超級工具破壞任何商店。
 unknown-owner: 未知
 restricted-prices: '<red>{0} 是無效的價格：最高 {1}，最低 {2}。'
+restricted-price-max: '<red>Restricted price for {0}: Max {1}'
+restricted-price-min: '<red>Restricted price for {0}: Min {1}'
+shop-type-change-price-restricted: '<red>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
 nearby-shop-this-way: <green>商店距離你 {0} 格遠。
 owner-bypass-check: <yellow>繞過所有檢查並完成交易（因為你是商店擁有者！）
 april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>快來點擊此處領取 QuickShop-Hikari 開發人員提供的限時獎勵吧！</green></click></hover>"
@@ -397,8 +400,8 @@ signs:
   item-left: ''
   item-duration: 'Dur: {0}'
   item-level: 'Level: {0}'
-  splash-potion: "Splash"
-  linger-potion: "Lingering"
+  splash-potion: "噴濺"
+  linger-potion: "滯留"
 negative-amount: <red>我的天啊，沒想到居然有人想要交易負數的數量。
 display-turn-on: <green>成功地啟用商店懸浮物顯示。
 display-turn-off: <green>成功地關閉商店懸浮物顯示。
@@ -545,6 +548,7 @@ command:
     lookup: <yellow>管理物品索引表
     database: <yellow>查看和維護 QuickShop 資料庫
     benefit: <yellow>設定商店擁有者和其他玩家之間的利益分配
+    benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
     browse: <yellow>瀏覽此伺服器中存在的商店。
     tag: <yellow>新增、刪除或查詢商店標籤
     suggestprice: <yellow>基於其它商店的情況，為商店提出建議價格
@@ -790,6 +794,8 @@ transfer-rejected-fromside: <red>玩家 <aqua>{0}</aqua> 已拒絕你的商店�
 transfer-rejected-toside: <red>你已拒絕 <aqua>{0}</aqua> 的轉移請求。
 transfer-no-pending-operation: <red>你還沒有待處理的轉移請求。
 transfer-no-self: <red>你無法將你的商店轉移給自己。
+transfer-no-buy: <red>You can't transfer shops that are buy shops.
+transfer-failed-some: <red>Failed to transfer some of the shops as they're not eligible.
 benefit-overflow: <red>所有利益的總和不能大於或等於100%。
 benefit-exists: <red>目標玩家已經在此商店的利益分配列表中。
 benefit-removed: <red>目標玩家已從商店的利益分配中移除。
@@ -1645,6 +1651,8 @@ gui:
     custom-amount:
       display: "<bold><blue>Custom Order</blue></bold>"
     quantity-button:
+      display-buy: "<green>Buy x{0}</green>"
+      display-sell: "<gold>Sell x{0}</gold>"
       lore:
         - "<yellow>{0}</yellow>"
   keeper:
@@ -1706,6 +1714,30 @@ gui:
       display: "<white>Back to Shop</white>"
   browse:
     title: "<dark_aqua>Market Browser</dark_aqua>"
+    shop-list:
+      buying-label: "<#FFA500>Buying</#FFA500>"
+      selling-label: "<green>Selling</green>"
+      price-indicator:
+        average: "● Average"
+        selling:
+          great: "▼▼ Great Deal!"
+          good: "▼ Below Avg"
+          bad: "▲▲ Expensive"
+          worst: "▲ Above Avg"
+        buying:
+          great: "▲▲ Great Price!"
+          good: "▲ Above Avg"
+          bad: "▼▼ Low Offer"
+          worst: "▼▼ Below Avg"
+      display: "<yellow>{0}</yellow>"
+      lore:
+        - "<gray>Owner: <white>{0}</white></gray>"
+        - "<gray>Type: {1}</gray>"
+        - "<gray>Price: {2}</gray>"
+        - "<gray><aqua>{3}</aqua></gray>"
+        - "<gray>Location: <white>{4}</white></gray>"
+        - "<dark_gray>{5}</dark_gray>"
+      teleport: "<newline><yellow>Click to teleport</yellow>"
     shop-item:
       lore:
         - "<green>Owner: </green><yellow>{0}</yellow>"
@@ -1735,6 +1767,12 @@ gui:
       lore:
         - "<gray>Left-click to search for items</gray>"
         - "<gray>Right-click to clear search</gray>"
+    search-item:
+      display: "<yellow>{0}</yellow>"
+      lore:
+        - "<gray>Showing: {0}</gray>"
+        - "<gray>Shops: <white>{1}</white></gray>"
+        - "<gray>Average price: <gold>{2}</gold></gray>"
     sort:
       display: "<green>Sort: {0}</green>"
       lore:
@@ -1750,6 +1788,9 @@ gui:
       all: "All"
       selling: "Selling"
       buying: "Buying"
+      all-indicator: "<white>All Shops</white>"
+      selling-indicator: "<green>Selling Shops</green>"
+      buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
     stock-filter:
       display: "<gold>In Stock Only: {0}</gold>"
       lore:

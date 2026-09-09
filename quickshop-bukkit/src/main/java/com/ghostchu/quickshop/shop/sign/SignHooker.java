@@ -10,6 +10,7 @@ import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Sign;
+import org.bukkit.block.sign.Side;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 
@@ -54,7 +55,7 @@ public class SignHooker extends AbstractQSListener {
       }
       for(final Sign sign : shop.getSigns()) {
 
-        plugin.platform().sendSignTextChange(player, sign, plugin.getConfig().getBoolean("shop.sign-glowing"), lines);
+        plugin.platform().sendSignTextChange(player, sign, sign.getSide(Side.FRONT).isGlowingText(), sign.getSide(Side.FRONT).getColor(), lines);
       }
     }));
   }

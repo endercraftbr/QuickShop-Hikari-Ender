@@ -36,11 +36,17 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
     boolean shouldContinue = true;
     while(shouldContinue && iterator.hasNext()) {
       final ItemStack itemStack = iterator.next();
+      if(itemStack == null) {
+        continue;
+      }
+
+      final ItemStack original = itemStack.clone();
       shouldContinue = itemChanger.changeItem(index, itemStack);
       if(itemStack.getAmount() == 0 || itemStack.getType() == Material.AIR) {
         iterator.setCurrent(null);
 
-      } else {
+      } else if(!original.equals(itemStack)) {
+        // only update when changed
         iterator.setCurrent(itemStack);
       }
       index++;
@@ -72,7 +78,7 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
   @NotNull
   default ItemStack[] createSnapshot() {
 
-    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#createSnapshot method, it may cause un-excepted behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
+    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#createSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
     final List<ItemStack> contents = new ArrayList<>();
     for(final ItemStack stack : this) {
       if(stack == null) {
@@ -185,7 +191,6 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
 
       final ItemStack requested = itemStacks[i];
       int remaining = requested.getAmount();
-      int removedAmount = 0;
 
       final InventoryWrapperIterator iterator = iterator();
 
@@ -212,12 +217,9 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
         iterator.setCurrent(current);
 
         remaining -= amount;
-        removedAmount += amount;
         if (amount > 0) {
 
-          final ItemStack removedStack = requested.clone();
-          removedStack.setAmount(amount);
-          removed.put(iteratorSlot, currentClone);
+          removed.merge(iteratorSlot, currentClone, (existing, added) -> existing.add(added.getAmount()));
         }
         iteratorSlot++;
       }
@@ -244,7 +246,7 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
    */
   default boolean restoreSnapshot(@NotNull final ItemStack[] snapshot) {
 
-    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#restoreSnapshot method, it may cause un-excepted behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
+    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#restoreSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
     final InventoryWrapperIterator it = iterator();
     while(it.hasNext()) {
       it.remove();

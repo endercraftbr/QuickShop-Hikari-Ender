@@ -1,22 +1,15 @@
 package com.ghostchu.quickshop.api;
 
-import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Arrays;
+import java.util.function.Consumer;
 
 /**
  * Utilities to help QuickShop quickly check server supported features
  *
  * @author Ghost_chu and sandtechnology
  */
-@Getter
 public enum GameVersion {
-  v1_18_R1(new String[]{ "1.18", "1.18.1" }, false, true, false, true, false),
-  v1_18_R2(new String[]{ "1.18.2" }, true, true, true, true, false),
-  v1_19_R1(new String[]{ "1.19", "1.19.1" }, true, true, true, true, false),
-  v1_19_R2(new String[]{ "1.19.2" }, true, true, true, true, false),
-  v1_19_R3(new String[]{ "1.19.3", "1.19.4" }, true, true, true, true, false),
   v1_20_R1(new String[]{ "1.20", "1.20.1" }, true, true, true, true, false),
   v1_20_R2(new String[]{ "1.20.2", "1.20.3" }, true, true, true, true, false),
   v1_20_R3(new String[]{ "1.20.4", "1.20.5" }, true, true, true, true, true),
@@ -29,6 +22,8 @@ public enum GameVersion {
   v1_21_R6(new String[]{ "1.21.7", "1.21.8", "1.21.9" }, true, false, true, true, true),
   v1_21_R9(new String[]{ "1.21.10" }, true, false, true, true, true),
   v1_21_R10(new String[]{ "1.21.11" }, true, false, true, true, true),
+  v26_1(new String[]{ "26.1", "26.1.1", "26.1.2" }, true, false, true, true, true),
+  v26_2(new String[]{ "26.2" }, true, false, true, true, true),
   UNKNOWN(new String[0], true, false, false, true, true);
   private final String[] mcVersion;
   /**
@@ -74,15 +69,75 @@ public enum GameVersion {
   @NotNull
   public static GameVersion get(@NotNull final String nmsVersion) {
 
-    for(final GameVersion version : GameVersion.values()) {
-      if(version.name().equals(nmsVersion)) {
+    return get(nmsVersion, null);
+  }
+
+  public static GameVersion get(@NotNull final String nmsVersion, final Consumer<Boolean> fallback) {
+
+    for (final GameVersion version : GameVersion.values()) {
+      if (version.name().equals(nmsVersion.trim())) {
+
+        if (fallback != null) {
+          fallback.accept(false);
+        }
         return version;
       }
-      if(Arrays.asList(version.mcVersion).contains(nmsVersion)) {
-        return version;
+
+      for (final String str : version.mcVersion) {
+        if (str.trim().equalsIgnoreCase(nmsVersion.trim())) {
+          if (fallback != null) {
+            fallback.accept(false);
+          }
+          return version;
+        }
       }
+    }
+
+    if (fallback != null) {
+      fallback.accept(true);
     }
     return v1_21_R10;
   }
 
+  public String[] getMcVersion() {
+
+    return this.mcVersion;
+  }
+
+  /**
+   * CoreSupports - Check does QuickShop most features supports this server version
+   */
+  public boolean isCoreSupports() {
+
+    return this.coreSupports;
+  }
+
+  /**
+   * EndOfLife - It will disable update checker or some else checks
+   */
+  public boolean isEndOfLife() {
+
+    return this.endOfLife;
+  }
+
+  /**
+   * VirtualDisplaySupports - Check does QuickShop VirtualDisplayItem feature this server version
+   */
+  public boolean isVirtualDisplaySupports() {
+
+    return this.virtualDisplaySupports;
+  }
+
+  /**
+   * NewNmsName - Use 1.17+ nms class name mapping
+   */
+  public boolean isNewNmsName() {
+
+    return this.newNmsName;
+  }
+
+  public boolean isNewPotionAPI() {
+
+    return this.newPotionAPI;
+  }
 }

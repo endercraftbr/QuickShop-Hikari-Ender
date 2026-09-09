@@ -17,7 +17,6 @@ import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -636,10 +635,10 @@ public class MsgUtil {
     }
 
     if(PLUGIN == null) {
-      return Component.text(name).color(TextColor.color(NamedTextColor.AQUA))
-              .append(Component.text("(").color(TextColor.color(NamedTextColor.GOLD)))
-              .append(Component.text(uuid)).color(TextColor.color(NamedTextColor.YELLOW))
-              .append(Component.text(")").color(TextColor.color(NamedTextColor.GOLD)));
+      return Component.text(name).color(NamedTextColor.AQUA)
+              .append(Component.text("(").color(NamedTextColor.GOLD))
+              .append(Component.text(uuid)).color(NamedTextColor.YELLOW)
+              .append(Component.text(")").color(NamedTextColor.GOLD));
     } else {
       return PLUGIN.text().of(sender, "player-profile-format", name, uuid).forLocale();
     }

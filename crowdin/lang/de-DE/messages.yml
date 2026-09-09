@@ -20,7 +20,7 @@ tabcomplete:
   price: '[Preis]'
   name: '[Name]'
   range: '[Reichweite]'
-  list: 'list'
+  list: 'liste'
   page: '[seite #]'
   shop-id: '[shop id]'
   currency: '[Währungsname]'
@@ -36,7 +36,7 @@ tabcomplete:
 taxaccount-unset: <green>Das Steuerkonto dieses Shops folgt nun den globalen Servereinstellungen.
 blacklisted-item: <red>Dieses Item kann nicht verkauft werden, da es auf der Schwarzen Liste steht
 command-type-mismatch: <red>Dieser Befehl kann nur von <aqua>{0}<red> ausgeführt werden.
-server-crash-warning: '<red>Server kann nach Ausführung des /qs Reload-Befehls abstürzen, wenn Sie während des Laufens des Servers QuickShop-Plugin-Jar-Datei ersetzen/löschen.'
+server-crash-warning: '<red>Server kann nach Ausführung des /quickshop reload Befehls abstürzen, wenn Sie während des Laufens des Servers QuickShop-Plugin-Jar-Datei ersetzen/löschen.'
 you-cant-afford-to-change-price: Es kostet {0} um den Preis deines Shops zu ändern.
 safe-mode: <red>QuickShop ist im Sicherheitsmodus. Du kannst diesen Shop-Container nicht öffnen. Kontaktiere den Server Administrator um dieses Problem zu beheben.
 forbidden-vanilla-behavior: <red>Die Operation ist verboten da Sie nicht mit dem Vanilla verhalten übereinstimmt
@@ -114,7 +114,7 @@ pagination:
 tags:
   commands:
     tag: "<yellow>Verwalte deine Shop-Tags."
-    favorite: "<yellow>Toggle favorite on looked-at shop."
+    favorite: "<yellow>Favorit am angesehenen Shop umschalten."
     watch: "<yellow>Toggle watch on looked-at shop."
     avoid: "<yellow>Toggle avoid on looked-at shop."
   general:
@@ -122,7 +122,7 @@ tags:
     list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>Zeige alle Shops mit diesem Tag\">Zeige Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Entferne diesen Tag von diesem Shop\">Entfernen</hover></click>]</red>"
     invalid: "<red>Ungültiger Tag. Nur Buchstaben, Bindestriche (-) und Unterstriche (_) sind erlaubt. Maximale Länge: <yellow>{0}</yellow>"
   avoid:
-    added: "<green>Added this shop to your avoid list."
+    added: "<green>Diesen Shop zu deiner Vermeidung-liste hinzugefügt."
     removed: "<green>Removed this shop from your avoid list."
     unable: "<red>Unable to toggle avoid on this shop."
     none: "<red>You have no avoided shops."
@@ -181,7 +181,7 @@ menu:
   this-shop-is-selling: <green>Dieser Shop <aqua>VERKAUFT<green> Gegenstände.
   this-shop-is-buying: <green>Dieser Shop <light_purple>KAUFT<green> Gegenstände an.
   this-shop-is-frozen: <blue>FROZEN</blue>
-  this-shop-is-active: <aqua>ACTIVE</aqua>
+  this-shop-is-active: <aqua>AKTIVE</aqua>
   this-shop-is-state: <green>This shop's current state is {0}<green>.
   shop-stack: '<green>Menge: <yellow>{0}'
   space: '<green>Kapazität: <yellow>{0}'
@@ -254,8 +254,8 @@ shop-state:
   freeze: Freeze
   unfreeze: Unfreeze
 shop-display:
-  enabled: Enabled
-  disabled: Disabled
+  enabled: aktiviert
+  disabled: deaktiviert
 language:
   qa-issues: '<yellow>Qualitätssicherungs-Probleme: <aqua>{0}%'
   code: '<yellow>Code: <gold>{0}'
@@ -363,6 +363,9 @@ support-disable-reason:
 supertool-is-disabled: <red>Super-Tool ist deaktiviert. Kann keine Shops zerstören.
 unknown-owner: Unbekannt
 restricted-prices: '<red>Eingeschränkter Preis für {0}: Mindestens {1}, maximal {2}'
+restricted-price-max: '<red>Restricted price for {0}: Max {1}'
+restricted-price-min: '<red>Restricted price for {0}: Min {1}'
+shop-type-change-price-restricted: '<red>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
 nearby-shop-this-way: <green>Shop ist {0} Blöcke von dir entfernt.
 owner-bypass-check: <yellow>Alle Prüfungen wurden umgangen. Handel erfolgreich! (Sie sind jetzt der Besitzer des Ladens!)
 april-rick-and-roll-easter-egg: "<hover:show_text:'Anklicken um im Browser zu öffnen für eine limitierte Belohnung!'><click:open_url:'https://www.youtube.com/watch?v?dQw4w9WgXcQ'><green>Klicke hier um eine limitierte Belohnung von den QuickShop-Hikari Entwicklern zu erhalten!</green></click></hover>"
@@ -534,6 +537,7 @@ command:
     lookup: <yellow>Tabelle der nachschlagbaren Gegenstände verwalten
     database: <yellow>Zeige und verwalte die QuickShop Datenbank
     benefit: <yellow>Einstellungen zum aufteilen von Vorteilen zwischen Schobeigentümer und anderen Spielern
+    benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
     browse: <yellow>Durchsuche Shops, die auf diesem Server existieren.
     tag: <yellow>Shop-Tags hinzufügen, entfernen oder abfragen
     suggestprice: <yellow>Empfiehlt einen Preis für den angesehenen Shop, basierend auf anderen Shops
@@ -772,6 +776,8 @@ transfer-rejected-fromside: <red>Spieler <aqua>{0}</aqua> hat deine Shop-Übertr
 transfer-rejected-toside: <red>Du hast <aqua>{0}</aqua>'s Shop-Übertragungsanfrage abgelehnt.
 transfer-no-pending-operation: <red>Du hast keine ausstehenden Transfer-Anfragen.
 transfer-no-self: <red>Du kannst deine Shops nicht an dich selbst übertragen.
+transfer-no-buy: <red>You can't transfer shops that are buy shops.
+transfer-failed-some: <red>Failed to transfer some of the shops as they're not eligible.
 benefit-overflow: <red>Die Summe aller Vorteile kann nicht grösser oder gleich 100% sein.
 benefit-exists: <red>Spieler ist bereits in der Vorteilsliste dieses Shops.
 benefit-removed: <red>Spieler wurde von Shop-Vorteilen entfernt.
@@ -1574,6 +1580,8 @@ gui:
     custom-amount:
       display: "<bold><blue>Benutzerdefinierte Bestellung</blue></bold>"
     quantity-button:
+      display-buy: "<green>Buy x{0}</green>"
+      display-sell: "<gold>Sell x{0}</gold>"
       lore:
         - "<yellow>{0}</yellow>"
   keeper:
@@ -1620,7 +1628,7 @@ gui:
         - "<gray>Klicke, um dein Shop zu löschen.</gray>"
         - "<dark_gray>Du kannst auch das Schild/die Truhe zerstören.</dark_gray>"
   staff:
-    title: "<dark_aqua>Staff Management</dark_aqua>"
+    title: "<dark_aqua>Staff Verwaltung</dark_aqua>"
     search:
       display: "<yellow>Suche: {0}</yellow>"
       lore:
@@ -1635,6 +1643,30 @@ gui:
       display: "<white>Zurück zum Shop</white>"
   browse:
     title: "<dark_aqua>Markt-Browser</dark_aqua>"
+    shop-list:
+      buying-label: "<#FFA500>Buying</#FFA500>"
+      selling-label: "<green>Selling</green>"
+      price-indicator:
+        average: "● Average"
+        selling:
+          great: "▼▼ Great Deal!"
+          good: "▼ Below Avg"
+          bad: "▲▲ Expensive"
+          worst: "▲ Above Avg"
+        buying:
+          great: "▲▲ Great Price!"
+          good: "▲ Above Avg"
+          bad: "▼▼ Low Offer"
+          worst: "▼▼ Below Avg"
+      display: "<yellow>{0}</yellow>"
+      lore:
+        - "<gray>Owner: <white>{0}</white></gray>"
+        - "<gray>Type: {1}</gray>"
+        - "<gray>Price: {2}</gray>"
+        - "<gray><aqua>{3}</aqua></gray>"
+        - "<gray>Location: <white>{4}</white></gray>"
+        - "<dark_gray>{5}</dark_gray>"
+      teleport: "<newline><yellow>Click to teleport</yellow>"
     shop-item:
       lore:
         - "<green>Besitzer: </green><yellow>{0}</yellow>"
@@ -1664,6 +1696,12 @@ gui:
       lore:
         - "<gray>Left-click to search for items</gray>"
         - "<gray>Right-click to clear search</gray>"
+    search-item:
+      display: "<yellow>{0}</yellow>"
+      lore:
+        - "<gray>Showing: {0}</gray>"
+        - "<gray>Shops: <white>{1}</white></gray>"
+        - "<gray>Average price: <gold>{2}</gold></gray>"
     sort:
       display: "<green>Sort: {0}</green>"
       lore:
@@ -1679,6 +1717,9 @@ gui:
       all: "All"
       selling: "Selling"
       buying: "Buying"
+      all-indicator: "<white>All Shops</white>"
+      selling-indicator: "<green>Selling Shops</green>"
+      buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
     stock-filter:
       display: "<gold>In Stock Only: {0}</gold>"
       lore:

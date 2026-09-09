@@ -11,7 +11,7 @@
 
 # Internal configuration version.
 # Do not change this unless QuickShop support instructs you to.
-config-version: 1042
+config-version: 1049
 
 # Default language used by the plugin.
 # Set to "default" to use the player's Minecraft client language automatically.
@@ -272,6 +272,7 @@ database:
   # Database password (only required when mysql is true)
   password: passwd
   # Table prefix. Set to "none" to remove prefix.
+  # Each server must use a unique table prefix. Multiple servers cannot share the same table prefix.
   prefix: "qs_"
   # Use SSL for database connections (only required when mysql is true)
   usessl: false
@@ -338,7 +339,6 @@ limits:
 shop-blocks:
   - CHEST
   - TRAPPED_CHEST
-  - ENDER_CHEST
   - BARREL
 
 shop:
@@ -353,6 +353,9 @@ shop:
 
   # Skip confirmation prompts for destructive commands (like remove).
   skip-command-confirmation: false
+
+  # Disable showing unlimited shops in /qs browse menu.
+  disable-unlimited-browse: false
 
   # Control panel components used when not using the GUI-based control panel.
   control-panel:
@@ -413,6 +416,12 @@ shop:
   # Disable the Super Tool (golden axe used by creative players to break shops).
   disable-super-tool: false
 
+  # Disable the ability to transfer buy shops using the transfer and transferall commands.
+  disable-buy-transfer: false
+
+  # Should permissions be cleared on a shop when a player transfers it?
+  remove-perms-on-transfer: true
+
   # Allow shop owners to break only the sign (so it can be replaced).
   # WARNING: May cause sign duplication if auto-sign is enabled.
   allow-owner-break-shop-sign: false
@@ -467,7 +476,7 @@ shop:
   # Preferred protocol implementation for virtual displays:
   # - protocollib
   # - packetevents
-  display-protocol: 'protocollib'
+  display-protocol: 'packetevents'
 
   # Automatically despawn display items when no players are nearby.
   display-auto-despawn: false
@@ -485,6 +494,9 @@ shop:
 
   # Allow display items to show enchantment glint/enchantments visually.
   display-allow-enchants: true
+
+  # Enable the display item hitbox?
+  display-hitbox: false
 
   # Display offset relative to the shop container location.
   display-coords:
@@ -505,6 +517,21 @@ shop:
     # Positive values move south, negative values move north.
     # Supports decimal values.
     z: 0.5
+
+  # Display rotation settings. This is only used for display-type 3.
+  display-rotation:
+
+    # Rotation angle in degrees.
+    degrees: 0.0
+
+    # X-component of the rotation axis.
+    x: 0.0
+
+    # Y-component of the rotation axis.
+    y: 1.0
+
+    # Z-component of the rotation axis.
+    z: 0.0
 
   # The scale of the display item. This is only used for display-type 3.
   display-scale:
@@ -528,10 +555,24 @@ shop:
     # Background color (32-bit ARGB)
     background-color: 1073741824
 
+    # The line width of the text display.
     line-width: 200
 
-    #The scale of the text display.
-    #The acceptable values are from 0.0 to 1.0.
+    # Text opacity for the display. -1 is full opaque, values accepted are 0-255.
+    # Note: values 0 - 25 are considered invisible by the rendering engine.
+    text-opacity: -1
+
+    # Should the text display text be see through?
+    see-through: false
+
+    # Text shadow configurations
+    shadow:
+
+      # Should text shadows be enabled?
+      enabled: true
+
+    # The scale of the text display.
+    # The acceptable values are from 0.0 to 1.0.
     scale:
 
       x: 0.5
@@ -539,7 +580,7 @@ shop:
       z: 0.5
 
     # <item_name> is replaced with the item name.
-    # <price> is replaced with the item price.
+    # <price_alone> is replaced with the item price.
     # <amount> is replaced with the item amount.
     # <price_amount> is replaced with the item price per amount.
     # <owner> is replaced with the shop owner's name.
@@ -625,17 +666,25 @@ shop:
   # NOTE: Only one enchantment is shown, chosen randomly.
   use-enchantment-for-enchanted-book: false
 
+  # Whether or not to use roman numerals for enchantment number displays or not.
+  use-roman-numeral-for-enchantments: true
+
   # Show one potion effect name on the sign (instead of "Potion").
   # NOTE: Only one effect is shown, chosen randomly.
   use-effect-for-potion-item: false
 
+  # Show song name on the sign (instead of "Music Disc").
+  use-song-for-disc-item: false
+
   # Worlds where shop creation is allowed.
   # If not empty, only worlds in this list can create shops.
   # Takes priority over blacklist-world.
+  # Supports * and ? wildcards (e.g. spawn_*).
   whitelist-world: []
 
   # Worlds where shop creation is disallowed.
   # Only checked when whitelist-world is empty.
+  # Supports * and ? wildcards (e.g. speedrun_*).
   blacklist-world:
     - disabled_world_name
 
@@ -741,6 +790,11 @@ shop:
     show-effects: true
     show-enchantments: true
     show-durability: true
+    # Minimum interval (in milliseconds) between repeated shop info-panel sends to the same
+    # player for the SAME shop. Spam-clicking one shop skips re-sending the info panel,
+    # while trading and the "how many to buy/sell" prompt still work normally.
+    # Set to 0 to disable.
+    click-cooldown: 100
 
 # Item Blacklist
 # Items that cannot be sold in shops.
@@ -792,7 +846,6 @@ effect:
 matcher:
 
   # Matcher type:
-  # 0 = QuickShop matcher (configurable below)
   # 1 = Bukkit matcher
   # 2 = Strict Bukkit matcher (equals method)
   # 3 = Modern matcher
@@ -897,6 +950,47 @@ matcher:
 
     # Compare bundle contents.
     BUNDLE: true
+  #For Item (Only works under QuickShop ItemMatcher)
+  item:
+    #Should the Plugin check the item damage?
+    damage: true
+    #Should the Plugin check the item repair cost?
+    repaircost: false
+    #Should the Plugin check the item display name?
+    displayname: true
+    #Should the Plugin check the item lores?
+    lores: true
+    #Should the Plugin check the item enchs?
+    enchs: true
+    #Should the Plugin check the item potions?
+    potions: true
+    #Should the Plugin check the item attributes?
+    attributes: true
+    #Should the Plugin check the item itemflags?
+    itemflags: true
+    #Should the Plugin check the item custommodeldata?
+    custommodeldata: true
+    #Should the Plugin check the item bookmetas?
+    books: true
+    #Should the Plugin check the banner meta?
+    banner: true
+    #Should the Plugin check the skull meta?
+    skull: true
+    #Should the Plugin check the firework meta?
+    firework: true
+    #Should the Plugin check the map meta?
+    map: true
+    #Should the Plugin check the leather armor meta?
+    leatherArmor: true
+    #Should the Plugin check the fishBucket meta?
+    fishBucket: true
+    #Should the Plugin check the suspiciousStew meta?
+    suspiciousStew: true
+    #Should the Plugin check the shulkerBox contents?
+    shulkerBox: true
+    #Should the Plugin check the bundle contents?
+    bundle: true
+
 
 # Shop Protection Toggles
 protect:
@@ -906,6 +1000,7 @@ protect:
   dropper: true
   dropper-owner-exclude: false
   entity: true
+  oxidation: true
 
 # Backup Policy
 # Controls when QuickShop creates automatic backups.

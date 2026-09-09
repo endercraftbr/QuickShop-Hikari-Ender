@@ -72,12 +72,24 @@ public class TownCommand implements CommandHandler<Player> {
         plugin.getLogger().warning("Failed to get townBlock at " + shop.bukkitLocation() + " maybe a bug?");
         return;
       }
-      if(townBlock.getType() != TownBlockType.BANK) {
+      if(!townBlock.getType().getName().equalsIgnoreCase(TownBlockType.BANK.getName())) {
         plugin.getApi().getTextManager().of(sender, "addon.towny.plot-type-disallowed").send();
         return;
       }
     }
-    final UUID uuid = plugin.getUuidConversion().convertTownyAccount(town);
+    if(plugin.getConfig().getBoolean("bank-mode.shop-plot-only", false)) {
+      final TownBlock townBlock = TownyAPI.getInstance().getTownBlock(shop.bukkitLocation());
+      if(townBlock == null) {
+        plugin.getApi().getTextManager().of(sender, "addon.towny.target-shop-not-in-town-region").send();
+        plugin.getLogger().warning("Failed to get townBlock at " + shop.bukkitLocation() + " maybe a bug?");
+        return;
+      }
+      if(!townBlock.getType().getName().equalsIgnoreCase(TownBlockType.COMMERCIAL.getName())) {
+        plugin.getApi().getTextManager().of(sender, "addon.towny.plot-type-disallowed").send();
+        return;
+      }
+    }
+    //final UUID uuid = plugin.getUuidConversion().convertTownyAccount(town);
     // Check if item and type are allowed
     if(plugin.getConfig().getBoolean("bank-mode.enable")) {
       final Double price = plugin.getPriceLimiter().getPrice(shop.getItem().getType(), shop.isSelling());
@@ -96,7 +108,7 @@ public class TownCommand implements CommandHandler<Player> {
     TownyShopUtil.setShopOriginalOwner(shop, shopOwnerUUID);
     TownyShopUtil.setShopTown(shop, town);
     shop.setPlayerGroup(shopOwnerUUID, BuiltInShopPermissionGroup.ADMINISTRATOR);
-    shop.setOwner(QUserImpl.createSync(plugin.getApi().getPlayerFinder(), uuid));
+    shop.setOwner(QUserImpl.createFullFilled(town.getAccount().getUUID(), town.getAccount().getName(), false));
     plugin.getApi().getTextManager().of(sender, "addon.towny.make-shop-owned-by-town", town.getName()).send();
     plugin.getApi().getTextManager().of(sender, "addon.towny.shop-owning-changing-notice").send();
   }

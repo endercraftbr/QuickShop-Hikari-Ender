@@ -13,9 +13,7 @@ import com.ghostchu.quickshop.util.PackageUtil;
 import com.ghostchu.quickshop.util.ShopCreateTrace;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.vdurmont.semver4j.Semver;
-import io.papermc.lib.PaperLib;
 import kong.unirest.Unirest;
-import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -33,7 +31,6 @@ import java.util.logging.Level;
 
 public class QuickShopBukkit extends JavaPlugin {
 
-  @Getter
   private final java.util.logging.Logger bootstrapLogger = java.util.logging.Logger.getLogger("QuickShop-Hikari/Bootstrap");
   private Platform platform;
   private Logger logger;
@@ -184,7 +181,7 @@ public class QuickShopBukkit extends JavaPlugin {
 
   private void loadLibraries(final LibraryManager manager) {
 
-    try(final InputStream stream = getResource("libraries.maven")) {
+    try(InputStream stream = getResource("libraries.maven")) {
       if(stream == null) {
         throw new IllegalStateException("Jar file doesn't include a valid libraries.maven file");
       }
@@ -299,10 +296,10 @@ public class QuickShopBukkit extends JavaPlugin {
   private void loadPlatform() throws Exception {
 
     int platformId = 0;
-    if(PaperLib.isSpigot()) {
+    if(CommonUtil.isClassAvailable("org.spigotmc.SpigotConfig")) {
       platformId = 1;
     }
-    if(PaperLib.isPaper()) {
+    if(CommonUtil.isClassAvailable("io.papermc.paper.ServerBuildInfo") || CommonUtil.isClassAvailable("io.papermc.paper.configuration.Configuration")) {
       platformId = 2;
     }
 
@@ -402,5 +399,10 @@ public class QuickShopBukkit extends JavaPlugin {
         Unirest.config().proxy(PackageUtil.parsePackageProperly("proxyHost").asString("127.0.0.1"), PackageUtil.parsePackageProperly("proxyPort").asInteger(1080), PackageUtil.parsePackageProperly("proxyUsername").asString(""), PackageUtil.parsePackageProperly("proxyPassword").asString(""));
       }
     }
+  }
+
+  public java.util.logging.Logger getBootstrapLogger() {
+
+    return this.bootstrapLogger;
   }
 }

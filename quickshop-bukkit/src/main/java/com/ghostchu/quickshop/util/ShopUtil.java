@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.util;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -25,8 +26,10 @@ import com.ghostchu.quickshop.api.event.settings.type.ShopPriceEvent;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Info;
+import com.ghostchu.quickshop.api.shop.IShopType;
 import com.ghostchu.quickshop.api.shop.PriceLimiter;
 import com.ghostchu.quickshop.api.shop.PriceLimiterCheckResult;
+import com.ghostchu.quickshop.api.shop.PriceLimiterStatus;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.ShopAction;
 import com.ghostchu.quickshop.api.shop.ShopManager;
@@ -37,7 +40,6 @@ import com.ghostchu.quickshop.obj.QUserImpl;
 import com.ghostchu.quickshop.shop.SimpleInfo;
 import com.ghostchu.quickshop.shop.inventory.BukkitInventoryWrapper;
 import com.ghostchu.quickshop.util.logger.Log;
-import lombok.Data;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -65,6 +67,24 @@ import static com.ghostchu.quickshop.QuickShop.taskCache;
  */
 public class ShopUtil {
 
+  public static boolean canChangeShopType(@NotNull final QuickShop plugin, @NotNull final Player player,
+                                          @NotNull final Shop shop, @NotNull final IShopType newType) {
+
+    if(shop.shopType().identifier().equalsIgnoreCase(newType.identifier())) {
+      return true;
+    }
+    final PriceLimiterCheckResult result = plugin.getShopManager().getPriceLimiter()
+            .check(player, shop.getItem(), shop.getCurrency(), shop.getPrice(), newType);
+    if(result.getStatus() == PriceLimiterStatus.PASS) {
+      return true;
+    }
+    plugin.text().of(player, "shop-type-change-price-restricted",
+                     plugin.text().of(player, newType.translationKey()).forLocale(),
+                     plugin.getShopManager().format(result.getMin(), shop),
+                     plugin.getShopManager().format(result.getMax(), shop)).send();
+    return false;
+  }
+
   public static boolean allowed(final Shop shop, final ItemStack itemStack) {
 
     if(shop.bukkitLocation().getWorld() != null) {
@@ -78,10 +98,7 @@ public class ShopUtil {
 
   public static boolean allowed(final Block shopBlock, final ItemStack itemStack) {
 
-    if(shopBlock.getState(false) instanceof ShulkerBox
-       && itemStack.getItemMeta() instanceof final BlockStateMeta blockMeta
-       && blockMeta.getBlockState() instanceof ShulkerBox) {
-
+    if(shopBlock.getState(false) instanceof ShulkerBox && itemStack.getItemMeta() instanceof final BlockStateMeta blockMeta && blockMeta.getBlockState() instanceof ShulkerBox) {
       return false;
     }
 
@@ -118,10 +135,10 @@ public class ShopUtil {
   /**
    * Initiates a transfer request for a single shop from a sender user to a receiver user.
    *
-   * @param senderQUser The sending user initiating the transfer. Must not be null.
-   *                    The user must have a valid unique ID.
-   * @param receiverQUser The receiving user for the transfer. Must not be null.
-   *                      The user must have a valid unique ID. Cannot be the same user as the sender.
+   * @param senderQUser   The sending user initiating the transfer. Must not be null. The user must
+   *                      have a valid unique ID.
+   * @param receiverQUser The receiving user for the transfer. Must not be null. The user must have
+   *                      a valid unique ID. Cannot be the same user as the sender.
    * @param name The string name of the receiving player. Must not be null.
    * @param shop The shop to be transferred as part of the request. Must not be null.
    */
@@ -133,13 +150,13 @@ public class ShopUtil {
   /**
    * Initiates a transfer request of shops from a sender user to a receiver user.
    *
-   * @param senderQUser The sending user initiating the transfer. Must not be null.
-   *                    The user must have a valid unique ID.
-   * @param receiverQUser The receiving user for the transfer. Must not be null.
-   *                      The user must have a valid unique ID. Cannot be the same user as the sender.
+   * @param senderQUser     The sending user initiating the transfer. Must not be null. The user
+   *                        must have a valid unique ID.
+   * @param receiverQUser   The receiving user for the transfer. Must not be null. The user must
+   *                        have a valid unique ID. Cannot be the same user as the sender.
    * @param name The string name of the receiving player. Must not be null.
-   * @param shopsToTransfer A list of shops to be transferred. Must not be null.
-   *                        The provided list should contain valid shop entries.
+   * @param shopsToTransfer A list of shops to be transferred. Must not be null. The provided list
+   *                        should contain valid shop entries.
    */
   public static void transferRequest(@NotNull final QUser senderQUser, @NotNull final QUser receiverQUser, @NotNull final String name, @NotNull final List<Shop> shopsToTransfer) {
 
@@ -215,7 +232,7 @@ public class ShopUtil {
       }
     }
 
-    final PriceLimiterCheckResult checkResult = limiter.check(user, shop.getItem(), plugin.getCurrency(), price);
+    final PriceLimiterCheckResult checkResult = limiter.check(user, shop.getItem(), plugin.getCurrency(), price, shop.shopType());
     final String currency = (shop.getCurrency() == null)? ((plugin.getCurrency() == null)? "" : plugin.getCurrency()) : shop.getCurrency();
     final World world = shop.bukkitLocation().getWorld();
     final EconomyProvider econ = plugin.getEconomyManager().provider();
@@ -257,6 +274,7 @@ public class ShopUtil {
 
     if(event.callCancellableEvent()) {
       Log.debug("A plugin cancelled the price change event.");
+      plugin.text().of(user, "plugin-cancelled", event.getCancelReason()).send();
       return;
     }
 
@@ -303,7 +321,6 @@ public class ShopUtil {
       return false;
     }
     QuickShop.getInstance().getShopManager().sendShopInfo(p, shop);
-    shop.setSignText(QuickShop.getInstance().text().findRelativeLanguages(p));
     Util.playClickSound(p);
     shop.onClick(p);
     if(shop.getRemainingSpace() == 0) {
@@ -380,13 +397,12 @@ public class ShopUtil {
       return false;
     }
     QuickShop.getInstance().getShopManager().sendShopInfo(p, shop);
-    shop.setSignText(QuickShop.getInstance().text().findRelativeLanguages(p));
+    Util.playClickSound(p);
+    shop.onClick(p);
     if(shop.getRemainingStock() == 0) {
       QuickShop.getInstance().text().of(p, "purchase-out-of-stock", shop.ownerName()).send();
       return true;
     }
-    Util.playClickSound(p);
-    shop.onClick(p);
     final EconomyProvider eco = QuickShop.getInstance().getEconomyManager().provider();
     final double price = shop.getPrice();
     final Inventory playerInventory = p.getInventory();
@@ -555,7 +571,6 @@ public class ShopUtil {
     return amount;
   }
 
-  @Data
   public static class PendingTransferTask {
 
     private final QUser from;
@@ -580,15 +595,19 @@ public class ShopUtil {
     public void commit(final boolean sendMessage) {
 
       for(final Shop shop : shops) {
-
+        QuickShop.folia().getScheduler().runAtLocation(shop.bukkitLocation(), task -> {
         ShopOwnerEvent event = new ShopOwnerEvent(Phase.PRE, shop, shop.getOwner(), to);
         event.callEvent();
 
         event = event.clone(Phase.MAIN);
         if(event.callCancellableEvent()) {
-          continue;
+          return;
         }
         shop.setOwner(event.updated());
+
+        if (QuickShop.getInstance().getConfig().getBoolean("shop.remove-perms-on-transfer", true)) {
+          shop.resetPermissions();
+        }
 
         event = event.clone(Phase.POST);
         event.callEvent();
@@ -598,7 +617,47 @@ public class ShopUtil {
           QuickShop.getInstance().text().of(from, "transfer-accepted-fromside", event.updated()).send();
           QuickShop.getInstance().text().of(event.updated(), "transfer-accepted-toside", from).send();
         }
+        }
+        );
       }
     }
+
+    public QUser getFrom() {
+
+      return this.from;
+    }
+
+    public QUser getTo() {
+
+      return this.to;
+    }
+
+    public List<Shop> getShops() {
+
+      return this.shops;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+
+      if(o == this) return true;
+      if(!(o instanceof ShopUtil.PendingTransferTask)) return false;
+      final ShopUtil.PendingTransferTask other = (ShopUtil.PendingTransferTask)o;
+      return Objects.equals(this.getFrom(), other.getFrom())
+             && Objects.equals(this.getTo(), other.getTo())
+             && Objects.equals(this.getShops(), other.getShops());
+    }
+
+    @Override
+    public int hashCode() {
+
+      return Objects.hash(this.getFrom(), this.getTo(), this.getShops());
+    }
+
+    @Override
+    public String toString() {
+
+      return "ShopUtil.PendingTransferTask(from=" + this.getFrom() + ", to=" + this.getTo() + ", shops=" + this.getShops() + ")";
+  }
   }
 }
