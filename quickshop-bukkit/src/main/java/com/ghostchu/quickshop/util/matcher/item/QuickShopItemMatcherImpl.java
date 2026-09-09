@@ -68,8 +68,14 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
 
   private void init() {
 
-    itemMetaMatcher = new ItemMetaMatcher(plugin.getConfig().getSection("matcher.item"), this);
-    workType = plugin.getConfig().getInt("matcher.work-type");
+    final Section itemSection = plugin.getConfig().getSection("matcher.item");
+    if(itemSection == null) {
+      plugin.logger().warn("matcher.item section is missing; QuickShop item matcher will use no meta checks.");
+      itemMetaMatcher = new ItemMetaMatcher(null, this);
+    } else {
+      itemMetaMatcher = new ItemMetaMatcher(itemSection, this);
+    }
+    workType = plugin.getConfig().getInt("matcher.work-type", 1);
   }
 
   /**
@@ -223,9 +229,12 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
 
     private final List<Matcher> matcherList = new ArrayList<>();
 
-    public ItemMetaMatcher(@NotNull final Section itemMatcherConfig, @NotNull final QuickShopItemMatcherImpl itemMatcher) {
+    public ItemMetaMatcher(@Nullable final Section itemMatcherConfig, @NotNull final QuickShopItemMatcherImpl itemMatcher) {
 
       final QuickShop plugin = QuickShop.getInstance();
+      if(itemMatcherConfig == null) {
+        return;
+      }
       addIfEnable(itemMatcherConfig, "damage", (meta1, meta2)->{
         if(meta1 instanceof Damageable != meta2 instanceof Damageable) {
           return false;
@@ -542,9 +551,9 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
       }));
     }
 
-    private void addIfEnable(final Section itemMatcherConfig, final String path, final Matcher matcher) {
+    private void addIfEnable(@Nullable final Section itemMatcherConfig, final String path, final Matcher matcher) {
 
-      if(itemMatcherConfig.getBoolean(path)) {
+      if(itemMatcherConfig != null && itemMatcherConfig.getBoolean(path)) {
         matcherList.add(matcher);
       }
     }

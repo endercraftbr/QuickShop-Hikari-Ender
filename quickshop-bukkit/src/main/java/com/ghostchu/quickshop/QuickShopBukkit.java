@@ -10,6 +10,7 @@ import com.ghostchu.quickshop.common.util.GeoUtil;
 import com.ghostchu.quickshop.platform.Platform;
 import com.ghostchu.quickshop.platform.paper.PaperPlatform;
 import com.ghostchu.quickshop.util.PackageUtil;
+import com.ghostchu.quickshop.util.ShopCreateTrace;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.vdurmont.semver4j.Semver;
 import io.papermc.lib.PaperLib;
@@ -39,16 +40,25 @@ public class QuickShopBukkit extends JavaPlugin {
   private QuickShop quickShop;
   private Throwable abortLoading;
   private BukkitLibraryManager bukkitLibraryManager;
+  private volatile boolean enableRecoveryAttempted;
 
   @Override
   public void reloadConfig() {
 
+    if(this.quickShop == null) {
+      super.reloadConfig();
+      return;
+    }
     this.quickShop.reloadConfigSubModule();
   }
 
   @Override
   public void saveConfig() {
 
+    if(this.quickShop == null) {
+      super.saveConfig();
+      return;
+    }
     this.quickShop.mainConfig().save();
   }
 
@@ -67,6 +77,11 @@ public class QuickShopBukkit extends JavaPlugin {
       initQuickShop();
       // SLF4J now should available
       bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> Complete (" + (System.currentTimeMillis() - startLoadAt) + "ms). Waiting for enable...");
+      bootstrapLogger.info("Post-load state: isEnabled=" + isEnabled()
+              + ", loadOrder=" + getDescription().getLoad()
+              + ", quickShop=" + (quickShop != null)
+              + ", abortLoading=" + (abortLoading != null));
+      registerEnableRecoveryListener();
     } catch(final Throwable e) {
       bootstrapLogger.log(Level.SEVERE, "Failed to startup the QuickShop-Hikari due unexpected exception!", e);
       Bukkit.getPluginManager().disablePlugin(this);
@@ -95,18 +110,25 @@ public class QuickShopBukkit extends JavaPlugin {
   @Override
   public void onEnable() {
 
-    if(abortLoading != null) {
-      throw new IllegalStateException("Plugin is disabled due an loading error", abortLoading);
-    }
+    bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> onEnable() entered");
+    try {
+      if(abortLoading != null) {
+        throw new IllegalStateException("Plugin is disabled due an loading error", abortLoading);
+      }
 
-    if(Bukkit.getPluginManager().isPluginEnabled("BarrelShops")) {
+      if(Bukkit.getPluginManager().isPluginEnabled("BarrelShops")) {
 
-      throw new IllegalStateException("Plugin is disabled due an loading error");
+        throw new IllegalStateException("Plugin is disabled due an loading error");
+      }
+      final long enableAtTime = System.currentTimeMillis();
+      bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> Execute the enable sequence");
+      this.quickShop.onEnable();
+      ShopCreateTrace.bootMarker(getDescription().getVersion());
+      bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> All Complete. (" + (System.currentTimeMillis() - enableAtTime) + "ms)");
+    } catch(final Throwable e) {
+      bootstrapLogger.log(Level.SEVERE, "QuickShop-Hikari onEnable failed!", e);
+      throw e;
     }
-    final long enableAtTime = System.currentTimeMillis();
-    bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> Execute the enable sequence");
-    this.quickShop.onEnable();
-    bootstrapLogger.info("QuickShop-" + getFork() + " - Bootstrap -> All Complete. (" + (System.currentTimeMillis() - enableAtTime) + "ms)");
   }
 
   /**
@@ -221,8 +243,55 @@ public class QuickShopBukkit extends JavaPlugin {
       }
     } catch(final IOException e) {
       throw new IllegalStateException("Cannot download the libraries, the first time install/upgrade need the Internet connection.", e);
-    } catch(final Exception ignore) {
-      //try to get rid of console errors from logger loading.
+    } catch(final Exception e) {
+      bootstrapLogger.log(Level.SEVERE, "Failed to load a runtime library dependency.", e);
+      throw new IllegalStateException("Failed to load runtime libraries.", e);
+    }
+  }
+
+  private void registerEnableRecoveryListener() {
+
+    // Paper/Purpur forbid registerEvents() during onLoad (plugin not enabled yet).
+    // Schedule a main-thread recovery check via the server tick loop instead.
+    try {
+      final Object craftServer = Bukkit.getServer();
+      final Object minecraftServer = craftServer.getClass().getMethod("getServer").invoke(craftServer);
+      minecraftServer.getClass().getMethod("execute", Runnable.class).invoke(minecraftServer, (Runnable) () -> scheduleEnableRecoveryPoll(minecraftServer, 0));
+    } catch(final ReflectiveOperationException e) {
+      bootstrapLogger.log(Level.WARNING, "Enable recovery could not be scheduled: " + e.getMessage());
+    }
+  }
+
+  private void recoverEnableIfNeeded(final Object minecraftServer, final int attempt) {
+
+    if(isEnabled() || enableRecoveryAttempted) {
+      return;
+    }
+    if(Bukkit.getWorlds().isEmpty()) {
+      if(attempt < 72000) {
+        scheduleEnableRecoveryPoll(minecraftServer, attempt + 1);
+      }
+      return;
+    }
+    // Allow Paper/Purpur POSTWORLD enable pass ~10s after worlds exist, then force-enable.
+    if(attempt < 200) {
+      scheduleEnableRecoveryPoll(minecraftServer, attempt + 1);
+      return;
+    }
+    enableRecoveryAttempted = true;
+    bootstrapLogger.severe("QuickShop-Hikari onEnable did not run during startup. Forcing enable now...");
+    Bukkit.getPluginManager().enablePlugin(this);
+    if(!isEnabled()) {
+      bootstrapLogger.severe("Recovery enable failed. Plugin still disabled.");
+    }
+  }
+
+  private void scheduleEnableRecoveryPoll(final Object minecraftServer, final int attempt) {
+
+    try {
+      minecraftServer.getClass().getMethod("execute", Runnable.class).invoke(minecraftServer, (Runnable) () -> recoverEnableIfNeeded(minecraftServer, attempt));
+    } catch(final ReflectiveOperationException e) {
+      bootstrapLogger.log(Level.WARNING, "Enable recovery reschedule failed: " + e.getMessage());
     }
   }
 

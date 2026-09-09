@@ -1,6 +1,7 @@
 package com.ghostchu.quickshop.shop;
 
 import com.ghostchu.quickshop.QuickShop;
+import com.ghostchu.quickshop.api.QuickShopAPI;
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.management.ShopCreateEvent;
 import com.ghostchu.quickshop.api.obj.QUser;
@@ -14,6 +15,7 @@ import com.ghostchu.quickshop.api.shop.trading.TradeService;
 import com.ghostchu.quickshop.common.util.QuickExecutor;
 import com.ghostchu.quickshop.shop.cache.BoxedShop;
 import com.ghostchu.quickshop.shop.cache.SimpleShopCache;
+import com.ghostchu.quickshop.util.ShopCreateTrace;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.economyformatter.EconomyFormatter;
 import com.ghostchu.quickshop.util.logger.Log;
@@ -48,6 +50,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 import java.util.function.Function;
 
 // This class is extract from SimpleShopManager because it is too big...
@@ -204,17 +207,63 @@ public abstract class AbstractShopManager implements ShopManager {
   }
 
 
+  private static final String SHOP_CREATE_LOG_TAG = "[ShopCreateFailure]";
+
   protected void processCreationFail(@NotNull final Shop shop, @NotNull final QUser owner, @NotNull final Throwable e2) {
 
-    plugin.logger().error("Shop create failed, auto fix failed, the changes may won't commit to database.", e2);
+    logShopPersistenceFailure("Shop create failed while persisting to database", shop, e2);
     plugin.text().of(owner, "shop-creation-failed").send();
     Util.regionThread(shop.bukkitLocation(), () -> {
-      deleteShop(shop);
-      unloadShop(shop);
-      unregisterShop(shop, true);
-      removeShopFromLookupTable(shop);
+      try {
+        deleteShop(shop);
+      } catch(final Throwable cleanupError) {
+        logShopPersistenceFailure("Failed to clean up shop after creation failure", shop, cleanupError);
+        unloadShop(shop);
+        unregisterShop(shop, true);
+        removeShopFromLookupTable(shop);
+      }
     });
 
+  }
+
+  private void logShopPersistenceFailure(@NotNull final String headline, @NotNull final Shop shop, @NotNull final Throwable error) {
+
+    final Throwable root = unwrapThrowable(error);
+    final String details = formatShopFailureDetails(headline, shop);
+    final String cause = root.getClass().getName() + ": " + root.getMessage();
+    ShopCreateTrace.fail(details, null);
+    ShopCreateTrace.fail("Cause: " + cause, root);
+  }
+
+  private static @NotNull String formatShopFailureDetails(@NotNull final String headline, @NotNull final Shop shop) {
+
+    final Location location = shop.bukkitLocation();
+    final String worldName = location.getWorld() != null ? location.getWorld().getName() : "unknown";
+    return String.format(
+            "%s | owner=%s | location=%s @ %d,%d,%d | shopId=%d | price=%s | item=%s",
+            headline,
+            shop.getOwner().getDisplay(),
+            worldName,
+            location.getBlockX(),
+            location.getBlockY(),
+            location.getBlockZ(),
+            shop.getShopId(),
+            shop.getPrice(),
+            shop.getItem() != null ? shop.getItem().getType() : "null");
+  }
+
+  private static @NotNull java.util.logging.Logger bukkitLogger() {
+
+    return QuickShopAPI.getPluginInstance().getLogger();
+  }
+
+  private static @NotNull Throwable unwrapThrowable(@NotNull final Throwable error) {
+
+    Throwable root = error;
+    while(root.getCause() != null && root.getCause() != root) {
+      root = root.getCause();
+    }
+    return root;
   }
 
   @Override
@@ -259,12 +308,24 @@ public abstract class AbstractShopManager implements ShopManager {
   public CompletableFuture<?> unregisterShop(@NotNull final Shop shop, final boolean persist) {
 
     removeShopFromLookupTable(shop);
-    if(!persist) return CompletableFuture.completedFuture(null);
+    if(!persist) {
+      return CompletableFuture.completedFuture(null);
+    }
     final Location loc = shop.bukkitLocation();
-    return plugin.getDatabaseHelper().removeShopMap(loc.getWorld().getName(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ())
-            .thenCombine(plugin.getDatabaseHelper().removeShop(shop.getShopId()), (a, b)->null)
+    final long shopId = shop.getShopId();
+    final CompletableFuture<Integer> removeMapFuture = plugin.getDatabaseHelper().removeShopMap(
+            loc.getWorld().getName(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+    if(shopId <= 0) {
+      Log.debug("Skipping removeShop for unpersisted shop (shopId=" + shopId + ") at " + loc);
+      return removeMapFuture.exceptionally(throwable->{
+        bukkitLogger().log(Level.WARNING, SHOP_CREATE_LOG_TAG + " Failed to remove shop map for unpersisted shop at " + loc, throwable);
+        return null;
+      });
+    }
+    return removeMapFuture
+            .thenCombine(plugin.getDatabaseHelper().removeShop(shopId), (a, b)->null)
             .exceptionally(throwable->{
-              plugin.logger().warn("Failed to remove shop from database", throwable);
+              bukkitLogger().log(Level.WARNING, SHOP_CREATE_LOG_TAG + " Failed to remove shop from database (shopId=" + shopId + ")", throwable);
               return null;
             });
   }
@@ -471,9 +532,21 @@ public abstract class AbstractShopManager implements ShopManager {
   public CompletableFuture<?> registerShop(@NotNull final Shop shop, final boolean persist) {
     // save to database
     addShopToLookupTable(shop);
-    if(!persist) return CompletableFuture.completedFuture(null);
-    return plugin.getDatabaseHelper().createData(shop).thenCompose(plugin.getDatabaseHelper()::createShop)
+    if(!persist) {
+      return CompletableFuture.completedFuture(null);
+    }
+    ShopCreateTrace.info("Persisting shop: " + formatShopFailureDetails("registerShop started", shop));
+    return plugin.getDatabaseHelper().createData(shop)
+            .thenCompose(dataId->{
+              if(dataId == null || dataId <= 0) {
+                return CompletableFuture.failedFuture(new IllegalStateException("createData returned invalid id: " + dataId));
+              }
+              return plugin.getDatabaseHelper().createShop(dataId);
+            })
             .thenCompose(id->{
+              if(id == null || id <= 0) {
+                return CompletableFuture.failedFuture(new IllegalStateException("createShop returned invalid id: " + id));
+              }
               Log.debug("DEBUG: Setting shop id");
               shop.setShopId(id);
               Log.debug("DEBUG: Creating shop map");

@@ -959,7 +959,17 @@ custom-commands:
 
 # Command aliases for /qs sub-commands.
 custom-subcommands:
-  help: help
+  amount: quantidade
+  buy: comprar
+  create: criar
+  find: encontrar
+  help: ajuda
+  item: item
+  price: preco
+  remove: remover
+  sell: vender
+  staff: equipe
+  toggledisplay: exibir
 
 # Internal flag used to detect damaged configs.
 # Leave this false.

@@ -535,7 +535,9 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     if(unregisterListeners) {
       HandlerList.unregisterAll(javaPlugin);
     }
-    folia.getScheduler().cancelAllTasks();
+    if(folia != null) {
+      folia.getScheduler().cancelAllTasks();
+    }
   }
 
   /**
@@ -914,12 +916,20 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   private void loadItemMatcher() {
 
-    final ItemMatcher defItemMatcher = switch(getConfig().getInt("matcher.work-type")) {
+    int workType = getConfig().getInt("matcher.work-type", 1);
+    if(workType == 0 && getConfig().getSection("matcher.item") == null) {
+      logger.warn("matcher.item section is missing in config.yml; falling back to Bukkit item matcher (matcher.work-type=1).");
+      workType = 1;
+      getConfig().set("matcher.work-type", 1);
+      javaPlugin.saveConfig();
+    }
+    final int matcherWorkType = workType;
+    final ItemMatcher defItemMatcher = switch(matcherWorkType) {
       case 3 -> new ModernCustomMatcher(this);
       case 1 -> new BukkitItemMatcherImpl(this);
       case 0 -> new QuickShopItemMatcherImpl(this);
       default ->
-              throw new IllegalStateException("Unexpected value: " + getConfig().getInt("matcher.work-type"));
+              throw new IllegalStateException("Unexpected value: " + matcherWorkType);
     };
     this.itemMatcher = ServiceInjector.getInjectedService(ItemMatcher.class, defItemMatcher);
   }

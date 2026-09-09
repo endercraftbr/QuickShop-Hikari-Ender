@@ -47,6 +47,7 @@ import com.ghostchu.quickshop.shop.inventory.BukkitInventoryWrapperManager;
 import com.ghostchu.quickshop.shop.tax.QuickShopTaxManager;
 import com.ghostchu.quickshop.util.ChatSheetPrinter;
 import com.ghostchu.quickshop.util.MsgUtil;
+import com.ghostchu.quickshop.util.ShopCreateTrace;
 import com.ghostchu.quickshop.util.ShopUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.holder.Result;
@@ -492,6 +493,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
   @Override
   public void actionCreate(@NotNull final Player p, final Info info, @NotNull final String message) {
 
+    ShopCreateTrace.info("actionCreate: player=" + p.getName() + " price=" + message + " loc=" + info.getLocation());
     final QUser createQUser = QUserImpl.createFullFilled(p);
     Util.ensureThread(false);
     if(plugin.getEconomyManager().provider() == null) {
@@ -507,6 +509,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
     if(price == null) {
       // No number input
+      ShopCreateTrace.warn("actionCreate: invalid price from player=" + p.getName() + " input=" + message);
       Log.debug("actionCreate had issue with price parameter.");
       plugin.text().of(p, "not-a-number", message).send();
       return;
@@ -542,6 +545,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     QuickShop.folia().getScheduler().runAtLocation(info.getLocation(), task -> {
       final BlockState state = info.getLocation().getBlock().getState(false);
       if(state instanceof final InventoryHolder holder) {
+        ShopCreateTrace.info("actionCreate: scheduling createShop at " + info.getLocation());
         // Create the basic shop
         final String symbolLink;
         final InventoryWrapperManager manager = plugin.getInventoryWrapperManager();
@@ -558,6 +562,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
                                                      null, Collections.emptyMap(), new QSBenefitProvider());
         createShop(shop, info.getSignBlock(), info.isBypassed());
       } else {
+        ShopCreateTrace.warn("actionCreate: block is not a container at " + info.getLocation());
         plugin.text().of(p, "invalid-container").send();
       }
     });
@@ -722,28 +727,36 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
     Util.ensureThread(false);
     final Player p = shop.getOwner().getBukkitPlayer().orElse(null);
+    ShopCreateTrace.info("createShop: player=" + (p != null ? p.getName() : "null")
+            + " loc=" + shop.bukkitLocation() + " price=" + shop.getPrice()
+            + " item=" + (shop.getItem() != null ? shop.getItem().getType() : "null"));
 
     // Player offline check
     if(p == null || !p.isOnline()) {
+      ShopCreateTrace.warn("createShop aborted: owner offline");
       throw new IllegalStateException("The owner creating the shop is offline or not exist");
     }
 
     if(plugin.getEconomyManager().provider() == null) {
+      ShopCreateTrace.warn("createShop aborted: economy not loaded");
       MsgUtil.sendDirectMessage(p, Component.text("Error: Economy system not loaded, type /quickshop main command to get details.").color(NamedTextColor.RED));
       return;
     }
 
     // Check if player has reached the max shop limit
     if(isReachedLimit(shop.getOwner(), true)) {
+      ShopCreateTrace.warn("createShop aborted: shop limit reached for " + p.getName());
       return;
     }
     // Check if target block is allowed shop-block
     if(!Util.canBeShop(shop.bukkitLocation().getBlock())) {
+      ShopCreateTrace.warn("createShop aborted: invalid shop block at " + shop.bukkitLocation());
       plugin.text().of(p, "chest-was-removed").send();
       return;
     }
     // Check if item has been blacklisted
     if(plugin.getShopItemBlackList().isBlacklisted(shop.getItem()) && !plugin.perm().hasPermission(p, "quickshop.bypass." + shop.getItem().getType().name().toLowerCase(Locale.ROOT))) {
+      ShopCreateTrace.warn("createShop aborted: blacklisted item " + shop.getItem().getType());
       plugin.text().of(p, "blacklisted-item").send();
       return;
     }
@@ -760,6 +773,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     if(!bypassProtectionCheck) {
       final Result result = plugin.getPermissionChecker().canBuild(p, shop.bukkitLocation());
       if(!result.isSuccess()) {
+        ShopCreateTrace.warn("createShop aborted: protection check failed - " + result.getMessage());
         plugin.text().of(p, "3rd-plugin-build-check-failed", result.getMessage()).send();
         if(plugin.perm().hasPermission(p, "quickshop.alerts")) {
           plugin.text().of(p, "3rd-plugin-build-check-failed-admin", result.getMessage(), result.getListener()).send();
@@ -771,6 +785,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
     // Check if the shop is already created
     if(plugin.getShopManager().getShop(shop.bukkitLocation()) != null) {
+      ShopCreateTrace.warn("createShop aborted: shop already exists at " + shop.bukkitLocation());
       plugin.text().of(p, "shop-already-owned").send();
       return;
     }
@@ -830,6 +845,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
         ShopCreateEvent event = new ShopCreateEvent(Phase.PRE_CANCELLABLE, shop, shop.getOwner(), shop.bukkitLocation());
 
         if(event.callCancellableEvent()) {
+          ShopCreateTrace.warn("createShop aborted: event cancelled - " + event.getCancelReason());
 
           plugin.text().of(p, "plugin-cancelled", event.getCancelReason()).send();
           return;
@@ -875,6 +891,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
           }
         }
         addShopToLookupTable(shop);
+        ShopCreateTrace.info("createShop: calling registerShop at " + shop.bukkitLocation());
         registerShop(shop, true);
         loadShop(shop);
         shop.setSignText(plugin.getTextManager().findRelativeLanguages(p));
@@ -939,8 +956,10 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
   @Override
   public void handleChat(@NotNull final Player p, @NotNull final String msg) {
 
+    ShopCreateTrace.info("handleChat: player=" + p.getName() + " msg=" + msg + " pending=" + plugin.getShopManager().getInteractiveManager().containsKey(p.getUniqueId()));
     final QUser qUser = QUserImpl.createFullFilled(p);
     if(!plugin.getShopManager().getInteractiveManager().containsKey(p.getUniqueId())) {
+      ShopCreateTrace.warn("handleChat: no pending interaction for player=" + p.getName());
       return;
     }
     String message = ChatColor.stripColor(msg);
@@ -954,13 +973,16 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
       // They wanted to do something.
       final Info info = getInteractiveManager().remove(p.getUniqueId());
       if(info == null) {
+        ShopCreateTrace.warn("handleChat: interaction removed concurrently for player=" + p.getName());
         return; // multithreaded means this can happen
       }
       if(info.getLocation().getWorld() != p.getLocation().getWorld() || info.getLocation().distanceSquared(p.getLocation()) > 25) {
+        ShopCreateTrace.warn("handleChat: player too far from shop target, player=" + p.getName());
         plugin.text().of(p, "not-looking-at-shop").send();
         return;
       }
       if(info.getAction().isCreating()) {
+        ShopCreateTrace.info("handleChat: dispatching actionCreate for player=" + p.getName());
         actionCreate(p, info, finalMessage);
       }
       if(info.getAction().isTrading()) {

@@ -1,7 +1,8 @@
 name: QuickShop-Hikari
 main: com.ghostchu.quickshop.QuickShopBukkit
-#Has to be included for folia support
-folia-supported: true
+# POSTWORLD (folia-supported: true) breaks onEnable on some Purpur/Paper oneblock stacks.
+# Folia servers: restore `folia-supported: true` (and remove load: STARTUP if present).
+load: STARTUP
 softdepend:
   - Vault
   - PlaceholderAPI
@@ -135,7 +136,6 @@ permissions:
       quickshop.currency: true
       quickshop.favorite: true
       quickshop.favorite.list: true
-      quickshop.fetchmessage: true
       quickshop.find: true
       quickshop.history: true
       quickshop.history.accessible: true
@@ -195,6 +195,8 @@ permissions:
       quickshop.other.benefit: true
       quickshop.other.sign: true
       quickshop.other.history: true
+      quickshop.about: true
+      quickshop.fetchmessage: true
   quickshop.create.sell:
     description: Allows a player to sell from a shop.
     default: op
@@ -284,13 +286,13 @@ permissions:
     default: op
   quickshop.about:
     description: Show QuickShop's about message.
-    default: true
+    default: op
   quickshop.info:
     description: Show QuickShop's Statistics.
     default: op
   quickshop.fetchmessage:
     description: Allows the use of the /quickshop fetchmessage command to manually fetch shop messages from the database. Will not effect auto fetch if turned on...
-    default: true
+    default: op
   quickshop.paste:
     description: Allows the use of the /quickshop paste command to upload server information to Pastebin. !WARNING! This will upload your data and may leak your server configuration and other sensitive information.
     default: op

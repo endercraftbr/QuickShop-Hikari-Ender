@@ -718,6 +718,54 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   }
 
   /**
+   * Registers a command container without applying custom-subcommands prefix mapping.
+   */
+  private void registerCmdDirect(@NotNull final CommandContainer container) {
+
+    if(cmds.contains(container)) {
+      Log.debug("Dupe subcommand registering: " + container);
+      return;
+    }
+    container.bakeExecutorType();
+    cmds.removeIf(commandContainer->commandContainer.getPrefix().equalsIgnoreCase(container.getPrefix()));
+    cmds.removeIf(container::equals);
+    cmds.add(container);
+    cmds.sort(Comparator.comparing(CommandContainer::getPrefix));
+    Log.debug(Level.INFO, "Registered subcommand: " + container.getPrefix() + " - " + container.getExecutor().getClass().getName(), Log.Caller.create());
+  }
+
+  @NotNull
+  private CommandContainer buildHiddenAlias(@NotNull final CommandContainer source, @NotNull final String originalPrefix) {
+
+    final CommandContainer.CommandContainerBuilder builder = CommandContainer.builder()
+            .prefix(originalPrefix)
+            .hidden(true)
+            .executor(source.getExecutor());
+    for(final String permission : source.getPermissions()) {
+      builder.permission(permission);
+    }
+    for(final String selectivePermission : source.getSelectivePermissions()) {
+      builder.selectivePermission(selectivePermission);
+    }
+    if(source.getDescription() != null) {
+      builder.description(source.getDescription());
+    }
+    if(source.isDisabled()) {
+      builder.disabled(true);
+    }
+    if(source.getDisabledSupplier() != null) {
+      builder.disabledSupplier(source.getDisabledSupplier());
+    }
+    if(source.getDisablePlaceholder() != null) {
+      builder.disablePlaceholder(source.getDisablePlaceholder());
+    }
+    if(source.getDisableCallback() != null) {
+      builder.disableCallback(source.getDisableCallback());
+    }
+    return builder.build();
+  }
+
+  /**
    * This is a interface to allow addons to register the subcommand into quickshop command manager.
    *
    * @param container The command container to register
@@ -727,25 +775,18 @@ public class SimpleCommandManager implements CommandManager, TabCompleter, Comma
   @Override
   public void registerCmd(@NotNull final CommandContainer container) {
 
-    if(cmds.contains(container)) {
-      Log.debug("Dupe subcommand registering: " + container);
-      return;
-    }
-    container.bakeExecutorType();
-    cmds.removeIf(commandContainer->commandContainer.getPrefix().equalsIgnoreCase(container.getPrefix()));
-    cmds.removeIf(container::equals);
-
-    final String newPrefix = plugin.getCommandPrefix(container.getPrefix());
+    final String originalPrefix = container.getPrefix();
+    final String newPrefix = plugin.getCommandPrefix(originalPrefix);
     if(newPrefix != null && !newPrefix.isEmpty()) {
-
       container.setPrefix(newPrefix);
       if(container.getDescription() == null) {
-        container.setDescription((locale)->plugin.text().of("command.description." + newPrefix).forLocale());
+        container.setDescription((locale)->plugin.text().of("command.description." + originalPrefix).forLocale());
+      }
+      if(!newPrefix.equalsIgnoreCase(originalPrefix)) {
+        registerCmdDirect(buildHiddenAlias(container, originalPrefix));
       }
     }
-    cmds.add(container);
-    cmds.sort(Comparator.comparing(CommandContainer::getPrefix));
-    Log.debug(Level.INFO, "Registered subcommand: " + container.getPrefix() + " - " + container.getExecutor().getClass().getName(), Log.Caller.create());
+    registerCmdDirect(container);
   }
 
   @Override

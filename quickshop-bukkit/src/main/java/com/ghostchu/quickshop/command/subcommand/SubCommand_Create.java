@@ -5,6 +5,7 @@ import com.ghostchu.quickshop.api.command.CommandHandler;
 import com.ghostchu.quickshop.api.command.CommandParser;
 import com.ghostchu.quickshop.api.shop.ShopAction;
 import com.ghostchu.quickshop.shop.SimpleInfo;
+import com.ghostchu.quickshop.util.ShopCreateTrace;
 import com.ghostchu.quickshop.util.ShopUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
@@ -32,6 +33,7 @@ public class SubCommand_Create implements CommandHandler<Player> {
   @Override
   public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
 
+    ShopCreateTrace.info("Command received: player=" + sender.getName() + " args=" + parser.getArgs());
     final BlockIterator bIt = new BlockIterator(sender, 10);
     ItemStack item;
     if(parser.getArgs().isEmpty()) {
@@ -80,11 +82,13 @@ public class SubCommand_Create implements CommandHandler<Player> {
         continue;
       }
       // Send creation menu.
+      ShopCreateTrace.info("Target block found: " + b.getLocation() + " item=" + item.getType() + " price=" + price);
       plugin.getShopManager().getInteractiveManager().put(sender.getUniqueId(),
                                                           new SimpleInfo(b.getLocation(), ShopAction.CREATE_SELL, item, b.getRelative(sender.getFacing().getOppositeFace()), false));
       plugin.getShopManager().handleChat(sender, price);
       return;
     }
+    ShopCreateTrace.warn("No valid shop block in range for player=" + sender.getName());
     plugin.text().of(sender, "not-looking-at-valid-shop-block").send();
   }
 
