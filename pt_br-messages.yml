@@ -1,0 +1,1915 @@
+# Override pt_BR do QuickShop-Hikari — estilo visual EnderCraft
+# Copie para: plugins/QuickShop-Hikari/overrides/pt_br/messages.yml
+#
+# Palete:
+#   texto         #aaaaaa
+#   destaque      #d919ff
+#   confirmacao   #55ff55
+#   erro          #ff3a24
+#
+break-shop-use-supertool: <#aaaaaa>Você pode quebrar a loja usando a SuperTool.
+fee-charged-for-price-change: <#aaaaaa>Você pagou <#d919ff>{0}<#aaaaaa> para mudar o valor.
+not-allowed-to-create: <#ff3a24>Você não pode criar uma loja aqui.
+disabled-in-this-world: <#ff3a24>O QuickShop está desativado neste mundo
+how-much-to-trade-for: <#ffcc00><bold>➤ Digite no chat</bold> <#aaaaaa>por quanto deseja vender <#d919ff><bold>{1}x {0}</bold><#aaaaaa>.
+client-language-changed: <#aaaaaa>O plugin detectou sua linguagem, agora estamos usando a linguagem {0} com você.
+shops-backingup: Criando backup de lojas no banco de dados...
+_comment: Hi translator! If you're editing this on GitHub or through the source code should you go to https://crowdin.com/project/qs-hikari instead.
+unlimited-shop-owner-changed: <#aaaaaa>Este proprietário de loja ilimitado foi alterado para {0}.
+bad-command-usage-detailed: '<#ff3a24>Argumentos de comando inválidos! Aceita os seguintes parâmetros: <#aaaaaa>{0}'
+thats-not-a-number: <#ff3a24>Número inválido
+shop-name-disallowed: <#ff3a24>O nome da loja <#d919ff>{0} <#ff3a24>não é permitido. Escolha outro!
+console-only-danger: <#ff3a24>Este é um comando perigoso, de modo que apenas o Console possa executá-lo.
+not-a-number: <#ff3a24>Você só pode inserir um número, sua entrada foi {0}.
+not-looking-at-valid-shop-block: <#ff3a24>Não conseguimos achar um bloco para criar a loja. Você precisa olhar para um.
+shop-removed-cause-ongoing-fee: <#ff3a24>Sua loja em {0} foi removida! Você não tem dinheiro suficiente para mantê-la!
+tabcomplete:
+  amount: '[quantidade]'
+  item: '[item]'
+  price: '[preço]'
+  name: '[nome]'
+  range: '[distância]'
+  list: 'list'
+  page: '[page #]'
+  shop-id: '[shop id]'
+  currency: 'Nome da Moeda'
+  percentage: '[porcentagem%]'
+  add: 'add'
+  remove: 'remove'
+  clear: 'clear'
+  clearall: 'clearall'
+  shops: 'shops'
+  tagged: 'tagged'
+  purge: 'purge'
+  tag: '[tag]'
+taxaccount-unset: <#aaaaaa>A taxa dessa loja agora está seguindo a taxa global.
+blacklisted-item: <#ff3a24>Você não pode vender este item porque ele está na lista negra
+command-type-mismatch: <#ff3a24>Este comando só pode ser executado por <#d919ff>{0}.
+server-crash-warning: '<#ff3a24>O servidor pode crashar após executar o comando /qs reload se você substituir/deletar o arquivo Jar do plugin QuickShop enquanto o servidor é executado.'
+you-cant-afford-to-change-price: <#ff3a24>Custa {0} para alterar o preço na sua loja.
+safe-mode: <#ff3a24>QuickShop agora está em modo seguro, você não pode abrir esta loja, por favor entre em contato com o administrador do servidor para corrigir os erros.
+forbidden-vanilla-behavior: <#ff3a24>A operação é proibida porque não é compatível com o comportamento padrão (vanilla)
+shop-out-of-space-name: <#ff3a24>Sua loja <#d919ff>{0}<#ff3a24> está cheia!
+paste-disabled: |-
+  <#ff3a24>A função de colar foi desativada! Você não pode solicitar suporte técnico.
+  Motivo: {0}
+quick-fill:
+  entry-own: ' <#aaaaaa>- <#d919ff>[co] <#d919ff>{0} <#d919ff>{1}'
+  hover:
+    - '<#aaaaaa>Nome: <#d919ff>{0}'
+    - '<#aaaaaa>Proprietário: <#d919ff>{0}'
+    - '<#aaaaaa>Tipo: <#d919ff>{0}'
+    - '<#aaaaaa>Preço: <#d919ff>{0}'
+    - '<#aaaaaa>Item: <#d919ff>{0}'
+    - '<#aaaaaa>Localização: <#d919ff>{0}'
+  hover-arg-filled:
+    - '<#aaaaaa>Nome: <#d919ff>{name}'
+    - '<#aaaaaa>Proprietário: <#d919ff>{owner}'
+    - '<#aaaaaa>Tipo: <#d919ff>{type}'
+    - '<#aaaaaa>Preço: <#d919ff>{price}'
+    - ''
+    - '<#aaaaaa>Localização: <#d919ff>{location}'
+  header: '<#aaaaaa>Você tem várias lojas com o nome "<#d919ff>{0}<#aaaaaa>", escolha uma para continuar:'
+  entry-normal: ' <#aaaaaa>- <#d919ff>{0} <#d919ff>{1}'
+  entry-cooperation: ' <#aaaaaa>- <#d919ff>[co] <#d919ff>{0} <#d919ff>{1}'
+3rd-plugin-build-check-failed-admin: '<#aaaaaa>(Admin) <#d919ff>{0}<#aaaaaa> bloqueou a verificação de proteção. Se isso não for intencional, tente adicionar <#d919ff>{1} <#aaaaaa>à blacklist de listeners. Guia:https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
+average-price-nearby: '<#aaaaaa>Preço médio: <#d919ff>{0}'
+inventory-check-global-alert: "<#ff3a24>[Checagem] <#aaaaaa>Aviso! Encontrado item de vitrine <#d919ff>{2}</#d919ff> no inventário em <#d919ff>{0}</#d919ff> <#aaaaaa>[{1}]</#aaaaaa>. Isso não deveria acontecer e geralmente indica que alguém está usando um exploit para duplicar o item."
+digits-reach-the-limit: <#ff3a24>Você atingiu os limites de números no preço.
+currency-unset: <#55ff55>Moeda da loja removida com sucesso. Usando as configurações padrão agora.
+you-cant-create-shop-in-there: <#ff3a24>Você não tem permissão para criar uma loja neste local.
+no-pending-action: <#ff3a24>Você não tem nenhuma ação pendente
+refill-success: <#55ff55>Re-estocado com sucesso
+failed-to-paste: <#ff3a24>Falha ao carregar os dados no Pastebin. Verifique sua conexão com a internet e tente novamente. (Veja o console para detalhes)
+shop-out-of-stock-name: <#ff3a24>Sua loja em <#d919ff>{0}, {1}, {2}<#ff3a24> ficou sem <#d919ff>{3}<#ff3a24>!
+shop-name-invalid: <#ff3a24>O nome da loja <#d919ff>{0} <#ff3a24>é inválido. Escolha outro!
+how-many-buy-stack: '<#ffcc00><bold>➤ Digite no chat</bold> <#aaaaaa>quantos packs deseja <#55ff55><bold>COMPRAR</bold><#aaaaaa>. <#d919ff><bold>{0}</bold> <#aaaaaa>itens por pack. Disponível: <#d919ff><bold>{1}</bold> <#aaaaaa>packs. Digite <#ffcc00><bold>{2}</bold> <#aaaaaa>para comprar todos.'
+exceeded-maximum: <#ff3a24>O valor excedeu o valor máximo em Java.
+unlimited-shop-owner-keeped: '<#aaaaaa>Atenção: A loja ainda possui um dono definido como ilimitado, você precisa redefinir o dono da nova loja manualmente.'
+no-enough-money-to-keep-shops: <#ff3a24>Você não tinha dinheiro suficiente para manter suas lojas! Todas as lojas foram removidas...
+3rd-plugin-build-check-failed: <#ff3a24>O plugin de terceiros <bold>{0}<reset><#ff3a24> negou as verificações de permissão, você configurou as permissões?
+not-a-integer: <#ff3a24>Você precisa inserir um número inteiro, sua entrada foi {0}.
+translation-country: 'Zona do idioma: Português Brasileiro (pt_BR)'
+buying-more-than-selling: '<#ff3a24>CUIDADO: Você está comprando itens por mais do que os está vendendo!'
+purchase-failed: '<#ff3a24>A compra falhou: Erro interno, entre em contato com o administrador do servidor.'
+denied-put-in-item: '<#ff3a24>Você não pode colocar este item na sua loja!'
+shop-has-changed: <#ff3a24>A loja que você tentou usar mudou desde que você clicou nela!
+flush-finished: <#55ff55>Todas as mensagens foram limpas.
+no-price-given: <#ff3a24>Por favor, insira um preço válido.
+shop-already-owned: <#ff3a24>Isso já é uma loja.
+backup-success: <#55ff55>Backup bem sucedido.
+not-looking-at-shop: Não conseguimos encontrar uma QuickShop. Você precisa estar olhando para uma.
+you-cant-afford-a-new-shop: <#ff3a24>Custa {0} para criar uma nova loja.
+success-created-shop: <#55ff55>Loja criada.
+shop-creation-cancelled: <#ff3a24>Criação de loja cancelada.
+shop-owner-self-trade: <#aaaaaa>Você pode fazer trocas consigo mesmo para não ganhar nenhum saldo.
+shop-owner-self-trade-denied: <#ff3a24>Você não pode negociar com sua própria loja.
+purchase-out-of-space: <#ff3a24>Essa loja está cheia, chame o dono (ou staff, se for loja de admin) para esvaziar.
+reloading-status:
+  success: <#aaaaaa>Recarregar concluído sem quaisquer erros.
+  scheduled: <#aaaaaa>Recarregamento concluído. <#aaaaaa>(Algumas alterações levam um tempo para surtir efeito)
+  require-restart: <#aaaaaa>Recarregamento concluído. <#d919ff>(Algumas alterações exigem reinício do servidor)
+  failed: <#ff3a24>Recarregar falhou, verifique o console do servidor
+player-bought-from-your-store-tax: <#aaaaaa>{0} comprou {1} {2} de sua loja e você ganhou {3} ({4} de impostos).
+not-enough-space: <#ff3a24>Você só tem espaço para mais {0}!
+shop-name-success: <#55ff55>Nome da loja definido com sucesso para <#d919ff>{0}<#aaaaaa>.
+shop-staff-added: <#55ff55>Adicionado com sucesso {0} como membro da equipe da sua loja.
+shop-staff-empty: <#aaaaaa>Esta loja não possui funcionários.
+shops-recovering: Recuperando lojas do backup...
+virtual-player-component-hover: '<#aaaaaa>Este é um jogador virtual.<#aaaaaa>Refere-se a uma conta de sistema com o mesmo nome.</#aaaaaa><#aaaaaa>UUID: <#d919ff>{0}</#d919ff></#aaaaaa><#aaaaaa>Usuário: <#d919ff>{1}</#d919ff></#aaaaaa><#aaaaaa>Exibido como: <#d919ff>{2}</#d919ff></#aaaaaa>'
+real-player-component-hover: '<#aaaaaa>Este é um jogador real.<#aaaaaa>UUID: <#d919ff>{0}</#d919ff></#aaaaaa><#aaaaaa>Usuário: <#d919ff>{1}</#d919ff></#aaaaaa><#aaaaaa>Exibido como: <#d919ff>{2}</#d919ff></#aaaaaa><#aaaaaa>Se quiser usar uma conta virtual com o mesmo nome, adicione <#aaaaaa>"[]"</#aaaaaa> ao redor do nome: <#aaaaaa>[{1}]</#aaaaaa>.'
+pagination:
+  header: "<#aaaaaa>{0}</#aaaaaa>:"
+  footer: "<#d919ff>[<click:run_command:\"{0}\"><hover:show_text:\"<#aaaaaa>Previous page\"><#d919ff><</#d919ff></hover></click>]</#d919ff> <#aaaaaa>{1}/{2}</#aaaaaa> <#d919ff>[<click:run_command:\"{3}\"><hover:show_text:\"<#aaaaaa>Next page\"><#d919ff>></#d919ff></hover></click>]</#d919ff>"
+tags:
+  commands:
+    tag: "<#aaaaaa>Manage your shop tags."
+    favorite: "<#aaaaaa>Toggle favorite on looked-at shop."
+    watch: "<#aaaaaa>Toggle watch on looked-at shop."
+    avoid: "<#aaaaaa>Toggle avoid on looked-at shop."
+  general:
+    database-error: "<#ff3a24>An error occurred while executing a tag operation."
+    list-entry: "<#aaaaaa>{0}.</#aaaaaa> <#d919ff>{1}</#d919ff> <#d919ff>[<click:run_command:\"{2}\"><hover:show_text:\"<#aaaaaa>View all shops with this tag\">View Shops</hover></click>]</#d919ff> <#d919ff>[<click:run_command:\"{3}\"><hover:show_text:\"<#aaaaaa>Remove this tag from this shop\">Remove</hover></click>]</#d919ff>"
+    invalid: "<#ff3a24>Invalid tag. Only letters, dash (-), and underscore (_) are allowed. Max length: <#d919ff>{0}</#d919ff>"
+  avoid:
+    added: "<#aaaaaa>Added this shop to your avoid list."
+    removed: "<#aaaaaa>Removed this shop from your avoid list."
+    unable: "<#ff3a24>Unable to toggle avoid on this shop."
+    none: "<#ff3a24>You have no avoided shops."
+    label: "<#aaaaaa>Avoid"
+  favorite:
+    added: "<#aaaaaa>Added this shop to your favorite list."
+    removed: "<#aaaaaa>Removed this shop from your favorite list."
+    unable: "<#ff3a24>Unable to toggle favorite on this shop."
+    none: "<#ff3a24>You have no favorite shops."
+    label: "<#aaaaaa>Favorite"
+  watch:
+    added: "<#aaaaaa>You are now watching this shop."
+    removed: "<#aaaaaa>You are no longer watching this shop."
+    unable: "<#ff3a24>Unable to toggle watch on this shop."
+    none: "<#ff3a24>You are not watching any shops."
+    label: "<#aaaaaa>Watching"
+  tag:
+    title-avoided-shops: "<#aaaaaa>Avoided shops</#aaaaaa> <#aaaaaa>(Total <#d919ff>{0}</#d919ff>)</#aaaaaa>"
+    title-favorited-shops: "<#aaaaaa>Favorited shops</#aaaaaa> <#aaaaaa>(Total <#d919ff>{0}</#d919ff>)</#aaaaaa>"
+    title-watched-shops: "<#aaaaaa>Watched shops</#aaaaaa> <#aaaaaa>(Total <#d919ff>{0}</#d919ff>)</#aaaaaa>"
+    list-player-shops-title: "<#aaaaaa>Your tagged shops</#aaaaaa> <#aaaaaa>(<#d919ff>{0}</#d919ff> shops, <#d919ff>{1}</#d919ff> tags)</#aaaaaa>"
+    list-player-shop-title: "<#aaaaaa>Shop tags</#aaaaaa> <#aaaaaa>(Total <#d919ff>{0}</#d919ff>)</#aaaaaa>"
+    list-tag-title: "<#aaaaaa>Tag <#d919ff>{0}</#d919ff> usage</#aaaaaa> <#aaaaaa>(<#d919ff>{1}</#d919ff> shops)</#aaaaaa>"
+    shops-entry: "<#aaaaaa><hover:show_text:\"<#aaaaaa>{1}</#aaaaaa><br><#aaaaaa>{2} {3}</#aaaaaa><br><#d919ff>Price <#aaaaaa>{4}</#aaaaaa> - <#d919ff>x{5}</#d919ff> <#aaaaaa>{6}</#aaaaaa><br><#d919ff>{7}<br><#d919ff>{8}\">{0}. <#d919ff>{1}</hover> <#aaaaaa>-</#aaaaaa> <#d919ff>[<click:run_command:\"{9}\"><hover:show_text:\"<#aaaaaa>View all tags on this shop\">View {10} tags</hover></click>]</#d919ff>"
+    entry: "<#aaaaaa><hover:show_text:\"<#aaaaaa>{1}</#aaaaaa><br><#aaaaaa>{2} {3}</#aaaaaa><br><#d919ff>Price <#aaaaaa>{4}</#aaaaaa> - <#d919ff>x{5}</#d919ff> <#aaaaaa>{6}</#aaaaaa><br><#d919ff>{7}<br><#d919ff>{8}\">{0}. <#d919ff>{1}</hover> <#aaaaaa>-</#aaaaaa> <#d919ff>[<click:run_command:\"{9}\"><hover:show_text:\"<#aaaaaa>Remove this tag from this shop\">Remove Tag</hover></click>]</#d919ff>"
+    list-tag-shop-entry-tp: "<#d919ff>[<click:run_command:\"{0}\"><hover:show_text:\"<#aaaaaa>Teleport to this shop\">Teleport</hover></click>]</#d919ff>"
+    added: "<#aaaaaa>Added tag <#d919ff>{0}</#d919ff> to this shop."
+    duplicate: "<#ff3a24>This shop already has tag <#d919ff>{0}</#d919ff>."
+    failed-add: "<#ff3a24>An error occurred while adding tag <#d919ff>{0}</#d919ff> to this shop."
+    failed-remove: "<#ff3a24>An error occurred while removing tag <#d919ff>{0}</#d919ff> from this shop."
+    removed: "<#aaaaaa>Removed tag <#d919ff>{0}</#d919ff> from this shop."
+    does-not-exist: "<#ff3a24>This shop does not have tag <#d919ff>{0}</#d919ff>."
+    cleared: "<#aaaaaa>Cleared all tags from this shop."
+    cleared-all: "<#aaaaaa>Cleared all tags from all shops."
+    cleared-tag: "<#aaaaaa>Cleared tag <#d919ff>{0}</#d919ff> from all your tagged shops."
+    no-tags-all: "<#ff3a24>There are no tags on any shop."
+    no-tags: "<#ff3a24>This shop has no tags."
+    no-tagged-shops-player: "<#ff3a24>You have no tags on this shop."
+    no-tagged-shops: "<#ff3a24>You have no tagged shops."
+    no-tagged-shops-tag: "<#ff3a24>You have no shops with tag <#d919ff>{0}</#d919ff>."
+menu:
+  sell-tax: <#aaaaaa>Você pagou <#d919ff>{0} <#aaaaaa>em impostos.
+  owner: '<#aaaaaa>Proprietário: {0}'
+  preview: <#55ff55>[Ver item]
+  enchants: <#d919ff>Encantamentos
+  sell-tax-self: <#aaaaaa>Você não pagou impostos porque é dono desta loja.
+  shop-information: '<#aaaaaa>Informações da loja:'
+  item: '<#aaaaaa>Item: <#d919ff>{0}'
+  price-per: <#aaaaaa>Preço de <#d919ff>{0} <#aaaaaa>- <#d919ff>{1}
+  item-name-and-price: <#aaaaaa>{0} {1} <#d919ff>por <#aaaaaa>{2}
+  item-name-and-price-tax: <#aaaaaa>{0} {1} <#d919ff>por</#d919ff> {2} <#aaaaaa>(<#d919ff>{3}</#d919ff> de taxa)
+  successful-purchase: '<#55ff55>Comprado com sucesso:'
+  price-per-stack: <#aaaaaa>Preço de <#d919ff>{2}x {0} - {1}
+  stored-enchants: <#d919ff>Encantamentos armazenados
+  item-holochat-error: <#ff3a24>[Erro]
+  this-shop-is-selling: <#aaaaaa>Esta loja está <#d919ff>VENDENDO<#aaaaaa> itens.
+  this-shop-is-buying: <#aaaaaa>Esta loja está <#d919ff>COMPRANDO<#aaaaaa> itens.
+  this-shop-is-frozen: <#d919ff>FROZEN</#d919ff>
+  this-shop-is-active: <#d919ff>ACTIVE</#d919ff>
+  this-shop-is-state: <#aaaaaa>This shop's current state is {0}<#aaaaaa>.
+  shop-stack: '<#aaaaaa>Quantidade em lote: <#d919ff>{0}'
+  space: '<#aaaaaa>Espaço: <#d919ff>{0}'
+  effects: <#aaaaaa>Efeitos
+  damage-percent-remaining: <#aaaaaa>{0}% <#d919ff>Restante.
+  item-holochat-data-too-large: <#ff3a24>[Erro] NBT do item é muito grande para exibir
+  stock: '<#aaaaaa>Estoque <#d919ff>{0}'
+  successfully-sold: '<#55ff55>Vendido com sucesso:'
+  total-value-of-chest: '<#aaaaaa>Valor total do baú: <#d919ff>{0}'
+currency-not-exists: <#ff3a24>Não foi possível encontrar a moeda que deseja definir. Talvez a ortografia esteja errada ou a moeda não esteja disponível neste mundo.
+no-nearby-shop: <#ff3a24>Nenhuma loja próxima com {0}.
+translation-author: 'Ghost_chu, Andre_601'
+integrations-check-failed-trade: <#ff3a24>Integração {0} negou a negociação da loja
+shop-transaction-failed: "<#ff3a24>Sorry, but an internal error occurred while processing your purchase. The purchase has been cancelled and any other operations have been rolled back. Reason: {0}"
+success-change-owner-to-server: Proprietário da loja definido como Server.
+shop-name-not-found: <#ff3a24>A loja chamada <#d919ff>{0} <#ff3a24>não existe.
+shop-name-too-long: <#ff3a24>Este nome de loja é muito longo (máximo {0}), escolha outro!
+metric:
+  header-player: '<#aaaaaa>Transações de {1} {2} de {0}:'
+  action-hover: <#aaaaaa>{0}
+  price-hover: <#aaaaaa>Total {0}, Incluindo {1} impostos.
+  unknown: <#aaaaaa>(desconhecido)
+  undefined: <#aaaaaa>(sem nome)
+  no-results: <#ff3a24>Nenhuma transação encontrada.
+  action-description:
+    DELETE: <#aaaaaa>O jogador excluiu uma loja. E reembolsou a taxa de criação da loja ao proprietário, se possível.
+    ONGOING_FEE: <#aaaaaa>O jogador pagou a taxa recorrente.
+    PURCHASE_BUYING_SHOP: <#aaaaaa>Jogador vendeu itens para uma loja de compra.
+    CREATE: <#aaaaaa>Jogador criou uma loja.
+    PURCHASE_SELLING_SHOP: <#aaaaaa>Jogador comprou itens de uma loja de venda.
+    PURCHASE: <#aaaaaa>Item comprado em uma loja
+  query-argument: 'Argumento de consulta: {0}'
+  amount-hover: <#aaaaaa>{0}x
+  header-shop: '<#aaaaaa>Transações de {1} {2} de {0}:'
+  player-hover: |-
+    <#aaaaaa>{0}
+    <#aaaaaa>UUID: <#aaaaaa>{1}
+  looking-up: <#aaaaaa>Realizando uma pesquisa métrica, aguarde...
+  tax-hover: <#aaaaaa>{0} impostos
+  header-global: '<#aaaaaa>Transações do servidor {0} {1}:'
+  na: <#aaaaaa>N/A
+  transaction-count: Total de <#aaaaaa>{0}
+  shop-hover: |-
+    <#aaaaaa>{0}
+    <#aaaaaa>Pos: <#aaaaaa>{1} {2} {3}, Mundo: {4}
+    <#aaaaaa>Dono: <#aaaaaa>{5}
+    <#aaaaaa>Tipo: <#aaaaaa>{6}
+    <#aaaaaa>Item: <#aaaaaa>{7}
+    <#aaaaaa>Preço: <#aaaaaa>{8}
+  time-hover: '<#aaaaaa>Hora: {0}'
+  amount-stack-hover: <#aaaaaa>{0}x pilha
+permission-denied-3rd-party: '<#ff3a24>Permissão negada: Plugin de terceiros [{0}].'
+you-dont-have-that-many-items: <#ff3a24>Você só tem {0} de {1}.
+complete: <#55ff55>Completo!
+translate-not-completed-yet-url: 'A tradução do idioma {0} ainda não foi concluída por {1}. Você quer nos ajudar a melhorar a tradução? Acesse: {2}'
+success-removed-shop: <#55ff55>Loja removida.
+currency-set: <#55ff55>Moeda da loja definida com sucesso para {0}.
+shop-purged-start: <#55ff55>Limpeza de Lojas iniciada, verifique o console para mais detalhes.
+economy-transaction-failed: <#ff3a24>Desculpe, ocorreu um erro interno ao processar sua transação. A operação foi cancelada e revertida. Contate a administração se persistir.
+nothing-to-flush: <#aaaaaa>Você não tem novas mensagens da loja.
+no-price-change: <#ff3a24>Isso não resultaria em uma alteração de preço!
+edition-confilct: QuickShop-Hikari com QuickShop-Reremake instalado podem gerar conflito. Desinstale um deles.
+inventory-unavailable: |-
+  <#ff3a24>InventoryWrapper inexistente ou inválido. Você usa algum Addon para alterar o inventário da loja?
+  Informações: InventoryWrapper={0}, WrapperProvider={1}, SymbolLink={2}. Por favor contate a administração.
+file-test: Este é um arquivo de texto de teste. Nós o usamos para testar se as mensagens são enviadas. arquivo está quebrado. Você pode preenchê-lo com quaisquer ovos de Páscoa que goste aqui :)
+unknown-player: <#ff3a24>Esse jogador não existe, verifique o nick que você digitou.
+player-offline: <#ff3a24>O jogador alvo está offline no momento.
+player-profile-format: <#d919ff>{0}</#d919ff><#d919ff>(<#d919ff>{1}</#d919ff>)
+shop-type:
+  selling: VENDENDO
+  buying: COMPRANDO
+  frozen: CONGELADO
+shop-state:
+  frozen: FROZEN
+  unfrozen: UNFROZEN
+  freeze: Freeze
+  unfreeze: Unfreeze
+shop-display:
+  enabled: Enabled
+  disabled: Disabled
+language:
+  qa-issues: '<#aaaaaa>Problemas de garantia de qualidade: <#d919ff>{0}%'
+  code: '<#aaaaaa>Código: <#aaaaaa>{0}'
+  approval-progress: '<#aaaaaa>Progresso de aprovação: <#d919ff>{0}%'
+  translate-progress: '<#aaaaaa>Progresso da tradução: <#d919ff>{0}%'
+  name: '<#aaaaaa>Nome: <#aaaaaa>{0}'
+  help-us: <#aaaaaa>[Ajude-nos a melhorar a qualidade da tradução]
+warn-to-paste: |-
+  <#aaaaaa>Coletando dados e enviando para o Pastebin. Isso pode demorar um pouco...
+  <#ff3a24><bold>Aviso:</bold> Os dados ficam públicos por uma semana! Pode vazar configurações e info sensível. Envie apenas para <bold>staffs/devs confiáveis.</bold>
+how-many-sell-stack: '<#ffcc00><bold>➤ Digite no chat</bold> <#aaaaaa>quantos packs deseja <#d919ff><bold>VENDER</bold><#aaaaaa>. <#d919ff><bold>{0}</bold> <#aaaaaa>itens por pack. Disponível: <#d919ff><bold>{1}</bold> <#aaaaaa>packs. Digite <#ffcc00><bold>{2}</bold> <#aaaaaa>para vender todos.'
+updatenotify:
+  buttontitle: '[Atualizar agora]'
+  onekeybuttontitle: '[Atualização em um clique]'
+  label:
+    github: '[GitHub]'
+    ore: '[Ore]'
+    lts: '[LTS]'
+    nbtapi: '[+NBTAPI]'
+    qualityverifyed: '[Qualidade]'
+    master: '[Master]'
+    unstable: '[Instável]'
+    paper: '[Otimizado para +Papel]'
+    stable: '[Estável]'
+    spigotmc: '[SpigotMC]'
+    papermc: '[PaperMC]'
+    bukkitdev: '[BukkitDev]'
+    polymart: '[Polymart]'
+    modrinth: '[Modrinth]'
+    basic: '[Básico]'
+  list:
+    - '{0} foi lançado, você ainda está usando {1}!'
+    - Boom! Nova atualização {0} chegando, atualize!
+    - Surpresa! {0} saiu, você está na {1}
+    - Parece que você precisa atualizar, {0} foi lançado!
+    - Ooops! {0} foi liberado, você está na {1}!
+    - Eu prometo, QS foi atualizado para {0}, por que você ainda não atualizou?
+    - Corrigindo e re... Desculpe {0} foi lançado!
+    - Erro! Não, isso não é um erro, {0} foi lançado!
+    - MEU DEUS! {0} saiu! Por que você ainda está usando {1}?
+    - 'Notícias de Hoje: O QuickShop foi atualizado para {0}!'
+    - Plugin K.I.A, Você deveria atualizar para {0}!
+    - Atualização {0} foi lançada. Baixe a atualização!
+    - Há uma atualização comandante, {0} acabou de sair!
+    - Olhe meu estilo---{0} atualizado. Você ainda está usando {1}
+    - Ahhhhhhh! Nova atualização {0}! Atualize!
+    - O que cê tá esperando? {0} foi lançado! Atualize!
+    - Doutor, o QuickShop tem uma nova atualização {0}! Você deve atualizar~
+    - Ko~ko~da~yo~ O QuickShop tem uma nova atualização {0}~
+    - Paimon quer lhe dizer que a QuickShop tem uma nova atualização {0}!
+  remote-disable-warning: '<#ff3a24>Esta versão do QuickShop está marcada como desabilitada pelo servidor remoto, o que significa que pode ter problemas sérios. Obtenha detalhes na nossa página do SpigotMC: {0}. Este aviso continuará até que você mude para uma versão estável, mas não afetará a performance do servidor.'
+purchase-out-of-stock: <#ff3a24>Essa loja está sem estoque, chame o dono (ou staff, se for loja de admin) para reabastecer.
+nearby-shop-entry: '<#aaaaaa>- Info: {0} Preço: <#d919ff>{1} <#aaaaaa>X: <#d919ff>{2} <#aaaaaa>Y: <#d919ff>{3} <#aaaaaa>Z: <#d919ff>{4} <#aaaaaa>Distância: <#d919ff>{5} <#aaaaaa>bloco(s)'
+chest-title: Loja QuickShop
+console-only: <#ff3a24>Este comando só pode ser executado pelo Console.
+failed-to-put-sign: <#ff3a24>Não há espaço suficiente na loja para colocar a placa de informações.
+shop-name-unset: <#ff3a24>Nome da loja removido agora
+shop-nolonger-freezed: <#55ff55>Você descongelou a loja, de volta ao normal!
+no-permission-build: <#ff3a24>Você não pode construir uma loja aqui.
+tableformat:
+  left_half_line: " "
+  right_half_line: " "
+  full_line: " "
+  left_begin: ""
+quickshop-gui-preview: Pré-visualização de itens do QuickShop GUI
+translate-not-completed-yet-click: A tradução do idioma {0} ainda não foi concluída por {1}. Você quer nos ajudar a melhorar a tradução? Clique aqui!
+taxaccount-invalid: <#ff3a24>A conta é inválida, por favor insira um nome de jogador ou uuid (com traços).
+player-bought-from-your-store: <#aaaaaa>{0} comprou {1} {2} da sua loja e você ganhou {3}.
+reached-maximum-can-create: <#ff3a24>Você já criou o máximo de lojas! ({0}/{1})
+translation-version: 'Versão de suporte: Hikari'
+no-double-chests: <#ff3a24>Você não pode criar a loja com baú duplo.
+price-too-cheap: <#ff3a24>O preço precisa ser maior do que <#d919ff>${0}
+shop-not-exist: <#ff3a24>Não há uma loja.
+bad-command-usage: <#ff3a24>Argumentos inválidos de comando!
+cleanghost-warning: <#aaaaaa>Este comando irá limpar <#d919ff>todas</#d919ff> as lojas se estiverem corrompidas, criadas em mundos não permitidos, vendendo itens proibidos ou <bold><#d919ff>EXISTIREM EM MUNDOS DESCARREGADOS</#d919ff></bold>. Faça um backup completo antes e use <#d919ff>/quickshop cleanghost confirm</#d919ff> para continuar.
+cleanghost-starting: <#aaaaaa>Começando a checar por lojas fantasmas (faltando blocos de armazenamento). Todas as lojas não existentes serão removidas...
+cleanghost-deleting: <#aaaaaa>Encontrei uma loja corrompida <#d919ff>{0}</#d919ff> pelo motivo {1}, marquei para deletar...
+cleanghost-deleted: <#aaaaaa>Total de <#d919ff>{0}</#d919ff> lojas foram deletadas.
+shop-purchase-cancelled: <#ff3a24>Compra da loja cancelada.
+bypassing-lock: <#ff3a24>Ignorando um bloqueio da loja!
+bungee-cross-server-msg: '<#aaaaaa>QuickShop CSM: <#d919ff>{0}'
+saved-to-path: O Backup foi salvo em {0}.
+shop-now-freezed: <#55ff55>Você congelou a loja, portanto ninguém pode negociar com esta loja agora!
+price-is-now: <#55ff55>O novo preço desta loja é <#d919ff>{0}
+shops-arent-locked: <#ff3a24>Lembre-se, lojas NÃO são protegidas contra roubo! Se você quer parar os ladrões, tranque-os com LWC, Lockette, etc!
+that-is-locked: <#ff3a24>Essa loja está bloqueada.
+shop-has-no-space: <#ff3a24>A loja só tem espaço para mais {0} de {1}.
+safe-mode-admin: <#ff3a24><bold>AVISO:</bold> A versão do QuickShop neste servidor está rodando em modo seguro. Recursos não funcionarão. Use <#d919ff>/quickshop</#d919ff> para checar erros.
+shop-stock-too-low: <#ff3a24>A loja possui somente {0} {1} restantes!
+world-not-exists: <#ff3a24>O mundo <#d919ff>{0}<#ff3a24> não existe
+how-many-sell: '<#ffcc00><bold>➤ Digite no chat</bold> <#aaaaaa>quantos deseja <#d919ff><bold>VENDER</bold><#aaaaaa>. Disponível: <#d919ff><bold>{0}</bold><#aaaaaa>. Digite <#ffcc00><bold>{1}</bold> <#aaaaaa>para vender todos.'
+shop-freezed-at-location: <#aaaaaa>A sua loja {0} em {1} foi congelada!
+translation-contributors: 'Contribuidores: Torre de Timor, Netherfoam, KaiNoMood, Mgazul, JackTheChicken e Andre_601'
+empty-success: <#55ff55>Esvaziando loja com sucesso
+taxaccount-set: <#55ff55>A taxa da loja foi definida para <#d919ff>{0}
+support-disable-reason:
+  hot-reload: <#aaaaaa>Hot reload não suportado, reinicie o servidor e tente novamente.
+  outdated: <#aaaaaa>Esta versão do QuickShop está desatualizada, atualize antes de pedir suporte!
+  bad-hosts: |-
+    <#aaaaaa>O HOSTS do servidor foi modificado e certas funções do QuickShop requerem conexão com a API da Mojang. Corrija o arquivo HOSTS antes de pedir suporte.
+    Windows: C:\\windows\\system32\\drivers\\etc\\hosts
+    Linux: /etc/hosts
+  privacy: <#aaaaaa>Este servidor roda em modo cracked (offline). Se você usa proxy e online-mode=true no proxy, configure as opções de proxy corretamente.
+  modified: <#aaaaaa>Verificação de integridade falhou, este build do QuickShop foi modificado por terceiros.
+  consolespamfix-installed: <#aaaaaa>ConsoleSpamFix instalado, ele esconde detalhes de erros. Desative temporariamente ao pedir suporte.
+  authlib-injector-detected: <#aaaaaa>Servidor rodando sob um provedor authlib de terceiros (como authlib-injector).
+  unsupported-server-software: <#aaaaaa>Software de servidor não suportado. Softwares híbridos com mods (MCPC, Cauldron, CatServer, Mohist, Magma, etc.) não são suportados.
+supertool-is-disabled: <#ff3a24>Super-ferramenta foi desativada, não será possível quebrar nenhuma loja.
+unknown-owner: Desconhecido
+restricted-prices: '<#ff3a24>Preço restrito para {0}: Mínimo de {1}, máximo de {2}'
+restricted-price-max: '<#ff3a24>Restricted price for {0}: Max {1}'
+restricted-price-min: '<#ff3a24>Restricted price for {0}: Min {1}'
+shop-type-change-price-restricted: '<#ff3a24>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
+nearby-shop-this-way: <#aaaaaa>A loja está a {0} blocos de você.
+owner-bypass-check: <#aaaaaa>Ignorou todas as verificações, operação bem sucedida! (Agora <newline>você é o dono da loja!)
+april-rick-and-roll-easter-egg: "<hover:show_text:'Clique para abrir no navegador para recompensas limitadas!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><#aaaaaa>Clique aqui para adquirir recompensas limitadas providenciadas pelo desenvolvedor do QuickShop-Hikari!</#aaaaaa></click></hover>"
+signs:
+  item-right: ''
+  out-of-space: Sem espaço
+  unlimited: Ilimitado
+  stack-selling: Vendendo {0}
+  stack-price: '{0} por {1}x {2}'
+  status-unavailable: <red>
+  out-of-stock: Sem Estoque
+  stack-buying: Comprando {0}
+  freeze: Troca desabilitada
+  price: '{0} cada'
+  buying: Comprando {0}
+  header: ''
+  header-available: <green>{0}
+  header-unavailable: <red>{0}
+  selling: Vendendo {0}
+  status-available: <green>
+  item-left: ''
+  item-duration: 'Dur: {0}'
+  item-level: 'Level: {0}'
+  splash-potion: "Splash"
+  linger-potion: "Lingering"
+negative-amount: <#ff3a24>Você não pode trocar com valores negativos
+display-turn-on: <#55ff55>Você ativou o display de item.
+display-turn-off: <#55ff55>Você desativou o display de item.
+display-turn-on-owned: <#55ff55>Exibição de itens ativada com sucesso em todas as suas lojas.
+display-turn-off-owned: <#55ff55>Exibição de itens desativada com sucesso em todas as suas lojas.
+display-turn-on-all: <#55ff55>Exibição de itens ativada com sucesso em todas as lojas do servidor.
+display-turn-off-all: <#55ff55>Exibição de itens desativada com sucesso em todas as lojas do servidor.
+shop-staff-deleted: <#55ff55>Removido com sucesso {0} como membro da equipe da sua loja.
+nearby-shop-header: '<#aaaaaa>Procurando loja com item <#d919ff>{0}<#aaaaaa>:'
+backup-failed: Não é possível fazer backup do banco de dados, verifique o console para detalhes.
+shop-staff-cleared: <#55ff55>Todos os membros da equipe de sua loja foram removidos.
+price-too-high: <#ff3a24>O preço da loja é muito alto! Você não pode criar uma que tenha o preço superior a {0}.
+plugin-cancelled: '<#ff3a24>Operação cancelada, Motivo: {0}'
+player-sold-to-your-store: <#aaaaaa>{0} sold {1} {2} to your shop for {3}.
+shop-out-of-stock: <#ff3a24>Sua loja em <#d919ff>{0}, {1}, {2}<#ff3a24> ficou sem <#d919ff>{3}<#ff3a24>!
+how-many-buy: '<#ffcc00><bold>➤ Digite no chat</bold> <#aaaaaa>quantos deseja <#55ff55><bold>COMPRAR</bold><#aaaaaa>. Disponível: <#d919ff><bold>{0}</bold><#aaaaaa>. Digite <#ffcc00><bold>{1}</bold> <#aaaaaa>para comprar todos.'
+language-info-panel:
+  help: 'Nos Ajude: '
+  code: 'Código: '
+  name: 'Idioma: '
+  progress: 'Progresso: '
+  translate-on-crowdin: '[Traduza no Crowdin]'
+item-not-exist: <#ff3a24>O item <#d919ff>{0} <#ff3a24>não existe, verifique a ortografia.
+shop-creation-failed: <#ff3a24>A criação da Loja falhou, por favor contate o administrador do servidor.
+inventory-space-full: <#ff3a24>Seu inventário só comporta mais <#d919ff>{1}x <#ff3a24>itens, tente esvaziar seu inventário!
+no-creative-break: <#ff3a24>Você não pode quebrar lojas de outros jogadores no modo criativo, mude para o modo sobrevivência ou tente usar a super-ferramenta {0}.
+booleanformat:
+  success: <#55ff55>✔
+  failed: <#ff3a24>✘
+controlpanel:
+  stack: '<#aaaaaa>Quantidade por lote: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  price-hover: <#aaaaaa>Clique para definir um novo preço para o item.
+  remove: <bold><#ff3a24>[Remover Loja]
+  mode-buying-hover: <#aaaaaa>Clique para trocar a loja para o modo VENDA.
+  empty: '<#aaaaaa>Esvaziar: Remover todos itens <#aaaaaa>[<bold><#55ff55>OK</#55ff55></bold>]'
+  stack-hover: <#aaaaaa>Clique para definir o valor do pacote. Deixe 1 para comportamento normal.
+  alwayscounting-hover: <#aaaaaa>Clique para alternar se a loja sempre conta o contêiner.
+  alwayscounting: '<#aaaaaa>Sempre contar: {0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  setowner: '<#aaaaaa>Dono: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  freeze: '<#aaaaaa>Congelar: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Alternar</#d919ff></bold>]'
+  price: '<#aaaaaa>Preço: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  currency-hover: <#aaaaaa>Clique para definir ou remover a moeda que esta loja está usando
+  lock: '<#aaaaaa>Trancar Loja: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Alternar</#d919ff></bold>]'
+  mode-selling: '<#aaaaaa>Modo Loja: <#d919ff>Venda <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  currency: '<#aaaaaa>Moeda: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Definir</#d919ff></bold>]'
+  setowner-hover: <#aaaaaa>Clique para alterar o proprietário.
+  mode-buying: '<#aaaaaa>Modo Loja: <#d919ff>Compra <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  item: '<#aaaaaa>Item da Loja: {0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  unlimited: '<#aaaaaa>Ilimitado: {0} <#aaaaaa>[<bold><#d919ff>Mudar</#d919ff></bold>]'
+  unlimited-hover: <#aaaaaa>Clique para alternar se a loja é ilimitada.
+  refill-hover: <#aaaaaa>Clique para reabastecer a loja.
+  remove-hover: <#aaaaaa>Clique para remover esta loja.
+  toggledisplay-hover: <#aaaaaa>Ativar o display de itens nessa loja
+  refill: '<#aaaaaa>Reabastecer: Repor estoque <#aaaaaa>[<bold><#55ff55>OK</#55ff55></bold>]'
+  inventory: '<#aaaaaa>Inventário: <#aaaaaa>[<bold><#d919ff>Ver Inventário</#d919ff></bold>]'
+  inventory-hover: <#aaaaaa>Abrir o inventário da loja.
+  freeze-hover: <#aaaaaa>Alterna o status de congelamento da loja.
+  lock-hover: <#aaaaaa>Ativar/Desativar proteção de bloqueio de loja
+  item-hover: <#aaaaaa>Clique para mudar o item da loja
+  infomation: '<#aaaaaa>Painel de Controle da Loja:'
+  mode-selling-hover: <#aaaaaa>Clique para trocar a loja para o modo de COMPRA.
+  empty-hover: <#aaaaaa>Clique para limpar o inventário da loja.
+  toggledisplay: '<#aaaaaa>Exibir Item: <#d919ff>{0} <#aaaaaa>[<bold><#d919ff>Alternar</#d919ff></bold>]'
+  history: '<#aaaaaa>Histórico: <#aaaaaa>[<bold><#d919ff>Ver</#d919ff></bold>]'
+  history-hover: <#aaaaaa>Clique para ver logs de transações da loja
+timeunit:
+  behind: atrás
+  week: "{0} semana"
+  weeks: "{0} semanas"
+  year: "{0} ano"
+  before: antes de
+  scheduled: agendado
+  years: "{0} anos"
+  scheduled-in: Agendado para {0}
+  second: "{0} segundo"
+  std-past-format: '{5}{4}{3}{2}{1}{0}atrás'
+  std-time-format: HH:mm:ss
+  seconds: "{0} segundos"
+  hour: "{0} hora"
+  scheduled-at: agendado em {0}
+  after: após
+  day: "{0} dia"
+  recent: recente
+  between: entre
+  hours: "{0} horas"
+  months: "{0} meses"
+  longtimeago: há muito tempo atrás
+  between-format: entre {0} e {1}
+  minutes: "{0} minutos"
+  justnow: neste momento
+  minute: "{0} minuto"
+  std-format: MM/dd/yyyy HH:mm:ss
+  future-plain-text: futuro
+  month: "{0} mês"
+  future: em {0}
+  days: "{0} dias"
+command:
+  reloading: '<#aaaaaa>Configuração recarregada. <#d919ff>Algumas alterações podem exigir reinicialização para afetar. <newline><#aaaaaa>(Aviso: O comportamento de reload mudou, agora só recarregamos a configuração mas não todo o plugin para garantir que o servidor não falhe.)'
+  description:
+    buy: <#aaaaaa>Converte uma loja para o modo de <#d919ff><bold>COMPRA<reset>
+    about: <#aaaaaa>Mostrar info do QuickShop
+    language: <#aaaaaa>Alterar o idioma atualmente utilizado
+    purge: <#aaaaaa>Iniciar a tarefa de limpar lojas em segundo plano
+    paste: <#aaaaaa>Carrega os dados do servidor para o Pastebin (Logs)
+    title: <#aaaaaa>Ajuda do QuickShop
+    remove: <#aaaaaa>Remove a loja que você está olhando
+    ban: <#aaaaaa>Bane um jogador da loja
+    empty: <#aaaaaa>Remove todos os itens de uma loja
+    alwayscounting: <#aaaaaa>Definir se a loja sempre conta o contêiner, mesmo que seja ilimitado
+    setowner: <#aaaaaa>Altera o proprietário de uma loja.
+    reload: <#aaaaaa>Recarrega o config.yml do QuickShop
+    freeze: <#aaaaaa>Desativar ou Ativar o comércio de lojas
+    price: <#aaaaaa>Altera o preço de compra/venda de uma loja
+    find: <#aaaaaa>Localiza a loja mais próxima de um tipo específico.
+    create: <#aaaaaa>Cria uma nova loja a partir do baú alvo
+    lock: <#aaaaaa>Alterne o status de bloqueio da loja
+    currency: <#aaaaaa>Definir ou remover as configurações de moeda da loja
+    removeworld: <#aaaaaa>Remover TODAS as lojas em um mundo específico
+    info: <#aaaaaa>Mostra estatísticas do QuickShop
+    owner: <#aaaaaa>Altera o proprietário de uma loja.
+    amount: <#aaaaaa>Para definir a quantidade do item (Útil quando tiver problemas de chat)
+    item: <#aaaaaa>Trocar item da loja de uma loja
+    debug: <#aaaaaa>Ativa o modo desenvolvedor
+    unlimited: <#aaaaaa>Dá um estoque ilimitado para a loja.
+    sell: <#aaaaaa>Converte uma loja para o modo de <#aaaaaa><bold>VENDA<reset>
+    fetchmessage: <#aaaaaa>Mostrar mensagens da loja não lidas
+    staff: <#aaaaaa>Gerenciar a sua equipe na loja
+    staffall: <#aaaaaa>Gerencie os funcionários de todas as suas lojas.
+    clean: <#aaaaaa>Remove todas as lojas (carregadas) sem estoque
+    refill: <#aaaaaa>Adiciona um dado número de itens a uma loja
+    help: <#aaaaaa>Mostrar ajuda do QuickShop
+    removeall: <#aaaaaa>Remover TODAS as lojas de um jogador
+    unban: <#aaaaaa>Desbane um jogador da loja
+    transfer: <#aaaaaa>Transfira TODAS as lojas de alguém para outra
+    transferall: <#aaaaaa>Transfira TODAS as lojas de alguém para outra
+    transferownership: <#aaaaaa>Transfere a loja que você está olhando para outra pessoa
+    size: <#aaaaaa>Altera a quantidade por pacote da loja
+    supercreate: <#aaaaaa>Cria uma loja ignorando todas as verificações de proteção
+    taxaccount: <#aaaaaa>Definir a conta de taxa que a loja usa
+    name: <#aaaaaa>Nomear uma loja para um nome específico
+    toggledisplay: <#aaaaaa>Ativar o display de itens nessa loja
+    toggledisplayall: <#aaaaaa>Alternar exibição de itens de todas as suas lojas ou do servidor.
+    permission: <#aaaaaa>Gerenciamento de permissões da loja
+    lookup: <#aaaaaa>Gerenciar tabela de itens pesquisáveis
+    database: <#aaaaaa>Ver e manter o banco de dados da Loja Rápida
+    benefit: <#aaaaaa>Configurações de divisão de benefícios entre o dono da loja e outros jogadores
+    benefitall: <#aaaaaa>Settings of divide benefits between shop owner and other players for all shops you own.
+    browse: <#aaaaaa>Navegar lojas que existem neste servidor.
+    tag: <#aaaaaa>Adicione, remove ou procure tags de uma loja
+    suggestprice: <#aaaaaa>Sugerir um preço recomendado para a loja, baseado em outras lojas
+    history: <#aaaaaa>Ver o histórico de transações de uma loja
+    sign: <#aaaaaa>Mudar o material da placa de uma loja
+  bulk-size-not-set: '<#ff3a24>Uso: /quickshop size \<quantidade>'
+  no-type-given: '<#ff3a24>Uso: /quickshop find \<item>'
+  feature-not-enabled: Esse recurso não está ativado no arquivo de configuração.
+  now-debuging: <#aaaaaa>Modo de desenvolvedor <#d919ff>ativado <#aaaaaa>com sucesso. Recarregando QuickShop...
+  no-amount-given: <#ff3a24>Nenhuma quantidade fornecida. Use <#d919ff>/quickshop refill \<quantidade>
+  no-owner-given: <#ff3a24>Nenhum proprietário informado
+  disabled: '<#ff3a24>Este comando está desativado: <#d919ff>{0}'
+  bulk-size-now: <#aaaaaa>Agora negociando <#d919ff>{0}x {1}
+  toggle-always-counting:
+    counting: <#aaaaaa>Loja agora sempre conta o contêiner, mesmo se for ilimitada
+    not-counting: <#aaaaaa>Loja agora respeita se a loja é ilimitada
+  cleaning: <#aaaaaa>Removendo lojas sem estoque...
+  now-nolonger-debuging: <#aaaaaa>Modo de Desenvolvedor <#d919ff>desabilitado <#aaaaaa>com sucesso. Recarregando QuickShop...
+  toggle-unlimited:
+    limited: <#aaaaaa>Loja agora é limitada
+    unlimited: <#aaaaaa>Loja agora é ilimitada
+  transfer-success-other: <#aaaaaa>Transferido <#d919ff>{0} lojas de {1}<#aaaaaa> para <#d919ff>{2}
+  no-trade-item: <#aaaaaa>Por favor, segure um item de troca para mudar na mão principal
+  wrong-args: <#ff3a24>Argumento inválido. Use <bold>/quickshop help</bold> para ver a lista de comandos.
+  some-shops-removed: <#aaaaaa>Loja(s) {0} <#d919ff>removida(s)
+  new-owner: '<#aaaaaa>Novo proprietário: <#d919ff>{0}'
+  format: <#aaaaaa>/{0} {1} <#d919ff>- {2}
+  transfer-success: <#aaaaaa>Transferido <#d919ff>{0} <#aaaaaa>shop(s) para <#d919ff>{1}
+  now-buying: <#aaaaaa>Agora <#d919ff>COMPRANDO <#d919ff>{0}
+  now-selling: <#aaaaaa>Agora <#d919ff>VENDENDO <#d919ff>{0}
+  cleaned: <#aaaaaa>Removido <#d919ff>{0}<#aaaaaa> lojas.
+  trade-item-now: <#aaaaaa>Agora negociando <#d919ff>{0}x {1}
+  no-world-given: <#ff3a24>Por favor, especifique um nome do mundo
+  format-disabled: <#ff3a24>/{0} {1} <#aaaaaa>- {2}
+  invalid-bulk-amount: <#ff3a24>O valor {0} é maior que o tamanho máximo da pilha ou menor que um
+currency-not-support: <#ff3a24>O plugin de economia não suporta o recurso de multi-economia.
+trading-in-creative-mode-is-disabled: <#ff3a24>Você não pode negociar com a loja no modo criativo.
+the-owner-cant-afford-to-buy-from-you: <#ff3a24>Isto custa {0}, mas o dono da loja só tem {1}
+you-cant-afford-shop-naming: <#ff3a24>Você não pode nomear lojas, custa {0} para ser nomeado.
+inventory-error: |-
+  <#ff3a24>Falha ao processar o InventoryWrapper. Você usa algum addon para alterar o vínculo do inventário da loja?
+  Informações: Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}. Por favor contate a administração.
+integrations-check-failed-create: <#ff3a24>Integração {0} negou a criação da loja
+shop-out-of-space: <#ff3a24>A sua loja em <#d919ff>{0}, {1}, {2}<#ff3a24> está cheia.
+admin-shop: Loja Admin
+no-anythings-in-your-hand: <#ff3a24>Não há nada na sua mão.
+no-permission: <#ff3a24>Você não tem permissão para fazer isso.
+chest-was-removed: <#ff3a24>O baú foi removido.
+you-cant-afford-to-buy: <#ff3a24>Isto custa {0}, mas você só tem {1}
+shops-removed-in-world: <#aaaaaa>Total <#d919ff>{0}<#aaaaaa> lojas foram excluídas no mundo <#d919ff>{1}<#aaaaaa>.
+client-language-unsupported: <#aaaaaa>O plugin não suporta sua linguagem, voltamos a usar a linguagem {0} com você.
+language-version: '63'
+not-managed-shop: <#ff3a24>Você não é o proprietário ou moderador desta loja
+shop-cannot-trade-when-freezing: <#ff3a24>Você não pode negociar com esta loja porque ela está congelada.
+invalid-container: <#ff3a24>Recipiente inválido, você só pode criar a loja no bloco que tem inventário.
+permission:
+  header: <#aaaaaa>Detalhes de permissão da loja
+  header-player: <#aaaaaa>Detalhes de permissão da loja para {0}
+  header-group: <#aaaaaa>Detalhes de permissão da loja para o grupo {0}
+  table: <#aaaaaa><bold>{0}</bold>:</#aaaaaa> <#aaaaaa>{1}
+  item:
+    purchase: <#aaaaaa>Permissão para permitir que os usuários comprem da loja (incluindo comprar e vender)
+    show-information: <#aaaaaa>Permissão para permitir que usuários visualizem as informações da loja (painel de informações)
+    preview-shop: <#aaaaaa>Permissão para permitir que usuários pré-visualizem a loja (preview)
+    search: <#aaaaaa>Permissão para permitir que usuários pesquisem a loja (Remover permissão irá ocultar a loja da pesquisa)
+    delete: <#aaaaaa>Permissão para permitir que usuários excluam a loja
+    receive-alert: <#aaaaaa>Permissão para permitir que os usuários recebam alertas (ex sem estoque ou novas negociações)
+    access-inventory: <#aaaaaa>Permissão para permitir que os usuários acessem o inventário da loja
+    ownership-transfer: <#aaaaaa>Permissão para permitir que os usuários transfiram o proprietário da loja
+    management-permission: <#aaaaaa>Permissão para permitir que usuários gerenciem as permissões e editem grupos de usuários
+    toggle-display: <#aaaaaa>Permissão para permitir que usuários alternem o item de exibição de loja
+    set-shoptype: <#aaaaaa>Permissão para permitir que usuários definam o tipo da loja (compra ou venda)
+    set-price: <#aaaaaa>Permissão para permitir que os usuários definam o preço da loja
+    set-item: <#aaaaaa>Permissão para permitir que usuários definam o item da loja
+    set-stack-amount: <#aaaaaa>Permissão para permitir que usuários definam o valor da pilha na loja
+    set-currency: <#aaaaaa>Permissão para permitir que usuários configurem a moeda de loja
+    set-name: <#aaaaaa>Permissão para permitir que usuários definam o nome da loja
+    set-sign-type: <#aaaaaa>Mudar o material da placa anexada à loja.
+    view-purchase-logs: <#aaaaaa>Permissão para ver logs de compra da loja.
+  group:
+    everyone: <#aaaaaa>Grupo padrão para todos os usuários, exceto para proprietários de lojas.
+    staff: <#aaaaaa>Grupo de sistema para funcionários das lojas.
+    administrator: <#ff3a24>Grupo de sistemas para administradores, os usuários deste grupo terão permissões quase iguais com o proprietário da loja.
+invalid-group: <#ff3a24>Nome de grupo inválido.
+invalid-permission: <#ff3a24>Permissão inválida.
+invalid-operation: <#ff3a24>Operação inválida, somente {0} são permitidos.
+player-no-group: <#aaaaaa>Jogador {0} não está em nenhum grupo nesta loja.
+player-in-group: <#aaaaaa>O jogador {0} está no grupo <#d919ff>{1}</#d919ff> desta loja.
+permission-required: <#ff3a24>Você não tem permissão de {0} nesta loja para fazer isso.
+no-permission-detailed: <#ff3a24>Você não tem permissão para <#d919ff>{0}</#d919ff> para fazer isso.
+paste-notice: "<#aaaaaa>Nota: Se você está criando um Paste para suporte técnico, certifique-se de reproduzir o erro antes de criar o Paste o mais rápido possível; precisamos dos logs retidos brevemente no buffer. Se você criar muito devagar ou sem reproduzir o erro, o Paste será inútil."
+paste-uploading: <#d919ff>Aguarde... Enviando a colagem para o Pastebin......
+paste-created: '<#aaaaaa>Paste criado, clique para abrir no navegador: <#d919ff>{0}</#d919ff><br><#d919ff>Aviso: <#aaaaaa>Nunca envie pastes para pessoas em quem você não confia.'
+paste-created-local: |-
+  <#aaaaaa>Paste criado e salvo no seu disco local em {0}
+  <#ff3a24>Aviso: <#aaaaaa>Nunca envie pastes para pessoas em quem você não confia.
+paste-created-local-failed: <#ff3a24>Não foi possível salvar o paste em seu disco local. Verifique o seu disco.
+paste-451: |-
+  <#aaaaaa><b>DICA: </b> Seu país ou região parece ter bloqueado o serviço CloudFlare workers e o paste do QuickShop pode não ser carregado corretamente.<newline><#aaaaaa>Se a operação subsequente falhar, tente adicionar o parâmetro --file para gerar um paste local: <#aaaaaa>/qs paste --file</#aaaaaa>
+paste-upload-failed: <#ff3a24>Falha ao carregar o paste para {0}, tentando outro provedor...
+paste-upload-failed-local: <#ff3a24>Falha ao enviar, tentando gerar o paste local...
+command-incorrect: '<#ff3a24>Uso incorreto do comando. Digite /qs help para verificar a ajuda. Uso correto: {0}.'
+successfully-set-player-group: <#55ff55>O grupo do jogador {0} foi definido com sucesso para <#d919ff>{1}</#d919ff>.
+successfully-unset-player-group: <#55ff55>O grupo do jogador foi removido com sucesso nesta loja.
+successfully-set-player-permission: <#55ff55>Permissão {0} do jogador <#d919ff>{1}</#d919ff> definida com sucesso na loja <#d919ff>{2}</#d919ff>.
+lookup-item-created: <#55ff55>Um item chamado <#d919ff>{0}</#d919ff> foi criado na tabela de pesquisa. Você pode consultar este item nas configurações agora.
+lookup-item-exists: <#ff3a24>Um item chamado <#d919ff>{0}</#d919ff> já existe na tabela de pesquisas, exclua-o ou escolha outro nome.
+lookup-item-not-found: <#ff3a24>Um item chamado <#d919ff>{0}</#d919ff> não existe.
+lookup-item-name-illegal: <#ff3a24>Nome do item ilegal. Apenas caracteres alfanuméricos e sublinhados são permitidos.
+lookup-item-name-regex: '<#ff3a24>O nome deve corresponder a esta regex: <#d919ff>{0}</#d919ff>.'
+lookup-item-test-not-found: '<#aaaaaa>Teste: <#aaaaaa>O item na mão não está registrado na tabela de pesquisa.'
+lookup-item-test-found: '<#aaaaaa>Teste: <#d919ff>O item na mão foi registrado com o nome <#d919ff>{0}</#d919ff> na tabela de pesquisa.'
+lookup-item-removed: <#55ff55>O item especificado <#d919ff>{0}</#d919ff> foi removido com sucesso da tabela de pesquisa.
+internal-error: <#ff3a24>Ocorreu um erro interno, entre em contato com o administrador do servidor.
+argument-cannot-be: <#ff3a24>O argumento <#d919ff>{0}</#d919ff> não pode ser <#d919ff>{1}</#d919ff>.
+argument-must-between: <#ff3a24>O valor do argumento <#d919ff>{0}</#d919ff> deve ser entre <#d919ff>{1}</#d919ff> e <#d919ff>{2}</#d919ff>
+invalid-percentage: <#ff3a24>Porcentagem inválida, você deve adicionar ''%'' após o número da porcentagem.
+display-fallback: |-
+  <#ff3a24>Devido a uma falha interna, uma mensagem de indisponibilidade está sendo mostrada.
+  O valor desse item não pode ser localizado ou processado corretamente.
+  Por favor contate o administrador do servidor.
+not-a-valid-time: |-
+  <#ff3a24>A string <#d919ff>{0}</#d919ff> não é um carimbo de data/hora válido, insira um <#d919ff>Horário Zulu (ISO 8601)</#d919ff> ou <#d919ff>Horário Unix Epoch em segundos</#d919ff>.
+  <#aaaaaa>Exemplo de carimbo válido: (para Sáb, 17 Dez 2022 10:31:37 GMT)</#aaaaaa>
+  <#d919ff>-<#d919ff> <#d919ff>2022-12-17T10:31:37Z</#d919ff> <#aaaaaa>(Horário Zulu)</#aaaaaa>
+  <#d919ff>-<#d919ff> <#d919ff>1671273097</#d919ff> <#aaaaaa>(Unix Epoch em segundos)</#aaaaaa>
+invalid-past-time: <#ff3a24>Você não pode especificar um horário no passado.
+debug:
+  arguments-invalid: <#ff3a24>Argumentos fornecidos <#d919ff>{0}</#d919ff> inválidos.
+  sign-located: '<#aaaaaa>Placa válida: <#d919ff>{0}</#d919ff>.'
+  operation-missing: <#ff3a24>Você deve especificar uma operação.
+  operation-invalid: <#ff3a24>Você deve especificar uma operação válida.
+  invalid-base64-encoded-sql: <#ff3a24>O SQL fornecido deve estar codificado em base64.
+  warning-sql: |-
+    <#ff3a24><bold>Aviso:</bold></#ff3a24><#d919ff>Você está executando uma declaração SQL. Isso pode corromper seu banco de dados ou destruir quaisquer dados, mesmo que pertençam a outros plugins.
+    <#ff3a24>Não confirme se você não confia em quem lhe enviou esse comando.
+  warning-sql-confirm: <#aaaaaa>Para confirmar esta ação perigosa, digite <#d919ff>/quickshop debug database sql confirm {0}</#d919ff> nos próximos 60 segundos.
+  warning-sql-confirm-hover: <#aaaaaa>Clique para confirmar esta operação perigosa.
+  sql-confirm-not-found: <#aaaaaa>Não encontrei a operação que você informou, ela pode ser inválida ou ter expirado.
+  sql-executing: '<#aaaaaa>Executando declaração SQL: <#d919ff>{0}'
+  sql-completed: <#aaaaaa>Concluído, {0} linhas afetadas.
+  sql-exception: <#ff3a24>Ocorreu um erro ao executar a consulta SQL, verifique o Console para detalhes!
+  sql-disabled: '<#ff3a24>Por razões de segurança, consultas SQL estão desativadas neste servidor. Se você realmente precisa disso, adicione a flag de inicialização: <#d919ff>{0}</#d919ff> com valor `true` para ativar.'
+  force-shop-reload: <#aaaaaa>Forçando recarregamento de todas as lojas carregadas...
+  force-shop-reload-complete: <#55ff55>Forçado um total de <#d919ff>{0}</#d919ff> lojas a serem recarregadas.
+  force-shop-loader-reload: <#aaaaaa>Forçando recarregamento do Carregador de Lojas...
+  force-shop-loader-reload-unloading-shops: <#aaaaaa>Descarregando um total de <#d919ff>{0}</#d919ff> lojas carregadas...
+  force-shop-loader-reload-unloading-shops-from-memory: <#aaaaaa>Removendo <#d919ff>{0}</#d919ff> lojas da memória...
+  force-shop-loader-reload-reloading-shop-loader: <#aaaaaa>Re-chamando o carregador de lojas para recarregar todas as lojas do banco de dados...
+  force-shop-loader-reload-complete: <#55ff55>O carregador de lojas acabou de recarregar todas as lojas!
+  toggle-shop-loaded-status: <#d919ff>Alternar status de carregamento desta loja para <#d919ff>{0}
+  shop-internal-data: '<#aaaaaa>Dados internos desta loja: </#aaaaaa>{0}'
+  handler-list-not-valid-bukkit-event-class: <#ff3a24>A classe fornecida <#d919ff>{0}</#d919ff> não é uma classe de evento válida do Bukkit.
+  update-player-shops-signs-no-username-given: <#ff3a24>Você precisa fornecer um nome de usuário válido.
+  update-player-shops-signs-create-async-task: <#aaaaaa>Criando tarefas assíncronas para forçar atualização das placas...
+  update-player-shops-player-selected: '<#aaaaaa>Jogador selecionado: <#aaaaaa>{0}'
+  update-player-shops-player-shops: <#aaaaaa>Total de <#aaaaaa>{0}</#aaaaaa> lojas esperando por atualizações.
+  update-player-shops-per-tick-threshold: '<#aaaaaa>Máximo de lojas atualizadas por tick: <#aaaaaa>{0}'
+  update-player-shops-complete: <#55ff55>Tarefas completadas. Usado <#d919ff>{0}ms</#d919ff> para atualizar.
+  update-player-shops-task-started: <#aaaaaa>As tarefas foram iniciadas, por favor espere até serem completadas.
+  item-info-store-as-string: "<#aaaaaa>A loja que você está olhando: <#d919ff>{0}</#d919ff> Hash: <#d919ff>{1}</#d919ff>"
+  item-info-hand-as-string: "<#aaaaaa>O item em sua mão: <#d919ff>{0}</#d919ff> Hash: <#d919ff>{1}</#d919ff>"
+  item-matching-result: "<#aaaaaa>MãoParaLoja: <#d919ff>{0}</#d919ff>, LojaParaMão: <#d919ff>{1}</#d919ff>"
+  hikari-cp-size-tweak: "<#aaaaaa>HikariCP MaximumPoolSize e MinimumIdle foram definidos para <#d919ff>{0}</#d919ff>"
+  hikari-cp-testing: "<#aaaaaa>Aguarde, testando conexão HikariCP..."
+  hikari-cp-working: "<#aaaaaa>Passou! HikariCP funcionando bem!"
+  hikari-cp-not-working: "<#ff3a24>Falhou! A conexão retornada pelo HikariCP está morta! (Não passou no teste em 1 segundo)"
+  hikari-cp-timeout: "<#ff3a24>HikariCP excedeu o tempo limite ao obter uma conexão válida, por favor limpe todas as queries ativas para liberar recursos."
+  queries-stopped: "<#aaaaaa>Paradas <#d919ff>{0}</#d919ff> queries ativas."
+  queries-dumping: "<#aaaaaa>Despejando (dumping) queries ativas..."
+  restart-database-manager: "<#aaaaaa>Reiniciando SQLManager..."
+  restart-database-manager-clear-executors: "<#aaaaaa>Limpando executores..."
+  restart-database-manager-unfinished-task: "<#aaaaaa>Tarefa não finalizada: <#d919ff>{0}</#d919ff>"
+  restart-database-manager-unfinished-task-history-query: "<#aaaaaa>Tarefa não finalizada (Query de Histórico): <#d919ff>{0}</#d919ff>"
+  restart-database-manager-reconnect: "<#aaaaaa>Reiniciando SQLManager via sequência inicial (via executor assíncrono)"
+  restart-database-manager-done: "<#aaaaaa>Feito!"
+  property-incorrect: "<#aaaaaa>Você deve inserir um (e apenas um) conjunto chave=valor. Ex: aaa=bbb"
+  property-security-block: "<#ff3a24>Requisição rejeitada. Por razões de segurança, você só pode alterar propriedades que comecem com <#d919ff>com.ghostchu.quickshop</#d919ff> ou <#d919ff>quickshop</#d919ff>."
+  property-removed: "<#aaaaaa>Propriedade removida: <#d919ff>{0}</#d919ff>"
+  property-changed: "<#aaaaaa>Propriedade <#d919ff>{0}</#d919ff> alterada de <#d919ff>{1}</#d919ff> para <#d919ff>{2}</#d919ff>"
+  marked-as-dirty: "<#aaaaaa>Todas as lojas marcadas como 'dirty' (sujas), elas serão salvas à força na próxima tarefa de salvamento automático. (Reinicie o servidor para forçar imediatamente)"
+  display-removed: "<#aaaaaa>Removidos com sucesso <#d919ff>{0}</#d919ff> itens/entidades de exibição do QuickShop dos mundos."
+database:
+  scanning: <#aaaaaa>Verificando os dados isolados nos bancos de dados QuickShop. O carregamento do banco de dados pode aumentar durante a verificação, isso pode demorar um pouco...
+  scanning-async: <#aaaaaa>Verificando dados isolados em thread assíncrona. O uso do banco de dados pode aumentar. Tente novamente mais tarde se demorar.
+  already-scanning: <#ff3a24>Uma tarefa de scan já foi iniciada, por favor espere terminar.
+  trim-warning: <#ff3a24><bold>Aviso:</bold> <#d919ff>Faça backup do seu banco de dados antes de continuar o 'Trim' para evitar perda de dados. Quando estiver pronto, execute <#d919ff>/quickshop database trim confirm</#d919ff> para continuar.
+  status: '<#aaaaaa>Estado: {0}'
+  status-good: <#aaaaaa>Bom
+  status-bad: <#aaaaaa>Manutenção necessária
+  isolated: '<#aaaaaa>Dados isolados:'
+  isolated-data-ids: '<#d919ff>└<#d919ff> Registros de Dados: <#d919ff>{0}'
+  isolated-shop-ids: '<#d919ff>└<#d919ff> Índices de Loja: <#d919ff>{0}'
+  isolated-logs: '<#d919ff>└<#d919ff> Logs: <#d919ff>{0}'
+  isolated-external-caches: '<#d919ff>└<#d919ff> Caches Externos: <#d919ff>{0}'
+  last-purge-time: <#aaaaaa>Última limpeza em {0}
+  report-time: <#aaaaaa>Última verificação em {0}
+  auto-scan-alert: <#aaaaaa>O banco de dados da Loja Rápida requer manutenção. Encontrado <#aaaaaa>{0}</#aaaaaa> dados isolados aguardando limpeza.
+  auto-trim: <#aaaaaa>A limpeza automática foi ativada neste servidor, não é necessário limpar manualmente.
+  trim-complete: <#55ff55>Banco de dados aparado (trimmed) com sucesso, <#d919ff>{0}</#d919ff> dados isolados removidos.
+  auto-trim-started: <#aaaaaa>Auto trim iniciado, aguarde...
+  trim-start: <#aaaaaa>Database trim iniciado, aguarde...
+  trim-exception: <#ff3a24>Falha no database trim. Uma exceção ocorreu, verifique o console.
+  generated-at: '<#aaaaaa>Gerado em: <#aaaaaa>{0}'
+  purge-date: <#ff3a24>Você deve informar uma data.
+  purge-warning: <#aaaaaa>Esta operação vai limpar (purge) o histórico do banco de dados, incluindo criações/mudanças/deletes de loja, compras, transações e logs. Deletar esses dados libera espaço, mas todo o histórico métrico será perdido. Para continuar, execute `/quickshop database purgelogs \<dias-atras> confirm`
+  purge-task-created: <#aaaaaa>Tarefa criada! O banco de dados irá deletar silenciosamente o histórico em segundo plano.
+  purge-done-with-line: <#aaaaaa>Tarefa de limpeza completa, um total de <#d919ff>{0}</#d919ff> linhas foram deletadas.
+  purge-done-with-error: <#ff3a24>Tarefa de limpeza falhou, verifique o console para mais detalhes.
+  purge-players-cache: <#aaaaaa>Aguarde, deletando cache dos jogadores...
+  purge-players-completed: |-
+    <#aaaaaa>Sucesso ao limpar caches de {0} jogadores da memória e banco de dados.
+    <#d919ff>Nota: A performance do servidor pode ser impactada por esta operação.
+  purge-players-error: <#ff3a24>Falha ao deletar o cache de todos os jogadores, verifique o console.
+  suggestion:
+    trim: <#aaaaaa>Este banco de dados requer uma limpeza de dados isolados. Execute <#d919ff>/quickshop database trim</#d919ff> para limpar.
+always-counting-removal-early-warning: <#ff3a24>A função "Always Counting" está agendada para remoção e vai parar de funcionar no futuro. Não a use mais.
+exporting-database: <#aaaaaa>Exportando banco de dados, aguarde...
+exporting-failed: <#ff3a24>Falha ao exportar banco de dados, verifique o console.
+exported-database: <#aaaaaa>Banco de dados exportado para <#d919ff>{0}</#d919ff>.
+importing-not-found: <#ff3a24>O arquivo <#d919ff>{0}</#d919ff> não foi encontrado, verifique o caminho.
+importing-early-warning: |-
+  <#ff3a24><bold>Aviso:</bold> <#d919ff>O backup será importado no banco atual. Qualquer dado existente será APAGADO e perdido para sempre a menos que você tenha backup.
+  <#ff3a24>Tem certeza que quer continuar?</#ff3a24> Digite <#d919ff>/quickshop recovery confirm</#d919ff> para continuar.
+importing-database: <#aaaaaa>Importando banco de dados do backup, aguarde...
+importing-failed: <#ff3a24>Falha ao importar banco de dados, verifique o console.
+imported-database: <#aaaaaa>Banco de dados importado de <#d919ff>{0}</#d919ff>.
+transfer-sent: <#55ff55>Pedido de transferência de lojas enviado para <#d919ff>{0}</#d919ff>.
+transfer-request: <#aaaaaa>O jogador <#d919ff>{0}</#d919ff> pediu para transferir as lojas dele para você. Deseja aceitar?
+transfer-single-request: <#aaaaaa>O jogador <#d919ff>{0}</#d919ff> gostaria de transferir uma loja para você. Deseja aceitar?
+transfer-ask: |-
+  <#aaaaaa>Digite <#d919ff>/quickshop transfer accept</#d919ff> para aceitar ou <#d919ff>/quickshop transfer deny</#d919ff> para negar.
+  O pedido expira em <#ff3a24>{0}</#ff3a24> segundos.
+transferall-ask: |-
+  <#aaaaaa>Digite <#d919ff>/quickshop transferall accept</#d919ff> para aceitar ou <#d919ff>/quickshop transferall deny</#d919ff> para negar.
+  O pedido expira em <#ff3a24>{0}</#ff3a24> segundos.
+transfer-single-ask: |-
+  <#aaaaaa>Digite <#d919ff>/quickshop transferownership accept</#d919ff> para aceitar ou <#d919ff>/quickshop transferownership deny</#d919ff> para negar.
+  O pedido expira em <#ff3a24>{0}</#ff3a24> segundos.
+transfer-accepted-fromside: <#55ff55>O jogador <#d919ff>{0}</#d919ff> aceitou seu pedido de transferência.
+transfer-accepted-toside: <#55ff55>Você aceitou o pedido de transferência de <#d919ff>{0}</#d919ff>.
+transfer-rejected-fromside: <#ff3a24>O jogador <#d919ff>{0}</#d919ff> rejeitou seu pedido de transferência.
+transfer-rejected-toside: <#ff3a24>Você rejeitou o pedido de transferência de <#d919ff>{0}</#d919ff>.
+transfer-no-pending-operation: <#ff3a24>Você não tem pedidos de transferência pendentes.
+transfer-no-self: <#ff3a24>Você não pode transferir suas lojas para você mesmo.
+transfer-no-buy: <#ff3a24>You can't transfer shops that are buy shops.
+transfer-failed-some: <#ff3a24>Failed to transfer some of the shops as they're not eligible.
+benefit-overflow: <#ff3a24>A soma de todos os benefícios não pode ser maior ou igual a 100%.
+benefit-exists: <#ff3a24>O jogador indicado já está com os benefícios da lista dessa loja.
+benefit-removed: <#ff3a24>O jogador indicado foi removido da lista de benefícios dessa loja.
+benefit-added: <#55ff55>Jogador <#d919ff>{0}</#d919ff> foi adicionado a sua lista de benefícios da loja!
+benefit-updated: <#55ff55>Os benefícios do jogador <#d919ff>{0}</#d919ff> foram atualizados!
+benefit-query: <#aaaaaa>Essa loja tem <#d919ff>{0}</#d919ff> jogadores na lista de benefícios!
+benefit-query-list: <#aaaaaa> - </#aaaaaa><#d919ff>Jogador <#aaaaaa>{0}</#aaaaaa>, Benefício <#aaaaaa>{1}%
+batch-operations-based-on-tags-no-failure: <#aaaaaa>Sucesso ao processar o lote de <#d919ff>{0}</#d919ff> lojas.
+batch-operations-based-on-tags-have-failure: <#aaaaaa>Total de {0} lojas no processamento em lote completadas, mas <#d919ff>{1}</#d919ff> requisições falharam.
+batch-operations-based-on-tags-have-failure-with-reason: '<#aaaaaa>Total de {0} lojas no processamento em lote completadas, mas <#d919ff>{1}</#d919ff> requisições falharam. Motivo: <#aaaaaa>{2}'
+batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <#aaaaaa>Mensagens de erro detalhadas aparecerão acima.
+addon:
+  towny:
+    commands:
+      town: <#aaaaaa>Define ou remove uma loja como Loja da Cidade
+      nation: <#aaaaaa>Define ou remove uma loja como Loja da Nação
+    make-shop-owned-by-town: <#aaaaaa>Você definiu esta loja como propriedade da cidade <#d919ff>{0}</#d919ff>.
+    make-shop-no-longer-owned-by-town: <#aaaaaa>Você removeu a propriedade da cidade. A loja foi transferida de volta para o criador original.
+    make-shop-owned-by-nation: <#aaaaaa>Você definiu esta loja como propriedade da nação <#d919ff>{0}</#d919ff>.
+    make-shop-no-longer-owned-by-nation: <#aaaaaa>Você removeu a propriedade da nação. A loja foi transferida de volta para o criador original.
+    shop-owning-changing-notice: <#aaaaaa>Esta loja agora pertence a uma cidade/nação. O dono original foi adicionado automaticamente à lista de administradores. Modifique ou adicione staffs usando /quickshop permission.
+    target-shop-already-is-town-shop: <#ff3a24>A loja alvo já pertence a uma cidade.
+    target-shop-already-is-nation-shop: <#ff3a24>A loja alvo já pertence a uma nação.
+    target-shop-not-in-town-region: <#ff3a24>A loja alvo não está dentro de uma cidade.
+    target-shop-not-in-nation-region: <#ff3a24>A loja alvo não está dentro de uma nação.
+    item-not-allowed: <#ff3a24>Estes itens não são permitidos em lojas de cidade/nação! Escolha outro.
+    operation-disabled-due-shop-status: <#ff3a24>Operação desativada porque esta loja já pertence a uma cidade/nação.
+    plot-type-disallowed: <#ff3a24>Você não pode criar uma loja de cidade/nação neste tipo de plot.
+    flags:
+      own: <#ff3a24>Você apenas pode criar lojas na sua própria cidade/plot.
+      modify: <#ff3a24>Você não tem permissão para construir neste plot de cidade.
+      shop-type: <#ff3a24>Você precisa criar uma loja num plot do tipo Loja.
+  residence:
+    creation-flag-denied: <#ff3a24>Você não tem permissão para criar uma loja nesta residência.
+    trade-flag-denied: <#ff3a24>Você não tem permissão para comprar nesta residência.
+    you-cannot-create-shop-in-wildness: <#ff3a24>Você não pode criar uma loja na natureza (fora de proteções).
+  griefprevention:
+    creation-denied: <#ff3a24>Você não tem permissão para criar lojas neste terreno.
+    trade-denied: <#ff3a24>Você não tem permissão para realizar compras neste terreno.
+  lands:
+    world-not-enabled: <#ff3a24>Você não tem permissão para criar ou comprar neste mundo.
+    creation-denied: <#ff3a24>Você não tem permissão para criar lojas neste terreno (Land).
+  quests:
+    create-quest-required: <#ff3a24>Você deve completar a missão <#d919ff>{0}</#d919ff> para criar uma loja.
+    sell-quest-required: <#ff3a24>Você deve completar a missão <#d919ff>{0}</#d919ff> para vender itens para uma loja.
+    buy-quest-required: <#ff3a24>Você deve completar a missão <#d919ff>{0}</#d919ff> para comprar itens de uma loja.
+  dominion:
+    creation-denied: <#ff3a24>Você não tem permissão para criar lojas nesta área de Dominion.
+    trade-denied: <#ff3a24>A loja deve estar dentro de um Dominion para negociar.
+  plotsquared:
+    no-plot-whitelist-creation: <#ff3a24>Você não pode criar lojas fora de um plot.
+    no-plot-whitelist-trade: <#ff3a24>Você não pode comprar de lojas fora de um plot.
+    creation-denied: <#ff3a24>Você não tem permissão para criar lojas neste plot.
+    trade-denied: <#ff3a24>Você não tem permissão para comprar de lojas neste plot.
+    flag:
+      create: Criar lojas do QuickShop-Hikari
+      trade: Comprar de lojas QuickShop-Hikari
+  superiorskyblock:
+    owner-create-only: <#ff3a24>Apenas o dono da ilha pode criar lojas aqui.
+    owner-member-create-only: <#ff3a24>Apenas o dono da ilha ou membros podem criar lojas aqui.
+  fabledskyblock:
+    owner-create-only: <#ff3a24>Apenas o dono da ilha pode criar lojas aqui.
+    owner-member-create-only: <#ff3a24>Apenas o dono da ilha ou membros podem criar lojas aqui.
+  worldguard:
+    creation-flag-test-failed: <#ff3a24>Você não tem permissão para criar lojas nesta região do WorldGuard.
+    trade-flag-test-failed: <#ff3a24>Você não tem permissão para realizar trocas nesta área do WorldGuard.
+    reached-per-region-amount-limit: "<#ff3a24>Você atingiu o limite máximo de lojas nesta região."
+  discord:
+    __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
+    __to_users: Assim como o sistema de texto do QuickShop, o addon do Discord também detecta automaticamente a linguagem do usuário e usa a linguagem dele para enviar mensagens no Discord, seguindo a configuração do QuickShop-Hikari.
+    __to_message_designer: 'Crie e melhore suas mensagens do Discord com GUI: https://glitchii.github.io/embedbuilder/, copie o JSON e cole na tradução!'
+    discord-enabled: <#d919ff>Sucesso ao <#aaaaaa>ativar</#aaaaaa> suas mensagens do QuickShop Discord, agora você pode receber as notificações da loja no Discord.
+    discord-disabled: <#d919ff>Sucesso ao <#d919ff>desativar</#d919ff> suas mensagens do QuickShop Discord, agora você não receberá mais notificações.
+    discord-not-integrated: <#ff3a24>Você não vinculou seu Discord ainda! Por favor, vincule sua conta do Discord primeiro!
+    feature-enabled-for-user: <#d919ff>Você <#aaaaaa>ativou a notificação:</#aaaaaa> <#d919ff>{0}</#d919ff>.
+    feature-disabled-for-user: <#d919ff>Você <#d919ff>desativou a notificação:</#d919ff> <#d919ff>{0}</#d919ff>.
+    link-help: <#aaaaaa>O servidor está usando <#aaaaaa>{0}</#aaaaaa> para o driver do Discord, por favor use <#d919ff>{0}</#d919ff> para vincular sua conta.
+    save-notifaction-exception: <#ff3a24>Um erro aconteceu ao salvar suas configurações de notificação do Discord, contate um administrador.
+    feature-status-changed: <#aaaaaa>Status da notificação <#d919ff>{0}</#d919ff> definido para <#d919ff>{1}
+    commands:
+      discord:
+        description: <#aaaaaa>Gerencia suas configurações do QuickShop Discord
+    discord-messages:
+      sold-to-your-shop: |
+        {
+         "embed":
+           {
+             "title": ":inbox_tray: Somebody sold items to your shop",
+             "description": "The player %%purchase.name%% sold x%%purchase.amount%% %%shop.item.name%% to your shop.",
+             "color": 52084,
+             "author": {
+               "name": "QuickShop-Hikari",
+               "icon_url": ""
+             },
+             "thumbnail": {
+               "url": ""
+             },
+             "image": {
+               "url": ""
+             },
+             "footer": {
+               "text": "QuickShop-Hikari Discord Notification",
+               "icon_url": ""
+             },
+             "fields": [
+               {
+                 "name": "Shop",
+                 "value": "%%shop.display-name%%",
+                 "inline": false
+               },
+               {
+                 "name": "Purchaser",
+                 "value": "%%purchase.name%%",
+                 "inline": true
+               },
+               {
+                 "name": "Item",
+                 "value": "%%shop.item.name%%",
+                 "inline": true
+               },
+               {
+                 "name": "Amount",
+                 "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
+                 "inline": true
+               },
+               {
+                 "name": "Your paid",
+                 "value": "%%purchase.balance-formatted%%",
+                 "inline": true
+               },
+               {
+                 "name": "Taxes",
+                 "value": "%%purchase.taxes-formatted%%",
+                 "inline": true
+               }
+             ]
+           }
+        }
+      bought-from-your-shop: |
+        {
+           "embed":
+             {
+               "title": ":outbox_tray: Alguém comprou itens da sua loja",
+               "description": "O jogador %%purchase.name%% comprou x%%purchase.amount%% %%shop.item.name%% da sua loja.",
+               "color": 52084,
+               "author": {
+                   "name": "QuickShop-Hikari",
+                   "icon_url": ""
+               },
+               "thumbnail": {
+                   "url": ""
+               },
+               "image": {
+                   "url": ""
+               },
+               "footer": {
+                   "text": "Notificação QuickShop-Hikari",
+                   "icon_url": ""
+               },
+               "fields": [
+                   {
+                       "name": "Loja",
+                       "value": "%%shop.display-name%%",
+                       "inline": false
+                   },
+                   {
+                       "name": "Cliente",
+                       "value": "%%purchase.name%%",
+                       "inline": true
+                   },
+                   {
+                       "name": "Item",
+                       "value": "%%shop.item.name%%",
+                       "inline": true
+                   },
+                   {
+                       "name": "Quantia",
+                       "value": "%%purchase.amount%%(x%%shop.stacking-amount%%)",
+                       "inline": true
+                   },
+                   {
+                       "name": "Você recebeu",
+                       "value": "%%purchase.balance-formatted%%",
+                       "inline": true
+                   },
+                   {
+                       "name": "Taxas",
+                       "value": "%%purchase.taxes-formatted%%",
+                       "inline": true
+                   }
+               ]
+           }
+         }
+      mod-shop-purchase: |
+        {
+        "embed":
+          {
+              "title": ":dollar: Alguém comprou na sua loja (Admin)",
+              "description": "O jogador %%purchase.name%% comprou x%%purchase.amount%% %%shop.item.name%% da sua loja.",
+              "color": 6061450,
+              "author": {
+                  "name": "QuickShop-Hikari",
+                  "icon_url": ""
+              },
+              "thumbnail": {
+                  "url": ""
+              },
+              "image": {
+                  "url": ""
+              },
+              "footer": {
+                  "text": "Notificação QuickShop-Hikari",
+                  "icon_url": ""
+              },
+              "fields": [
+                  {
+                      "name": "Loja",
+                      "value": "%%shop.display-name%%",
+                      "inline": false
+                  },
+                  {
+                      "name": "Cliente",
+                      "value": "%%purchase.name%%",
+                      "inline": true
+                  },
+                  {
+                      "name": "Item",
+                      "value": "%%shop.item.name%%",
+                      "inline": true
+                  },
+                  {
+                      "name": "Quantia",
+                      "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
+                      "inline": true
+                  },
+                  {
+                      "name": "Saldo",
+                      "value": "%%purchase.balance-formatted%%",
+                      "inline": true
+                  },
+                  {
+                      "name": "Taxas",
+                      "value": "%%purchase.taxes-formatted%%",
+                      "inline": true
+                  }
+              ]
+          }
+        }
+      out-of-space: |
+        {
+        "embed":
+          {
+              "title": ":mailbox_with_mail: Sua loja ficou sem espaço",
+              "description": "O inventário da sua loja está cheio!\\nVocê precisa esvaziar o baú da loja para continuar aceitando novos itens (se for loja de Compra).",
+              "color": 16065893,
+              "author": {
+                  "name": "QuickShop-Hikari",
+                  "icon_url": ""
+              },
+              "thumbnail": {
+                  "url": ""
+              },
+              "image": {
+                  "url": ""
+              },
+              "footer": {
+                  "text": "Notificação QuickShop-Hikari",
+                  "icon_url": ""
+              },
+              "fields": [
+                  {
+                      "name": "Loja",
+                      "value": "%%shop.display-name%%",
+                      "inline": false
+                  }
+              ]
+          }
+        }
+      out-of-stock: |
+        {
+            "embed":
+                {
+                    "title": ":mailbox_with_no_mail: Sua loja ficou sem estoque",
+                    "description": "O inventário da sua loja está vazio!\\nVocê precisa reabastecer o baú para continuar vendendo itens!",
+                    "color": 16065893,
+                    "author": {
+                        "name": "QuickShop-Hikari",
+                        "icon_url": ""
+                    },
+                    "thumbnail": {
+                        "url": ""
+                    },
+                    "image": {
+                        "url": ""
+                    },
+                    "footer": {
+                        "text": "Notificação QuickShop-Hikari",
+                        "icon_url": ""
+                    },
+                    "fields": [
+                        {
+                            "name": "Loja",
+                            "value": "%%shop.display-name%%",
+                            "inline": false
+                        }
+                    ]
+                }
+        }
+      mod-shop-created: |
+        {
+          "embed": {
+            "title": ":classical_building: Uma nova loja foi criada",
+            "description": "Um jogador acabou de criar uma nova loja!",
+            "color": 6061450,
+            "author": {
+              "name": "QuickShop-Hikari",
+              "icon_url": ""
+            },
+            "thumbnail": {
+              "url": ""
+            },
+            "image": {
+              "url": ""
+            },
+            "footer": {
+              "text": "Notificação QuickShop-Hikari",
+              "icon_url": ""
+            },
+            "fields": [
+              {
+                "name": "Loja",
+                "value": "%%shop.display-name%%",
+                "inline": false
+              },
+              {
+                "name": "Proprietário",
+                "value": "%%shop.owner.name%%",
+                "inline": true
+              },
+              {
+                "name": "Item",
+                "value": "%%shop.item.name%%",
+                "inline": true
+              },
+              {
+                "name": "Quantia",
+                "value": "%%shop.stacking-amount%%",
+                "inline": true
+              },
+              {
+                "name": "Tipo",
+                "value": "%%shop.type%%",
+                "inline": true
+              }
+            ]
+          }
+        }
+      mod-remove-shop: |
+        {
+            "embed": {
+                "title": ":recycle: Uma loja foi removida",
+                "description": "Uma loja foi removida do servidor",
+                "color": 6061450,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": false
+                    },
+                    {
+                        "name": "Motivo",
+                        "value": "%%delete.reason%%",
+                        "inline": false
+                    }
+                ]
+            }
+        }
+      shop-transfer-to-you: |
+        {
+            "embed": {
+                "title": ":placard: Uma loja foi transferida para você",
+                "description": "Uma loja foi transferida para sua posse.",
+                "color": 16172079,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": false
+                    },
+                    {
+                        "name": "De",
+                        "value": "%%transfer.from%%",
+                        "inline": false
+                    }
+                ]
+            }
+        }
+      mod-shop-transfer: |
+        {
+            "embed": {
+                "title": ":placard: Uma loja foi transferida",
+                "description": "Uma loja foi transferida de dono.",
+                "color": 6061450,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": false
+                    },
+                    {
+                        "name": "De",
+                        "value": "%%transfer.from%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "Para",
+                        "value": "%%transfer.to%%",
+                        "inline": true
+                    }
+                ]
+            }
+        }
+      shop-price-changed: |
+        {
+            "embed": {
+                "title": ":money_with_wings: Preço alterado na sua loja",
+                "description": "Você ou um staff da loja alterou o preço.",
+                "color": 16172079,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": false
+                    },
+                    {
+                        "name": "De",
+                        "value": "%%change-price.from%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "Para",
+                        "value": "%%change-price.to%%",
+                        "inline": true
+                    }
+                ]
+            }
+        }
+      mod-shop-price-changed: |
+        {
+            "embed": {
+                "title": ":money_with_wings: Um preço de loja foi alterado",
+                "description": "Uma loja teve seu preço modificado.",
+                "color": 6061450,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "Proprietário",
+                        "value": "%%shop.owner.name%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "",
+                        "value": "",
+                        "inline": true
+                    },
+                    {
+                        "name": "De",
+                        "value": "%%change-price.from%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "Para",
+                        "value": "%%change-price.to%%",
+                        "inline": true
+                    }
+                ]
+            }
+        }
+      shop-permission-changed: |
+        {
+            "embed": {
+                "title": ":closed_lock_with_key: Permissões da sua loja alteradas",
+                "description": "Uma configuração de permissão da sua loja foi alterada.",
+                "color": 15879747,
+                "author": {
+                    "name": "QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "thumbnail": {
+                    "url": ""
+                },
+                "image": {
+                    "url": ""
+                },
+                "footer": {
+                    "text": "Notificação QuickShop-Hikari",
+                    "icon_url": ""
+                },
+                "fields": [
+                    {
+                        "name": "Loja",
+                        "value": "%%shop.display-name%%",
+                        "inline": false
+                    },
+                    {
+                        "name": "Jogador",
+                        "value": "%%change-permission.player%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "Grupo definido",
+                        "value": "%%change-permission.to-group%%",
+                        "inline": true
+                    },
+                    {
+                        "name": "",
+                        "value": "",
+                        "inline": true
+                    },
+                    {
+                        "name": "Permissões concedidas (Herdadas)",
+                        "value": "```\\n%%change-permission.perms-list%%\\n```",
+                        "inline": false
+                    }
+                ]
+            }
+        }
+    field:
+      player: Jogador
+      item: Item
+      amount: Quantia
+      balance: Saldo
+      balance-after-tax: Saldo (após taxas)
+      account: Seu saldo
+      taxes: Taxas
+      cost: Custo
+  discount:
+    commands:
+      discount:
+        description: <#aaaaaa>Aplica um código de desconto ou gerencia seus códigos de desconto.
+    tab-complete:
+      discount:
+        general:
+          code: \<code>
+        create:
+          rate: |
+            Dica de Comando:
+            Argumento: \<taxa>
+            Descrição: A porcentagem real ou dinheiro que você ganhará
+            Input `30%` = preço * 0.3 (30% de desconto)
+            Input `50` = preço - 50 (50 de desconto fixo)
+          max-usage: |
+            Dica de comando:
+            Argumento: [max-usage]
+            Descrição: A quantia de vezes que esse código pode ser usado
+            `-1` para ilimitado.
+          threshold: |
+            Dica de comando:
+            Argumento: [limite]
+            Descrição: O preço mínimo que a compra precisa ter para esse código funcionar
+            `-1` para sem mínimo
+          expired: |
+            Dica de comando
+            Argumento: [expiração]
+            Descrição: O tempo de expiração do código.
+            `-1` para duração ilimitada.
+            Aceita tanto tempo Zulu e UNIX timestamp em segundos.
+            Exemplo Zulu: 2022-12-17T10:31:37Z
+            Exemplo UNIX: 1671273097
+    discount-code-already-exists: <#ff3a24>Desculpe, mas o nome do seu código de desconto já está em uso.
+    invalid-discount-code-regex: '<#ff3a24>O código de desconto deve corresponder à regex: <#d919ff>{0}'
+    invalid-discount-code: <#ff3a24>Esse código de desconto é inválido.
+    discount-code-added: <#aaaaaa>Seu código de desconto <#d919ff>{0}</#d919ff> foi adicionado à loja <#d919ff>{1}
+    discount-code-removed: <#aaaaaa>Seu código de desconto <#d919ff>{0}</#d919ff> foi removido da loja <#d919ff>{1}
+    invalid-code-type: <#ff3a24>O tipo de código <#d919ff>{0}</#d919ff> é inválido.
+    invalid-usage-restriction: <#ff3a24>A restrição de uso <#d919ff>{0}</#d919ff> é inválida.
+    invalid-threshold-restriction: <#ff3a24>A restrição de limite (threshold) <#d919ff>{0}</#d919ff> é inválida.
+    invalid-effect-scope: <#ff3a24>O escopo <#d919ff>{0}</#d919ff> é inválido.
+    invalid-expire-time: <#ff3a24>Você não pode especificar um horário no passado.
+    invalid-discount-rate: <#ff3a24>A taxa de desconto <#d919ff>{0}</#d919ff> é inválida. Use um número fixo ou porcentagem (ex 10%).
+    discount-code-expired: <#ff3a24>Eita! Seu código de desconto <#d919ff>{0}</#d919ff> expirou!
+    discount-code-installed: <#aaaaaa>Você ativou o código de desconto <#d919ff>{0}</#d919ff>. Ele será aplicado automaticamente em todas as compras nesta sessão. Para desativar, use <#d919ff>/quickshop discount uninstall {0}</#d919ff>.
+    discount-code-uninstalled: <#aaaaaa>Você removeu o seu código de desconto.
+    discount-code-query-nothing: <#ff3a24>Você não tem nenhum código de desconto ativo ainda!
+    discount-code-query: '<#aaaaaa>Você está usando o código de desconto: <#d919ff>{0}</#d919ff>.'
+    discount-code-applicable: '<#bcef26>Seu código de desconto <bold><#aaaaaa>{0}</#aaaaaa></bold> é <bold>aplicável</bold> nesta loja!'
+    discount-code-applicable-with-threshold: '<#bcef26>Seu código de desconto <bold><#aaaaaa>{0}</#aaaaaa></bold> é <bold>aplicável</bold>, mas apenas se sua compra custar mais de <#aaaaaa>{1}</#aaaaaa>.'
+    discount-code-not-applicable: <#ff3a24>Seu código de desconto <bold><#d919ff>{0}</#d919ff></bold> <bold>não se aplica</bold> a esta loja!
+    discount-code-reach-the-limit: <#ff3a24>Você atingiu o limite de uso do código <bold><#d919ff>{0}</#d919ff></bold>, o desconto não foi aplicado.
+    discount-code-no-permission: <#ff3a24>Você não tem permissão para usar códigos de desconto nesta loja!
+    discount-code-has-been-expired: <#ff3a24>Seu código de desconto expirou!
+    discount-code-config-shop-added: <#aaaaaa>Sucesso ao adicionar essa loja na sua lista de permissão do cupom.
+    discount-code-config-shop-add-failure: <#ff3a24>Essa loja já está na lista de permissões do cupom.
+    discount-code-config-shop-removed: <#aaaaaa>Sucesso ao remover essa loja da sua lista de permissões do cupom.
+    discount-code-config-shop-remove-failure: <#ff3a24>Essa loja não está na lista de permissões do cupom.
+    discount-code-config-expire: <#aaaaaa>Sucesso ao alterar a data de expiração do seu código de desconto.
+    discount-code-config-applied: <#aaaaaa>Configuração de código de desconto recarregada!
+    discount-code-created-successfully: |
+      <#aaaaaa>Seu código de desconto <#d919ff>{0}</#d919ff> foi criado com sucesso!
+      <#aaaaaa>Escopo: <#d919ff>{1}</#d919ff></#aaaaaa>.
+      <#aaaaaa>Compartilhe: <#bcef26>{2}</#bcef26></#aaaaaa>.
+      <#aaaaaa>Para escopo <#aaaaaa>Lojas Específicas</#aaaaaa>: Para adicionar lojas, olhe para uma QuickShop e execute <#d919ff>{3}</#d919ff>.
+      Use <#d919ff>/quickshop discount config {0}</#d919ff> para editar seu código a qualquer momento.
+    discount-code-under-threshold: <#ff3a24>O desconto não foi aplicado pois o valor total está abaixo do limite mínimo de <#d919ff>{0}</#d919ff>.
+    percentage-off: '<bold><#bcef26>-{0}%'
+    fixed-off: '<bold><#bcef26>-{0}'
+    discount-code-list: '<#aaaaaa>Listando seus códigos de desconto:'
+    discount-code-applied-in-purchase: '<#bcef26>Seu cupom <#aaaaaa>{0}</#aaaaaa> foi aplicado e você economizou <#aaaaaa>{1}</#aaaaaa>!'
+    scope:
+      this-shop: '{0}'
+      your-shops-owned: todas suas lojas (próprias)
+      your-shops-managed: todas suas lojas (gerenciadas)
+      server: todo servidor
+    code-type:
+      SERVER_ALL_SHOPS: Todas as lojas neste servidor
+      PLAYER_ALL_SHOPS: Todas as lojas criadas pelo dono do código
+      SPECIFIC_SHOPS: Lojas específicas
+    discount-code-details: |-
+      <#aaaaaa>Código: <#aaaaaa>{0}</#aaaaaa>
+      Criador: <#aaaaaa>{1}</#aaaaaa>
+      Aplicado em: <#aaaaaa>{2}</#aaaaaa>
+      Usos restantes: <#aaaaaa>{3}</#aaaaaa>
+      Expira em: <#aaaaaa>{4}</#aaaaaa>
+      Mínimo (Threshold): <#aaaaaa>{5}</#aaaaaa>
+      Desconto: <#aaaaaa>{6}</#aaaaaa><br>
+  list:
+    commands:
+      list: <#aaaaaa>Lista todas as lojas que você possui ou de um jogador específico
+    table-prefix: '<#aaaaaa>Lojas de <#d919ff>{0}</#d919ff> <#aaaaaa>(Total {1})</#aaaaaa>: '
+    table-prefix-pageable: '<#aaaaaa>Lojas de <#d919ff>{0}</#d919ff> <#aaaaaa>(Pág {1}/{2})</#aaaaaa>: '
+    entry: "<#aaaaaa><hover:show_text:'<#aaaaaa>{1}</#aaaaaa><br><#aaaaaa>{2} {3},{4},{5}</#aaaaaa><br><#d919ff>Price <#aaaaaa>{6}</#aaaaaa> - <#d919ff>x{7}</#d919ff> <#aaaaaa>{8}</#aaaaaa><br><#d919ff>{9}<br><#d919ff>{10}'>{0}.<#d919ff>{1}</hover>"
+  shopitemonly:
+    message: <#ff3a24>Você não pode colocar itens não listados em um baú de loja. Itens não permitidos serão dropados no chão.
+  limited:
+    commands:
+      limit: <#aaaaaa>Define um limite de compras para um jogador em um período de tempo
+    titles:
+      title: <#aaaaaa>Sucesso na compra
+      subtitle: <#d919ff>Você ainda pode comprar <#d919ff>{0}</#d919ff> itens nessa loja
+    reach-the-limit: <#ff3a24>Você alcançou o limite para essa loja. Você ainda pode comprar <#d919ff>{0}</#d919ff> itens, mas tentou comprar <#d919ff>{1}</#d919ff>.
+    success-reset: <#aaaaaa>Restrição resetada com sucesso
+    success-remove: <#aaaaaa>Removidas com sucesso todas as restrições dessa loja
+    success-setup: <#aaaaaa>Configurações de restrição salvas com sucesso
+    trade-limit-reached-cancel-reason: <#ff3a24>Alcançou o limite de compra desta loja
+    remains-limits: '<#aaaaaa>Sua cota restante nesta loja: <#aaaaaa>{0}'
+    remains-limits-before-reset-period-note: '<#aaaaaa>A cota desta loja reseta a cada: <#aaaaaa>{0}'
+  dynmap:
+    markerset-title: Lojas QuickShop-Hikari
+    marker-name: '{0} @ {2} @ {3} por x{4} @ {5}'
+    marker-description: |
+      Nome: {0}
+      Dono: {1}
+      Item: {2}
+      Preço: {3} por x{4} item(s)
+      Tipo: {5}
+      Ilimitado: {6}
+      Localização: {7}
+  bluemap:
+    markerset-title: Lojas QuickShop-Hikari
+    marker-name: '{0} @ {2} @ {3} por x{4} @ {5}'
+    marker-description: |
+      Nome: {0}
+      Dono: {1}
+      Item: {2}
+      Preço: {3} por x{4} item(s)
+      Tipo: {5}
+      Ilimitado: {6}
+      Localização: {7}
+  chestprotect:
+    protection-exists: <#ff3a24>Esta região já está protegida pelo ChestProtect e você não tem permissão para criar lojas aqui.
+    shops-exsts: <#ff3a24>A região que você deseja proteger contém uma loja de outro jogador, e você não tem permissão para acessar.
+  displaycontrol:
+    toggle: |-
+      <#aaaaaa>Sucesso ao alternar os hologramas de item em baús de loja para <#d919ff>{0}</#d919ff>.
+      <#aaaaaa>Você talvez precise relogar para ver a alteração.
+    toggle-exception: <#ff3a24>Falha ao alternar holograma devido a um erro interno, contate um administrador.
+    command:
+      displaycontrol: <#aaaaaa>Alterna a exibição de itens flutuantes (hologramas) em cima dos baús
+  reremake-migrator:
+    commands:
+      migratefromreremake: Migrar dados do QuickShop-Reremake para QuickShop-Hikari
+    server-not-empty: "<#ff3a24>Nenhum jogador pode estar online durante a conversão. Ative a whitelist ou modo manutenção."
+    starting-convert-progress: "<#aaaaaa>Iniciando conversão, <#d919ff>NÃO DESLIGUE O SERVIDOR!</#d919ff>"
+    executing: "<#aaaaaa>Executando componente de migração <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+    completed: "<#aaaaaa>Feito! Migração completa, reinicie o servidor e remova o QuickShop-Reremake da pasta plugins."
+    join_blocking_converting: "<#ff3a24>[QuickShop-Hikari Migrator] O servidor está convertendo dados e você não pode entrar agora, tente mais tarde!"
+    join_blocking_finished: "<#ff3a24>[QuickShop-Hikari Migrator] A conversão terminou e o servidor aguarda reinício. Tente mais tarde!"
+    failed: "<#ff3a24>Migração falhou com erro, verifique o console."
+    modules:
+      config:
+        copy-values: "<#aaaaaa>Copiando valores (total {0} entradas)..."
+        copying-value: "<#aaaaaa> - Copiando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+        migrate-price-restriction: "<#aaaaaa>Migrando configurações de restrição de preço..."
+        migrate-price-restriction-entry: "<#aaaaaa> - Migrando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+      shop:
+        start-migrate: "<#aaaaaa>Migrando lojas (total {0} entradas)..."
+        migrate-entry: "<#aaaaaa> - Migrando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+        unloading-reremake: "<#aaaaaa>Descarregando Reremake para evitar sobrescrita de dados..."
+        register-entry: "<#aaaaaa> - Registrando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+        save-entry: "<#aaaaaa> - Salvando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+        saving-shops: "<#aaaaaa>Salvando <#aaaaaa>{0}</#aaaaaa> lojas, isso pode demorar um pouco..."
+        conflict: "<#aaaaaa> - CONFLITO > Detectado conflito entre loja Reremake e Hikari, tomando ação: <#aaaaaa>{0}</#aaaaaa>"
+      translation:
+        start-migrate: "<#aaaaaa>Migrando arquivos de tradução...</#aaaaaa>"
+        copy-values: "<#aaaaaa>Copiando valores em <#aaaaaa>{0}</#aaaaaa> (total {1} entradas)..."
+        migrate-entry: "<#aaaaaa> - Migrando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+        copying-value: "<#aaaaaa> - Copiando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+      shop-logs:
+        start-migrate: "<#aaaaaa>Migrando logs de loja (detalhes no console)...</#aaaaaa>"
+        extract-history-files: "<#aaaaaa>Aguarde descompactação e anexo dos logs de histórico..."
+        filter-history-files: "<#aaaaaa>Aguarde filtragem do log de histórico..."
+        filtered-history-files: "<#aaaaaa>Filtradas {0} linhas da fila."
+        import-entry: "<#aaaaaa> - Migrando <#d919ff>{0}</#d919ff> <#aaaaaa>({1}/{2})</#aaaaaa>..."
+compat:
+  advancedchests:
+    created: <#aaaaaa>Você criou uma loja em um baú do AdvancedChests!
+    permission-denied: <#ff3a24>Desculpe, mas você não tem permissão para criar uma loja em um baú do AdvancedChests!
+suite:
+  dynmap:
+    title: '{0} - {1} - {2}'
+    description: |-
+      Item: {0}
+      Dono: {1}
+      Tipo: {2} {3}
+      Preço: {4}
+      Localização: {5} {6}, {7}, {8}
+      Espaço: {9}
+      Estoque: {10}
+  limited:
+    command-description: <#aaaaaa>Define um limite que restringe as compras que esse jogador pode fazer durante um período.
+    reach-the-quota-limit: <#ff3a24>Você alcançou o limite de compra nessa loja ({0}/{1}).
+    quota-reset-countdown: <#aaaaaa>A cota dessa loja será resetada em {0}.
+    quota-reset-player-successfully: <#aaaaaa>A cota para o jogador {0} nessa loja foi resetada com sucesso.
+    quota-reset-everybody-successfully: <#aaaaaa>A cota para todos nessa loja foi resetada com sucesso.
+    quota-setup: <#aaaaaa>A restrição de compra foi aplicada nesta loja!
+    quota-remove: <#aaaaaa>A restrição de compra foi removida desta loja!
+    subtitles:
+      title: <#aaaaaa>Sucesso na compra
+      subtitle: <#d919ff>Você pode comprar mais <#d919ff>{0}</#d919ff> nessa loja
+  list:
+    command-description: <#aaaaaa>Mostra todas as lojas suas ou de outro jogador.
+    table-prefix: <#aaaaaa>Você possui um total de <#d919ff>{0}</#d919ff> lojas nesse servidor.
+    entry-syntax: <#d919ff>- <#d919ff>{0}
+    entry-syntax-fallback-name: '<#aaaaaa>Item:{0}, Localização X:{1}, Y:{2}, Z:{3}, Mundo: {4}'
+    hover-text: |-
+      <#aaaaaa>{0}
+      <#aaaaaa>{1} {2}, {3}, {4}
+      <#d919ff>{5} - <#d919ff>{6}
+      {7} itens por pilha.
+  shopitemonly:
+    message: <#ff3a24>Você não pode colocar itens não listados em um baú de loja, itens proibidos serão dropados.
+compatibility:
+  elitemobs:
+    soulbound-disallowed: Você não pode trocar um item que tenha o encantamento Soulbound do EliteMobs.
+internet-paste-forbidden-privacy-reason: "<#ff3a24>Falhou! De acordo com sua privacidade, QuickShop-Hikari não pode enviar logs para a Internet. Ative a permissão DIAGNOSTIC na config.yml ou use <#d919ff>/quickshop paste --file</#d919ff>."
+no-sign-type-given: "<#ff3a24>Você precisa fornecer um material de placa. Materiais disponíveis: {0}"
+sign-type-invalid: "<#ff3a24>O tipo <#d919ff>{0}</#d919ff> não é um material de placa válido."
+delete-controlpanel-button-confirm: "<#ff3a24>Quer mesmo remover esta loja? Clique em <bold>[Remover Loja]</bold> novamente em {0} segundos para confirmar."
+cannot-suggest-price: "<#ff3a24>Desculpe, por enquanto não há pessoas suficientes negociando este item para gerar um preço sugerido."
+price-suggest: "<#aaaaaa>Baseado em dados de <#d919ff>{0}</#d919ff> lojas: Maior preço: <#d919ff>{1}</#d919ff>, Menor preço: <#d919ff>{2}</#d919ff>, Média: <#d919ff>{3}</#d919ff>, Mediana: <#d919ff>{4}</#d919ff>. <newline><#d919ff>Recomendamos definir o preço por volta de <#d919ff>{5}</#d919ff>.</#d919ff>"
+price-suggest-multi: "<#aaaaaa>Sugestão para tipo {0}.</#aaaaaa>{1}"
+suggest-wait: "<#aaaaaa>Aguarde... Calculando preço recomendado."
+gui:
+  trade:
+    title: "<#d919ff>Loja</#d919ff>"
+    info-stock:
+      display: "<#aaaaaa>Estoque</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Disponível: <#d919ff>{0}</#d919ff></#aaaaaa>"
+    info-price:
+      display: "<#aaaaaa>Preço</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Preço: <#d919ff>{0}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Por: <#d919ff>{1} item(s)</#d919ff></#aaaaaa>"
+    info-seller:
+      display: "<#d919ff>Vendedor</#d919ff>"
+      lore:
+        - "<#aaaaaa>Dono: <#d919ff>{0}</#d919ff></#aaaaaa>"
+    custom-amount:
+      display: "<bold><#d919ff>Pedido Personalizado</#d919ff></bold>"
+    quantity-button:
+      display-buy: "<#aaaaaa>Buy x{0}</#aaaaaa>"
+      display-sell: "<#aaaaaa>Sell x{0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>{0}</#aaaaaa>"
+  keeper:
+    title: "<#d919ff>Gerenciamento da Loja</#d919ff>"
+    change-price:
+      display: "<bold><#aaaaaa>Mudar Preço</#aaaaaa></bold>"
+      lore:
+        - "<#aaaaaa>Preço atual: <#d919ff>{0}</#d919ff></#aaaaaa>"
+        - ""
+        - "<#aaaaaa>Clique para mudar</#aaaaaa>"
+    display-toggle:
+      display: "<bold><#aaaaaa>Toggle Preview</#aaaaaa></bold>"
+      lore:
+        - "<#aaaaaa>Toggle item preview in shops</#aaaaaa>"
+        - "<#aaaaaa>Status: <#d919ff>{0}</#d919ff>. Click to toggle.</#aaaaaa>"
+    freeze-toggle:
+      display: "<bold><#aaaaaa>Toggle Freeze</#aaaaaa></bold>"
+      lore:
+        - "<#aaaaaa>Currently <#d919ff>{0}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Click to <#d919ff>{1}</#d919ff></#aaaaaa>"
+    mode-toggle:
+      display: "<bold><#aaaaaa>Mudar Modo</#aaaaaa></bold>"
+      lore:
+        - "<#aaaaaa>Atual: <#d919ff>{0}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Clique para mudar para: <#d919ff>{1}</#d919ff></#aaaaaa>"
+    inventory:
+      display: "<bold><#aaaaaa>Ver Inventário</#aaaaaa></bold>"
+      lore:
+        - "<#aaaaaa>Clique para ver o inventário</#aaaaaa>"
+        - "<#aaaaaa>do baú da loja.</#aaaaaa>"
+    staff:
+      display: "<bold><#d919ff>Funcionários (Staff)</#d919ff></bold>"
+      lore:
+        - "<#aaaaaa>Clique para gerenciar</#aaaaaa>"
+        - "<#aaaaaa>os funcionários da loja.</#aaaaaa>"
+    history:
+      display: "<bold><#d919ff>Histórico</#d919ff></bold>"
+      lore:
+        - "<#aaaaaa>Clique para ver o histórico</#aaaaaa>"
+        - "<#aaaaaa>de transações da loja.</#aaaaaa>"
+    remove:
+      display: "<bold><#ff3a24>Deletar Loja</#ff3a24></bold>"
+      lore:
+        - "<#aaaaaa>Clique para deletar sua loja.</#aaaaaa>"
+        - "<#aaaaaa>Você também pode quebrar a placa/baú.</#aaaaaa>"
+  staff:
+    title: "<#d919ff>Gerenciar Funcionários</#d919ff>"
+    search:
+      display: "<#aaaaaa>Buscar: {0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Clique esquerdo para buscar jogadores</#aaaaaa>"
+        - "<#aaaaaa>Clique direito para limpar busca</#aaaaaa>"
+    add-staff:
+      display: "<#aaaaaa>Adicionar Funcionário</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Clique para adicionar um novo</#aaaaaa>"
+        - "<#aaaaaa>funcionário à sua loja.</#aaaaaa>"
+    back:
+      display: "<#d919ff>Voltar para Loja</#d919ff>"
+  browse:
+    title: "<#d919ff>Navegador de Mercado</#d919ff>"
+    shop-list:
+      buying-label: "<#d919ff>Buying</#d919ff>"
+      selling-label: "<#aaaaaa>Selling</#aaaaaa>"
+      price-indicator:
+        average: "● Average"
+        selling:
+          great: "▼▼ Great Deal!"
+          good: "▼ Below Avg"
+          bad: "▲▲ Expensive"
+          worst: "▲ Above Avg"
+        buying:
+          great: "▲▲ Great Price!"
+          good: "▲ Above Avg"
+          bad: "▼▼ Low Offer"
+          worst: "▼▼ Below Avg"
+      display: "<#aaaaaa>{0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Owner: <#d919ff>{0}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Type: {1}</#aaaaaa>"
+        - "<#aaaaaa>Price: {2}</#aaaaaa>"
+        - "<#aaaaaa><#d919ff>{3}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Location: <#d919ff>{4}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>{5}</#aaaaaa>"
+      teleport: "<newline><#aaaaaa>Click to teleport</#aaaaaa>"
+    shop-item:
+      lore:
+        - "<#aaaaaa>Dono: </#aaaaaa><#d919ff>{0}</#d919ff>"
+        - "<#aaaaaa>Local: </#aaaaaa><#d919ff>{1}</#d919ff>"
+        - "<#aaaaaa>Tipo: </#aaaaaa><#d919ff>{2}</#d919ff>"
+        - "<#aaaaaa>Preço: </#aaaaaa><#d919ff>{3}</#d919ff>"
+        - "<#aaaaaa>Estoque: </#aaaaaa><#d919ff>{4}</#d919ff>"
+    grouped-item:
+      display: "<#aaaaaa>{0}</#aaaaaa>"
+      lore-title:
+        - "<#aaaaaa>Lojas: <#d919ff>{0}</#d919ff></#aaaaaa>"
+      lore-selling:
+        - "<#aaaaaa>▼ Vendendo ({0} lojas)</#aaaaaa>"
+        - "<#aaaaaa> Preço: <#d919ff>{1} - {2}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa> Média: <#d919ff>{3}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa> Mediana: <#d919ff>{4}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa> Estoque: <#d919ff>{5}</#d919ff></#aaaaaa>"
+      lore-buying:
+        - "<#d919ff>▲ Comprando ({0} lojas)</#d919ff>"
+        - "<#aaaaaa> Preço: <#d919ff>{1} - {2}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa> Média: <#d919ff>{3}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa> Mediana: <#d919ff>{4}</#d919ff></#aaaaaa>"
+      lore-footer:
+        - "<#aaaaaa>Clique para ver todas as lojas</#aaaaaa>"
+    search:
+      display: "<#aaaaaa>Buscar: {0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Clique esquerdo para buscar itens</#aaaaaa>"
+        - "<#aaaaaa>Clique direito para limpar busca</#aaaaaa>"
+    search-item:
+      display: "<#aaaaaa>{0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Showing: {0}</#aaaaaa>"
+        - "<#aaaaaa>Shops: <#d919ff>{1}</#d919ff></#aaaaaa>"
+        - "<#aaaaaa>Average price: <#d919ff>{2}</#d919ff></#aaaaaa>"
+    sort:
+      display: "<#aaaaaa>Ordenar: {0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Clique para alternar</#aaaaaa>"
+      price-asc: "Preço ↑"
+      price-desc: "Preço ↓"
+      stock: "Estoque"
+      name: "Nome"
+    filter:
+      display: "<#d919ff>Filtro: {0}</#d919ff>"
+      lore:
+        - "<#aaaaaa>Clique para alternar</#aaaaaa>"
+      all: "Todos"
+      selling: "Vendendo"
+      buying: "Comprando"
+      all-indicator: "<#d919ff>All Shops</#d919ff>"
+      selling-indicator: "<#aaaaaa>Selling Shops</#aaaaaa>"
+      buying-indicator: "<#d919ff>Buying Shops</#d919ff>"
+    stock-filter:
+      display: "<#aaaaaa>Apenas com Estoque: {0}</#aaaaaa>"
+      lore:
+        - "<#aaaaaa>Clique para alternar</#aaaaaa>"
+    back:
+      display: "<#d919ff>Voltar ao Mercado</#d919ff>"
+  shared:
+    previous-page:
+      display: "<#d919ff><< Página Anterior</#d919ff>"
+    next-page:
+      display: "<#d919ff>Próxima Página >></#d919ff>"
+    page-info:
+      display: "<#aaaaaa>Página {0}/{1}</#aaaaaa>"
+    back:
+      display: "<#d919ff>Voltar</#d919ff>"
+    close:
+      display: "<#ff3a24>Fechar</#ff3a24>"
+  messages:
+    #Keeper menu messages
+    keeper:
+      #Shown when player clicks "Change Price" button
+      enter-price: "<#aaaaaa>Digite o novo preço no chat.</#aaaaaa>"
+      #Shown when player clicks "Delete Shop" button
+      confirm-delete: "<#aaaaaa>Digite '<#d919ff>confirm</#d919ff>' no chat para deletar sua loja. Digite qualquer outra coisa para cancelar.</#aaaaaa>"
+    #Staff menu messages
+    staff:
+      #Shown when player left-clicks "Search" button (right-click clears instantly)
+      enter-search: "<#aaaaaa>Digite o nome para buscar. Digite '<#d919ff>clear</#d919ff>' para resetar, ou clique direito no botão de busca.</#aaaaaa>"
+      #Shown when player left-clicks a staff member to remove them
+      #{0} = staff member name
+      confirm-remove: "<#aaaaaa>Digite '<#d919ff>confirm</#d919ff>' para remover <#d919ff>{0}</#d919ff> da staff. Digite qualquer outra coisa para cancelar.</#aaaaaa>"
+      #Shown when player right-clicks a staff member to transfer ownership
+      #{0} = staff member name
+      confirm-transfer: "<#aaaaaa>Digite '<#d919ff>confirm</#d919ff>' para transferir a posse para <#d919ff>{0}</#d919ff>. Digite qualquer outra coisa para cancelar.</#aaaaaa>"
+    #Trade menu messages
+    trade:
+      #Shown when player clicks "Custom Order" button (buying)
+      #{0} = item amount per purchase
+      enter-buy: "<#aaaaaa>Digite a quantia que quer comprar. Deve ser múltiplo de <#d919ff>{0}</#d919ff>. Digite <#d919ff>0</#d919ff> para cancelar.</#aaaaaa>"
+      #Shown when player clicks "Custom Order" button (selling)
+      #{0} = item amount per purchase
+      enter-sell: "<#aaaaaa>Digite a quantia que quer vender. Deve ser múltiplo de <#d919ff>{0}</#d919ff>. Digite <#d919ff>0</#d919ff> para cancelar.</#aaaaaa>"
+      #Shown when player enters invalid quantity (not multiple of item amount)
+      #{0} = item amount per purchase
+      invalid-multiple: "<#ff3a24>Quantidade inválida! Deve ser múltiplo de <#aaaaaa>{0}</#aaaaaa>. Digite <#aaaaaa>0</#aaaaaa> para cancelar.</#ff3a24>"
+      #Shown when player enters quantity exceeding stock
+      invalid-stock: "<#ff3a24>Quantidade inválida! Estoque insuficiente. Digite <#aaaaaa>0</#aaaaaa> para cancelar.</#ff3a24>"
+    #Browse menu messages
+    browse:
+      #Shown when player left-clicks "Search" button (right-click clears instantly)
+      enter-search: "<#aaaaaa>Digite o nome do item para buscar. Digite '<#d919ff>clear</#d919ff>' para limpar, ou clique direito no botão.</#aaaaaa>"
+history:
+  shop:
+    gui-title: "Ver histórico de compras"
+    header-icon-multiple-shop: "<#d919ff>Resultados através de {0} lojas</#d919ff>"
+    header-icon-shop-name: '<#aaaaaa>Loja {0}</#aaaaaa>'
+    header-icon-shop-empty-name: '<#aaaaaa>Loja no mundo ''{0}'' em x: {1}, y: {2}, z: {3}</#aaaaaa>'
+    header-icon-description:
+      - "<#d919ff>Tipo: <#d919ff>{0}</#d919ff></#d919ff>"
+      - "<#d919ff>Dono: <#d919ff>{1}</#d919ff></#d919ff>"
+      - "<#d919ff>Item: <#d919ff>{2}</#d919ff></#d919ff>"
+      - "<#d919ff>Preço: <#d919ff>{3} <#d919ff>x{4}</#d919ff></#d919ff></#d919ff>"
+      - "<#d919ff>Local: <#d919ff>{5}</#d919ff></#d919ff>"
+    log-icon-title: "<reset><#aaaaaa>Tempo: {0}</#aaaaaa>"
+    log-icon-description:
+      - "<#d919ff>Cliente: <#d919ff>{0}</#d919ff></#d919ff>"
+      - "<#d919ff>Item: <#d919ff>{1} <#d919ff>x{2}</#d919ff></#d919ff></#d919ff>"
+      - "<#d919ff>Saldo: <#d919ff>{3}</#d919ff></#d919ff>"
+      - "<#d919ff>Taxa: <#d919ff>{4}</#d919ff></#d919ff>"
+    log-icon-description-with-store-name:
+      - "<#d919ff>Loja: <#d919ff>{0}</#d919ff></#d919ff>"
+      - "<#d919ff>Comprador: <#d919ff>{1}</#d919ff></#d919ff>"
+      - "<#d919ff>Item: <#d919ff>{2} <#d919ff>x{3}</#d919ff></#d919ff></#d919ff>"
+      - "<#d919ff>Quantia: <#d919ff>{4}</#d919ff></#d919ff>"
+      - "<#d919ff>Total: <#d919ff>{5}</#d919ff></#d919ff>"
+      - "<#d919ff>Taxa: <#d919ff>{5}</#d919ff></#d919ff>"
+      - "<#d919ff>Líquido: <#d919ff>{6}</#d919ff></#d919ff>"
+    query-icon: "<#aaaaaa>Aguarde, pesquisando...</#aaaaaa>"
+    current-page: "<#d919ff>Página {0}</#d919ff>"
+    multi-shops-icon-title: "<#aaaaaa>Múltiplas Lojas</#aaaaaa>"
+    summary-icon-title: "<#aaaaaa>Resumo</#aaaaaa>"
+    summary-icon-description:
+      - "<#d919ff>Total de clientes únicos: <#d919ff>{0}</#d919ff></#d919ff>"
+      - "<#d919ff>Compras recentes (<#d919ff>{2}</#d919ff>): <#d919ff>{3}</#d919ff></#d919ff>"
+      - "<#d919ff>Compras recentes (<#d919ff>{4}</#d919ff>): <#d919ff>{5}</#d919ff></#d919ff>"
+      - "<#d919ff>Compras recentes (<#d919ff>{6}</#d919ff>): <#d919ff>{7}</#d919ff></#d919ff>"
+      - "<#d919ff>Compras recentes (<#d919ff>{8}</#d919ff>): <#d919ff>{9}</#d919ff></#d919ff>"
+      - "<#d919ff>Total de compras: <#d919ff>{10}</#d919ff></#d919ff>"
+      - "<#d919ff>Faturamento recente (<#d919ff>{11}</#d919ff>): <#d919ff>{12}</#d919ff></#d919ff>"
+      - "<#d919ff>Faturamento recente (<#d919ff>{13}</#d919ff>): <#d919ff>{14}</#d919ff></#d919ff>"
+      - "<#d919ff>Faturamento recente (<#d919ff>{15}</#d919ff>): <#d919ff>{16}</#d919ff></#d919ff>"
+      - "<#d919ff>Faturamento recente (<#d919ff>{17}</#d919ff>): <#d919ff>{18}</#d919ff></#d919ff>"
+      - "<#d919ff>Faturamento total: <#d919ff>{19}</#d919ff></#d919ff>"
+    total-unique-purchasers: "<#d919ff>Total de clientes únicos: <#d919ff>{0}</#d919ff></#d919ff>"
+    top-n-valuable-customers-entry:
+      - "<#d919ff>- <#d919ff>{0}</#d919ff> <#d919ff>{1}</#d919ff></#d919ff>"
+    top-n-valuable-customers-title: "<#aaaaaa>Top {0} clientes valiosos</#aaaaaa>"
+    no-result: "<#d919ff>Sem resultados</#d919ff>"
+about:
+  text:
+    - "<b><#d919ff>QuickShop <#d919ff>{0}</#d919ff></#d919ff></b>"
+    - "<#d919ff>Versão <#d919ff>>></#d919ff> <#aaaaaa>{1}</#aaaaaa></#d919ff>"
+    - "<#d919ff>Release <#d919ff>>></#d919ff> <#aaaaaa>{2}</#aaaaaa></#d919ff>"
+    - "<#d919ff>Desenvolvedores <#d919ff>>></#d919ff> <color:#218bff><hover:show_text:'<#d919ff>Clique para ver contribuidores'><click:open_url:'https://github.com/QuickShop-Community/QuickShop-Hikari/graphs/contributors'>[Ver contribuidores no GitHub]</click></hover></color></#d919ff>"
+    - "<#d919ff>Tradutores <#d919ff>({4})</#d919ff>: <#d919ff>>></#d919ff> <#aaaaaa>{5}</#aaaaaa></#d919ff>"
+    - "  <#aaaaaa>+ <color:#43A047><hover:show_text:'<#aaaaaa>Click to open Crowdin translate page'><click:open_url:'https://crowdin.com/project/qs-hikari'>[Help translate on Crowdin]</click></hover></color></#aaaaaa>"
+    - "<#d919ff>Chave de Doação <#d919ff>>></#d919ff> <#aaaaaa>{6}</#aaaaaa></#d919ff>"
+  valid-donation-key: "<color:#00AFF1>Vinculada a <color:#F9C23C>{0}</color></color>"
+  invalid-donation-key: "<#aaaaaa>Chave de doação inválida</gra>"
+  kofi-thanks: "<#aaaaaa>Obrigado especial a quem suporta o QuickShop no Ko-fi :)</#aaaaaa>"
+history-command-leave-blank: "<Deixe em branco para ver esta loja>"
+browse-command-leave-blank: "<Deixe em branco para ver todas as lojas>"
+shop-information-not-shown-due-an-internal-error: "<#ff3a24>Um erro interno ocorreu. O painel da loja pode estar incompleto, contate um admin."
