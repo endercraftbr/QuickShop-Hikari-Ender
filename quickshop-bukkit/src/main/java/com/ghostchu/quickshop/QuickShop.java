@@ -1093,7 +1093,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
     commandManager = new SimpleCommandManager(this);
     final List<String> customCommands = getConfig().getStringList("custom-commands");
-    final Command quickShopCommand = new QuickShopCommand("quickshop", commandManager, new ArrayList<>(new HashSet<>(customCommands)));
+    final Command quickShopCommand = new QuickShopCommand("lojabau", commandManager, new ArrayList<>(new HashSet<>(customCommands)));
     try {
       platform.registerCommand("quickshop-hikari", quickShopCommand);
     } catch(final Exception e) {
@@ -1287,7 +1287,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public String getMainCommand() {
 
     final List<String> customCommands = getConfig().getStringList("custom-commands");
-    return customCommands.isEmpty() ? "quickshop" : customCommands.getFirst();
+    return customCommands.isEmpty() ? "lojabau" : customCommands.getFirst();
   }
 
   public String getCommandPrefix(final String commandLabel) {
